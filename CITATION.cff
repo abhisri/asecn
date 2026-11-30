@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software or research artifact, please cite it as below."
+title: "Evolutionary Contradiction Network (ECN) — ecn-deleted-rung-standalone"
+version: "0.1.0"
+license: "Apache-2.0"
+authors:
+  - family-names: "Srivastava"
+    given-names: "Abhishek"
