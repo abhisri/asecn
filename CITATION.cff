@@ -1,7 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software or research artifact, please cite it as below."
-title: "Evolutionary Contradiction Network (ECN) — ecn-deleted-rung-standalone"
-version: "0.1.0"
+title: "ASECN — Abhishek Srivastava's Evolutionary Contradiction Network"
+version: "0.1.1"
+url: "https://github.com/abhisri/asecn"
+repository-code: "https://github.com/abhisri/asecn"
 license: "Apache-2.0"
 authors:
   - family-names: "Srivastava"

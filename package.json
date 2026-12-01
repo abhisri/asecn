@@ -1,7 +1,7 @@
 {
-  "name": "ecn-deleted-rung-standalone",
-  "version": "0.1.0",
-  "description": "ECN Reasoning Showcase and Deleted-Rung Assay (OI-117 Stages 1 & 2 + OI-116 scorer-token controls + guided 3-domain canonical showcase).",
+  "name": "asecn",
+  "version": "0.1.1",
+  "description": "ASECN: Abhishek Srivastava's Evolutionary Contradiction Network \u2014 guided symbolic reasoning showcase and deleted-rung research assay.",
   "private": false,
   "license": "Apache-2.0",
   "scripts": {
@@ -23,5 +23,14 @@
     "@types/node": "^20.0.0",
     "ts-node": "^10.9.0",
     "typescript": "^5.0.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abhisri/asecn.git"
+  },
+  "homepage": "https://github.com/abhisri/asecn",
+  "bugs": {
+    "url": "https://github.com/abhisri/asecn/issues"
+  },
+  "author": "Abhishek Srivastava <683483+abhisri@users.noreply.github.com>"
 }

@@ -1,0 +1,421 @@
+
+> asecn@0.1.1 showcase:technical
+> node scripts/run_ts.js src/run/showcase_runner.ts --technical
+
+📋 VerificationService: Using existing TruthTableVerifier
+
+╔══════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                            ║
+║  ECN — A SYMBOLIC SYSTEM THAT LEARNS FROM FAILURE                                          ║
+║  UNIFIED DEMO: CLASSICAL LOGIC · MATH-0 · GAME THEORY                                      ║
+║                                                                                            ║
+║  ECN asks whether a machine can build and reuse some of its own reasoning tools            ║
+║  instead of being handed every rule in advance.                                            ║
+║                                                                                            ║
+║  TRY A TASK  →  HIT A WALL  →  BUILD CANDIDATES  →  CHECK THEM  →  REUSE SURVIVORS         ║
+║                                                                                            ║
+║  A wall is useful evidence: it tells ECN exactly what its present tools cannot do.         ║
+║                                                                                            ║
+╚══════════════════════════════════════════════════════════════════════════════════════════╝
+
+────────────────────────────────────────────────────────────────────────────────────────────
+FIRST: A NORMAL SOLVER VS ECN
+The distinction is not the final answer. It is whether the rulebook can grow.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+  Imagine two students facing a question that needs a method missing from their formula book.
+
+  NORMAL SOLVER (ECN WITH LEARNING DISABLED)
+    Uses only the fixed rules already written in this baseline's book.
+    If the needed rule is absent, it stops. Its book is unchanged.
+
+  ECN
+    Starts with supplied primitive vocabulary, candidate grammar, curriculum, and a checker,
+    but an incomplete rulebook. When it stops, it proposes possible methods, lets the checker
+    reject bad ones, writes a surviving method into its rulebook, and tests reuse.
+
+  Important: ECN still uses ordinary solvers and verifiers.
+  They act like the examiner checking a proposed method. They do not supply the method.
+
+  The evidence to watch: learning OFF → stop; learning ON → rulebook grows; fresh task → reuse.
+
+────────────────────────────────────────────────────────────────────────────────────────────
+1 OF 3 · LOGIC — LEARN A MISSING REASONING MOVE
+Plain-English task: “It rains” and “if it rains, the road gets wet.” Must the road get wet?
+────────────────────────────────────────────────────────────────────────────────────────────
+
+  [1] LEARNING SWITCHED OFF
+      The fixed-rule engine stops: its rulebook contains no applicable reasoning move.
+  [2] ECN MEETS THE SAME GAP
+      It proposes a general move: from P and “P implies Q”, derive Q. Rulebook 0 → 1.
+  [3] THE EXAMINER CHECKS IT
+      The candidate is checked for soundness and on 20 symbolic variations before admission.
+  [4] NEW QUESTION, SAME METHOD
+      A and “A implies B” now gives B. No second rule was added: rulebook remains 1.
+
+  [CAUSAL DIFFERENCE SHOWN] The answer matters less than the rulebook growth and fresh-symbol reuse.
+
+────────────────────────────────────────────────────────────────────────────────────────────
+2 OF 3 · MATHEMATICS — LEARN A METHOD, NOT ONE ANSWER
+Task: isolate the unknown in x + c = d, then reuse the method on a harder equation.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+  [1] LEARNING SWITCHED OFF
+      With no solve-for-x rule and no candidate search, the engine cannot move from x + c = d to x = d − c.
+  [2] ECN SEARCHES FOR A METHOD
+      Subtraction is available, but the method is not. ECN discovers how to use it; rulebook 0 → 1.
+  [3] THE ARITHMETIC CHECKER TESTS EACH STEP
+      A proposed equation move is admitted only when the checker confirms that it preserves truth.
+  [4] HARDER QUESTION, NO NEW METHOD
+      x + c + e = d is solved by applying the learned one-step method twice. Rulebook remains 1.
+
+  [CAUSAL DIFFERENCE SHOWN] A calculator returns a value; this run adds and reuses a symbolic procedure.
+
+────────────────────────────────────────────────────────────────────────────────────────────
+3 OF 3 · GAME THEORY — LEARN WHAT TO LOOK FOR IN A NEW TABLE
+Task: discover a reusable rule for identifying an action that is always worse than another.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+  [1] A TABLE CALCULATOR IS NOT ENOUGH
+      It can compare numbers in one payoff table, but it does not automatically leave behind a reusable rule.
+  [2] ECN COMPARES POSSIBLE RULES
+      12 candidate comparison rules are tried across several games; 1 survives every check.
+  [3] THE GAME JUDGE CHECKS THE SURVIVOR
+      Every claimed “always worse” action is checked against every opponent action in the finite table.
+  [4] UNSEEN PAYOFF TABLE
+      The surviving rule is reused on a different three-action game and returns checked dominance relations.
+
+  [LIVE DISCOVERY AND REUSE] The output is a reusable comparison rule, not merely one game’s answer.
+
+════════════════════════════════════════════════════════════════════════════════════════════
+WHAT ECN IS — IN ONE SENTENCE
+ECN is an experimental outer loop that turns a checked failure into a reusable symbolic method.
+════════════════════════════════════════════════════════════════════════════════════════════
+
+  It is not “a solver that solves more questions.”
+  It uses solvers as judges while it tries to grow the rulebook those solvers can apply.
+
+  What changed during this run:
+    LOGIC       no rule → one checked inference move → reused with renamed symbols
+    MATHEMATICS no method → one checked solve-for-x procedure → reused twice
+    GAME THEORY no pattern record → one survivor from a rule search → reused on a withheld table
+
+  Honest boundary: this is a research proof of concept, not a general-purpose reasoner.
+  For the complete research board, run: npm run demo:unified -- --technical
+
+════════════════════════════════════════════════════════════════════════════════════════════
+TECHNICAL APPENDIX
+Detailed capability rows, evidence labels, and current research boundaries.
+════════════════════════════════════════════════════════════════════════════════════════════
+
+
+THE EXPERIMENT
+  Can useful failure become a checked reasoning tool that works again on a new task?
+  The three domains start with different primitives, so their evidence is labelled separately.
+
+  DOMAIN              STARTING POINT               WHAT THE RUN BUILDS
+  CLASSICAL LOGIC     empty technique library      reusable inference techniques
+  MATH-0              small symbolic vocabulary    bounded definitions and law records
+  GAME THEORY         finite payoff tables         response and stability candidates
+
+ONE PATTERN ACROSS ALL THREE
+  ATTEMPT  →  WALL  →  CANDIDATE  →  CHECK  →  REUSE
+  A checked wall is also a result: ECN must report where the available machinery stops.
+
+WHAT RUNS LIVE
+  DOMAIN 1 — Classical logic: rediscovery, reuse, and named theorem closure.
+  DOMAIN 2 — Mathematics: equality → algebra → quadratic structure → bounded calculus evidence.
+  DOMAIN 3 — Game theory: profiles → reusable rules → exact probability candidate.
+  CODA     — One façade routes all three into solved / wall / undecided outcomes.
+
+HOW TO READ THE BOARD
+  DISCOVERED/SOLVED/VERIFIED are live results. CANDIDATE/CAPTURED are bounded spike evidence.
+  BOUNDARY/QUARANTINE are successes of honesty: ECN reports where its current tools stop.
+
+════════════════════════════════════════════════════════════════════════════════════════════
+DOMAIN 1 OF 3 · CLASSICAL LOGIC
+From an empty technique library to reusable inference and named theorem closure.
+════════════════════════════════════════════════════════════════════════════════════════════
+
+
+────────────────────────────────────────────────────────────────────────────────────────────
+CLASSICAL LOGIC · Reusable Inference
+Recognizable public labels; ECN rows show discovery/reuse, not just truth-table validity.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+[VERIFY] Identity Axiom (classical/L0)
+         ∅  |-  P→P
+         independent verifier accepts this named theorem/law
+[VERIFY] Contradiction Law (classical/L0)
+         ∅  |-  ¬(P∧¬P)
+         independent verifier accepts this named theorem/law
+[DISC ] Modus Ponens (classical/L1)
+         P, P→Q  |-  Q
+         promoted DETACHMENT; library 0 -> 1
+[DISC ] Modus Tollens / Contraposition (classical/L2)
+         P→Q, ¬Q  |-  ¬P
+         promoted INVERSION; library 1 -> 2
+[DISC ] Hypothetical Syllogism (classical/L2)
+         P→Q, Q→R  |-  P→R
+         promoted COMPOSITION; library 2 -> 3
+[DISC ] Disjunctive Syllogism (left) (classical/L3)
+         P∨Q, ¬P  |-  Q
+         promoted ELIMINATION; library 3 -> 4
+[DISC ] Disjunctive Syllogism (right) (classical/L3)
+         P∨Q, ¬Q  |-  P
+         promoted ELIMINATION; library 4 -> 5
+[SOLVED] Resolution / contradiction closure (classical/L4)
+         P, ¬P  |-  ⊥
+         closed by an already-promoted library technique
+
+Library after classical board: 5 techniques
+Types: DETACHMENT, INVERSION, COMPOSITION, ELIMINATION, ELIMINATION
+
+────────────────────────────────────────────────────────────────────────────────────────────
+CLASSICAL LOGIC · Peirce / LEM / Nishimura
+The audience-friendly headline: ECN can close named classical theorems and promote generic discharge techniques.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+[SOLVED] Peirce's Law (classical/L5+)
+         ∅  |-  ((P→Q)→P)→P
+         valid=true, solved=true
+[SOLVED] Law of Excluded Middle (classical/L5+)
+         ∅  |-  P∨¬P
+         closed after the reductio technique is in the library; same generic family
+[SOLVED] Nishimura Formula N6 (classical/L5+)
+         ∅  |-  ((P→Q)→R)→((R→P)→(S→P))
+         valid=true, solved=true
+[SOLVED] Complex Inference (classical/composite)
+         Peirce + LEM + Nishimura are theorem-level, empty-premise targets
+         friendly label for the public board; experts can inspect the formulas above
+
+════════════════════════════════════════════════════════════════════════════════════════════
+DOMAIN 2 OF 3 · MATHEMATICS
+One continuous climb; every rung states its evidence strength and boundary.
+════════════════════════════════════════════════════════════════════════════════════════════
+
+
+────────────────────────────────────────────────────────────────────────────────────────────
+MATHEMATICS · Foundation — Equality to Two-Step Solving
+An empty technique library grows from equality moves to solve-for-x, then closes a harder equation by reuse alone.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+Given: variables, numbers, add/subtract, equality, equation access, and a step checker.
+Not given: symmetry, transitivity, an algebra method, or a solve-for-x rule.
+The mathematical meaning is shown first; ECN's internal program remains visible as supporting evidence.
+
+[VERIFY] Identity check (M0)
+         ∅  |-  x = x
+         A quantity equals itself. This checks the verifier; it is not counted as a discovery. Example: If x is 4, this simply checks 4 = 4.
+[VERIFY] Adding zero (M1)
+         ∅  |-  (x + 0) = x
+         Adding nothing changes nothing. This is another verifier check, not a learned technique. Example: 4 + 0 = 4.
+[VERIFY] Zero on the other side (M1)
+         ∅  |-  (0 + x) = x
+         The same basic check with zero written first. Example: 0 + 4 = 4.
+[DISC ] Reverse an equality (M2)
+         x = y  |-  y = x
+         If two expressions are equal, the equality can be read in the opposite direction. Example: From 2 + 3 = 5, conclude 5 = 2 + 3. [engine: MAKE_EQ(RIGHT(in0), LEFT(in0))]
+[DISC ] Chain equalities (M2)
+         x = y, y = z  |-  x = z
+         If the first thing equals the second and the second equals the third, the endpoints are equal. Example: If a = b and b = 10, then a = 10. [engine: MAKE_EQ(LEFT(in0), RIGHT(in1))]
+[SOLVED] Carry equality through an addition (M2)
+         x = y, (y + c) = z  |-  (x + c) = z
+         It builds a useful intermediate and combines it with an earlier equality technique. Example: From x = y and y + 3 = 8, conclude x + 3 = 8. [engine: MAKE_EQ(RIGHT(in0), MAKE_ADD(LEFT(in1), ARG1(LEFT(in0))))]
+[SOLVED] Reuse equality reversal (M2)
+         p = q  |-  q = p
+         The earlier symmetry technique works on unfamiliar symbols, so no new technique is added. Example: The same rule works with p and q instead of x and y. [engine: MAKE_EQ(RIGHT(in0), LEFT(in0))]
+[DISC ] Isolate an unknown in one step (M3)
+         (x + c) = d  |-  x = (d - c)
+         Subtraction was available, but the system had to discover how to use it to isolate the unknown. Example: x + 3 = 7, therefore x = 7 - 3 = 4. [engine: MAKE_EQ(ARG0(LEFT(in0)), MAKE_SUB(RIGHT(in0), ARG1(LEFT(in0))))]
+[SOLVED] Solve a two-step equation by reuse (M3)
+         ((x + c) + e) = d  |-  x = ((d - e) - c)
+         The one-step technique is applied twice, closing a harder problem without a new rule. Example: x + 3 + 2 = 10, therefore x = 10 - 2 - 3 = 5.
+[VERIFY] False leap (M2)
+         x = y, z = w  |-  x = w
+         The equalities are unrelated, so the conclusion does not follow. ECN must refuse it. Searched 8004 candidates and admitted none.
+[VERIFY] Answer-Leakage Prevention Check (math0/governance)
+         primitive vocabulary audit
+         no algebra-chapter answer is hidden in a primitive name
+
+What accumulated: reverse equality → chain equality → payoff composition → isolate x → reuse twice for a two-step equation.
+Math-0 library: MATH_TECH_1=MAKE_EQ(RIGHT(in0), LEFT(in0)) | MATH_TECH_2=MAKE_EQ(LEFT(in0), RIGHT(in1)) | MATH_TECH_3=MAKE_EQ(RIGHT(in0), MAKE_ADD(LEFT(in1), ARG1(LEFT(in0)))) | MATH_TECH_4=MAKE_EQ(ARG0(LEFT(in0)), MAKE_SUB(RIGHT(in0), ARG1(LEFT(in0))))
+
+────────────────────────────────────────────────────────────────────────────────────────────
+MATHEMATICS · Constructive Arithmetic — Multiplication to Division
+Strength labels distinguish search discoveries from compositions over previously earned tools.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+[DISCOVERED] search selected a reusable construction without being given its textbook definition
+[COMPOSED  ] later structure was assembled from an earlier earned construction
+[CANDIDATE ] bounded evidence; not a promoted universal theorem
+
+[CAPTUR] DISCOVERED · Multiplication as Repeated Addition (math0/definition)
+         MUL(P0,P1) := ?
+         ITERATE(ADD, P0, P1); selected from 68 candidates with 58 Z3 checks
+[CAPTUR] CANDIDATE · Distributivity Law Record (math0/law)
+         MUL(P0, ADD(P1, P2)) = ADD(MUL(P0, P1), MUL(P0, P2))
+         held-out ok; universal capstone ok; registry canRewrite=false
+[CAPTUR] COMPOSED · Exponentiation via Earned Multiplication (math0/tower)
+         POW(P0,P1) := ?
+         ITERATE(MUL, P0, P1); consumes a live MUL construct-license
+[CAPTUR] DISCOVERED · Constructive Division (math0/mu-operator)
+         given (d,a), discover q=count and r=accumulator
+         WHILE_FOLD(acc:=in0; while acc ge in1: acc:=sub(acc,in1), count++) → (count, acc); 23/4 -> q=5, r=3; the remainder emerged as residual state
+
+────────────────────────────────────────────────────────────────────────────────────────────
+MATHEMATICS · Governed Tower — Quadratic Structure to Calculus Evidence
+One live path now shows what was composed, what the curriculum introduced, and what remains instance evidence rather than theorem.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+[COMPOSED] assembled from previously earned, licensed structures
+[UNLOCK  ] a new representation or concept was introduced by the curriculum
+[DERIVED ] a checked result was built after that unlock
+[EVIDENCE] bounded instances support a candidate; no universal theorem is claimed
+
+[CAPTUR] COMPOSED · Quadratic Expression Equivalence (math0/D)
+         (x+1)^2  ≡  x^2+2x+1
+         value=EQUIVALENT; premise-free ∀-equivalence; Z3 NRA ACCEPTED. This is quadratic algebra, not a general quadratic-equation solver.
+[SOLVED] UNLOCK + DERIVED · Function Evaluation (math0/E)
+         f(x)=x+2; f(3)=5
+         value=5; evaluation of 'showcase-add-two' at [3]; Z3 ground-verified=true. Function-as-object was a curriculum unlock.
+[CAPTUR] COMPOSED · Exact Rational Slope (math0/E)
+         (1,3),(2,5)  →  slope=2/1
+         value=2/1; slope from (1,3),(2,5); exact rational (cross-mult judged on demand). Uses the licensed division/rational layer.
+[CAND ] UNLOCK + DERIVED · Difference-Quotient Limit Witness (math0/F)
+         f(x)=x^2  →  q(x,h)=2x+h  →  h:=0
+         value=((2 * x) + 0); q-witness identity [(((x + h) * (x + h)) - (x * x)) = (h * ((2 * x) + h))…]; Z3 ∀-identity ACCEPTED; h:=0 into q only. Caveats: quotient never materialized The limit concept was introduced; the division-free q-witness was synthesized and checked.
+[CAND ] DERIVED · Derivative of x^2 (math0/G)
+         D[x^2]  →  2x
+         value=((2 * x) + 0); witness-born derivative [(((x + h) * (x + h)) - (x * x)) = (h * ((2 * x) + h))…]; ACCEPTED. Caveats: DERIVATIVE_AS_LIMIT_CANDIDATE — not a differentiator Bounded derivative-as-limit candidate, not a general differentiator.
+[CAND ] DERIVED · Antiderivative Candidate (math0/H)
+         x^2  →  x^3/3
+         value=((x * x) * x)/3; certificate [(((((x + h) * (x + h)) * (x + h)) - ((x * x) * x)) - (h * (3…]; Chunk-G second-order certificate ACCEPTED. Caveats: zero constant term (explicit convention — antiderivatives are a family up to +C) Found by bounded inverse search with a certificate.
+[CAND ] EVIDENCE · Definite Integral by Two Independent Routes (math0/H)
+         integral[0,1] x^2 dx  →  1/3
+         value=1/3; DOUBLE evidence: certificate antiderivative + Riemann 1/n-fit, agreement judged; both sides born + cross-mult ACCEPTED. Caveats: INSTANCE_GATED · S_n fitted EXACTLY to A+B/n+C/n² at n∈{2,3,4,5,6} (unique: 3 unknowns, 5 points) Antiderivative-side and Riemann-side evidence must agree.
+[CAND ] EVIDENCE · FTC Instance (math0/H)
+         one checked function/interval row toward an FTC record
+         value=1/3; FTC_EVIDENCE_INSTANCE (one row toward the inert capstone; capstone itself needs 4+2 distinct rows); both sides born + agreement judged. Caveats: INERT — contributes evidence, claims nothing universal This is deliberately not an FTC theorem.
+[BOUND ] BOUNDARY · Universal Sum Theorem (math0/wall)
+         for all n: sum(i)=n(n+1)/2
+         no validated machinery proves ∀n claims — the induction wall stands, named (canUseProofAssistant typed false) A proof-system/induction bridge remains open.
+[BOUND ] BOUNDARY · General Quadratic Equation Solving (math0/scope)
+         ax^2+bx+c=0  →  general solution
+         Not demonstrated by the current live tower: it has quadratic composites/equivalence, not a general quadratic formula or arbitrary quadratic solver.
+
+════════════════════════════════════════════════════════════════════════════════════════════
+DOMAIN 3 OF 3 · GAME THEORY
+Finite payoff tables become response, stability, wall, and mixed-support records.
+════════════════════════════════════════════════════════════════════════════════════════════
+
+
+────────────────────────────────────────────────────────────────────────────────────────────
+GAME THEORY · From Profiles to an Earned Probability Object
+A compact G0→G5 story: inspect finite games, select reusable rules, surface a real wall, then close the bounded case.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+[SOLVED] Finite-Game Substrate (gametheory/G0)
+         2 players × 2 actions → enumerate every pure profile
+         4/4 profiles enumerated with payoff evidence
+[CAND ] Strict-Dominance Rule (gametheory/G1)
+         select the fold that survives verifier pressure
+         12 rule candidates → 1 survivor; reused on a fresh payoff table
+[CAND ] Best-Response Rule (gametheory/G2)
+         opponent action → complete maximal-response set
+         14 selectors → 1 survivor across 16 judged contexts
+[CAPTUR] Pure Mutual Best Responses (gametheory/G3B)
+         coordination table → all mutually stable pure profiles
+         found both pure profiles; did not collapse the set to one answer
+[BOUND ] No-Pure Boundary (gametheory/G4)
+         all pure profiles checked → accepted set is empty
+         4/4 profile failures evidenced; pure-profile reasoning stops and requests the G5 object
+[CAPTUR] Exact Mixed-Support Closure (gametheory/G5)
+         asymmetric 2×2 wall → exact support-indifference candidate
+         row p(a)=2/3; column q(x)=1/3; exact integer identities
+[QUAR  ] Game-Theory Claim Boundary (gametheory/status)
+         G0–G5 finite-game candidate ladder
+         SELF_TESTED_UNVALIDATED; bounded 2×2 full-support lane; not a general game solver or theorem claim
+
+════════════════════════════════════════════════════════════════════════════════════════════
+CROSS-DOMAIN CODA
+The same public contract preserves each domain's native evidence and typed walls.
+════════════════════════════════════════════════════════════════════════════════════════════
+
+
+────────────────────────────────────────────────────────────────────────────────────────────
+CROSS-DOMAIN CODA · One Reasoning Spine
+The same resolveOnSpine request surface routes into each domain without rewriting its native outcome or evidence.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+[SOLVED] Classical through the Spine (shared/classical)
+         A∧B  |-  A
+         verdict=solved; solved with technique evidence
+[SOLVED] Math-0 through the Spine (shared/math0)
+         evaluate 2 + 3
+         verdict=solved; SOLVED-valid; value=5
+[SOLVED] Game Theory through the Spine (shared/gametheory)
+         enumerate a 2×2 game
+         verdict=solved; SOLVED-valid-profile-enumeration
+[BOUND ] Typed Failure Is a First-Class Result (shared/walls)
+         classical:BLOCKED-unsupported-fragment | math0:BLOCKED-induction-wall | gametheory:BLOCKED-discovery-not-implemented-G0
+         the common surface reports what ran out of road; it does not manufacture a success
+[VERIFY] Cross-Domain Contract (shared/proof)
+         one request shape → native outcome + solved/wall/undecided verdict
+         the façade preserves each domain result; npm run test:spike-spine-facade runs the full conformance proof
+
+────────────────────────────────────────────────────────────────────────────────────────────
+CROSS-DOMAIN CODA · FOL Pivot
+First-order logic now has real reach, and equality marks the honest boundary/pivot into domain packs.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+[SOLVED] Universal Instantiation (FOL/Stage-1)
+         ∀x(P(x)→Q(x)), P(a)  |-  Q(a)
+         closed by an already-promoted library technique
+[SOLVED] Existential Generalization (FOL/Stage-4)
+         ∀x(P(x)→Q(x)), ∃x(P(x))  |-  ∃x(Q(x))
+         uses existential witness handling plus verifier-gated discharge
+[SOLVED] Function Symbols (FOL/Stage-4)
+         ∀x(P(x)→P(f(x))), P(a)  |-  P(f(f(a)))
+         nested-term instantiation; no unbounded term generator
+[SOLVED] Equality With Supplied Axiom (FOL/pivot)
+         ∀x∀y(x=y→y=x), a=b  |-  b=a
+         equality works when supplied as a domain axiom through FOL machinery
+[BOUND ] Equality Reflexivity (FOL/pivot)
+         ∅  |-  ∀x(x=x)
+         Z3-verifiable, but not axiom-free discovered; this is the pivot signal to math/domain packs
+
+────────────────────────────────────────────────────────────────────────────────────────────
+Claim Discipline — What the Labels Mean
+These labels are part of the demo on purpose: they prevent a strong spike from being oversold.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+[QUAR  ] R-MUL Forward Rediscovery (math0/quarantine)
+         carrier-assisted / Tier-0.5 multiplication lane
+         EMERGENCE_CANDIDATE; SELF_TESTED_UNVALIDATED; SPIKE-BRANCH-ONLY; not unquarantined
+[QUAR  ] MUL Definition (math0/candidate)
+         MUL(P0,P1) := ITERATE(ADD, P0, P1)
+         DEFINITION_CANDIDATE; construct-license only; no rewrite/unfold grant
+[QUAR  ] Law Records (math0/candidate)
+         example: distributivity-shaped law record
+         LAW_CANDIDATE; record/recognition only; canRewrite=false, canGenerateCandidates=false
+[QUAR  ] POW Definition (math0/candidate)
+         POW(P0,P1) := ITERATE(MUL, P0, P1)
+         POW_DEFINITION_CANDIDATE; depends on provisional MUL license; tower-ablation required
+[QUAR  ] Division Capture (math0/candidate)
+         WHILE_FOLD subtraction -> quotient + remainder
+         CONSTRUCTIVE_DIVISION_CANDIDATE; REMAINDER_FELL_OUT; MU_OPERATOR_UNLOCKED; no headline change
+[BOUND ] Public Claim Boundary (governance)
+         showcase != unquarantine
+         use as a demo board; cite tests/reports for validation claims
+
+════════════════════════════════════════════════════════════════════════════════════════════
+UNIFIED DEMO COMPLETE
+Three domains. One failure-to-reuse pattern. Claim boundaries preserved.
+════════════════════════════════════════════════════════════════════════════════════════════
+
+[LIVE PATHS 3/3] Classical logic, math-0, and game theory all produced live evidence.
+[SHARED SPINE] All three domains were routed through the same solved / wall / undecided contract.
+[CLAIMS INTACT] Candidate and quarantine evidence remains visibly bounded, not promoted.
+
+For the deleted-rung assay suites: npm run reproduce

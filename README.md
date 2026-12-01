@@ -1,4 +1,10 @@
-# ECN Reasoning Showcase and Deleted-Rung Assay
+# ASECN — Abhishek Srivastava's Evolutionary Contradiction Network
+
+**Pronounced AY-sek-en. Created by Abhishek Srivastava.**
+
+Watch a symbolic system build, check, and reuse reasoning procedures across logic, mathematics, and game theory. ASECN is the public project name; the underlying architecture and historical code retain the name **ECN**.
+
+This **v0.1.1** release contains the guided reasoning showcase and the deleted-rung assay. It is an experimental research artifact, not a general-purpose reasoner.
 
 > **Scoped claim:** *This repository packages two verified views of the `2ca315c` Evolutionary Contradiction Network (ECN) prototype: (1) a guided 3-domain live reasoning showcase across Classical Logic, Math-0, and Game Theory, and (2) the Z3-verified Deleted-Rung curriculum-extension assay (OI-117 Stages 1 & 2) with unforgeable scorer-token governance controls (OI-116).*
 
@@ -13,6 +19,8 @@ This repository is a self-contained TypeScript extraction from ECN commit `2ca31
 Requires Node.js and npm (tested on Node 22.23.1 / npm 10.9.8; Node 20+ supported).
 
 ```bash
+git clone https://github.com/abhisri/asecn.git
+cd asecn
 npm ci
 npm run showcase
 ```
@@ -25,9 +33,12 @@ npm run showcase:technical
 ```
 
 ### Showcase scope & baseline qualifications
+
 - **“Normal solver” means this learning-disabled baseline:** The showcase compares ECN with learning/technique-search disabled against ECN with learning enabled — it is not a benchmark against Z3 or ordinary external solvers generally.
 - **Supplied primitives and curriculum:** An empty technique library does not mean zero built-in machinery; each domain supplies its primitive vocabulary, candidate grammar, curriculum, and formal verifier.
 - **Reuse is mechanism illustration, not blind evaluation:** Logic's new-symbol reuse is renamed-instance reuse; Game Theory's withheld three-action table is withheld from that discovery call, not blind to the developer. The Game Theory audience story demonstrates live discovery and checked reuse without a disabled-learning arm.
+- **Presenter modifications:** `showcase_runner.ts` and its audience test were adapted from the pinned source for clearer wording and correct failure reporting. The three other added showcase dependencies are verbatim copies; existing engine files retain their reviewed bytes.
+- **Failure-only test switch:** `ECN_SHOWCASE_TEST_FAIL_GT=1` deliberately makes the audience game-theory story fail. It is used by the negative controls, cannot force a success, and should be unset for the normal demo.
 
 ---
 
@@ -92,8 +103,11 @@ This is a **formal-methods and auditable-governance prototype**, not an open-end
 
 ---
 
-## Related Repositories (`v0.1.0` ECN Suite)
-* **`ecn-deleted-rung-standalone`** (this repo) — Canonical `2ca315c` Deleted-Rung Assay (OI-117 / OI-116, `60/60` passing) and human-gated governance reference.
+## Related Research Prototypes
+
+Historical artifact names are retained in the evidence. The other prototypes listed here are separate projects and are not included in this publication.
+
+* **`asecn`** (this repo; previously packaged as `ecn-deleted-rung-standalone`) — Canonical `2ca315c` reasoning showcase, Deleted-Rung Assay (OI-117 / OI-116, `60/60` passing), and human-gated governance reference.
 * **`ecn-unified-self-curriculum`** — Canonical `2ca315c` `math0` self-curriculum wall climber + interleaved contradiction-guard wrapper (`23/23` demo).
 * **`ecn-universal-core`** — Experimental domain-agnostic `Term`-unification core prototype across Classical Logic, Math0 (Z3), and Game Theory (`29/29` demo).
 
@@ -104,9 +118,10 @@ A candidate future direction for `ecn-universal-core` is a minimal **interval-ge
 
 ## Provenance & License
 
-* **Source pin:** extracted byte-for-byte from `ECN Code` commit `2ca315c` (all 8 core loop-machinery files verified with zero drift against HEAD).
+* **Source pin:** ECN commit `2ca315c3d44c934e93943a4a78772c0929d8be0d`, with the disclosed `definedSymbol.ts` snapshot patch and presenter/test adaptations described above. Branding does not change the reviewed engine.
 * **License:** Apache License 2.0 (`LICENSE`, `NOTICE`).
+* **Attribution:** cite Abhishek Srivastava and ASECN using [CITATION.cff](CITATION.cff).
 
 ## Release evidence
 
-This unpublished `v0.1.0` release candidate includes [fresh clean-install reproduction evidence](RELEASE_REPRODUCTION.md), [historical-evidence boundaries](HISTORICAL_EVIDENCE.md), and [export provenance](RELEASE_PROVENANCE.json). Verify bundled bytes with `npm run verify:release`. Historical development results are not a new scientific evaluation.
+See the [v0.1.1 release notes](RELEASE_NOTES_v0.1.1.md), [ASECN packaging reproduction](ASECN_REPRODUCTION.md), [earlier clean-install evidence](RELEASE_REPRODUCTION.md), [showcase evidence](SHOWCASE_REPRODUCTION.md), [historical-evidence boundaries](HISTORICAL_EVIDENCE.md), and [export provenance](RELEASE_PROVENANCE.json). Verify bundled bytes with `npm run verify:release`. Historical development results are not a new scientific evaluation. The preserved `v0.1.0` tag predates the showcase; use **v0.1.1** for this public package.
