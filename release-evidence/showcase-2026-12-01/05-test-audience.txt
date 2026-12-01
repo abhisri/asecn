@@ -1,0 +1,20 @@
+
+> ecn-deleted-rung-standalone@0.1.0 test:audience
+> node scripts/run_ts.js tests/unified_demo_audience.test.ts
+
+PASS opens with the solver-versus-ECN distinction
+PASS states the decisive rulebook-growth distinction
+PASS shows the learning-disabled stop
+PASS explains that solvers act as examiners rather than method suppliers
+PASS logic visibly grows its rulebook from zero to one
+PASS logic reuses the method without adding a second rule
+PASS math distinguishes learning a procedure from returning a value
+PASS game theory uses a genuinely different held-out table
+PASS all three causal stories complete live
+PASS default output keeps the research appendix out of the student path
+PASS default output points advanced readers to the technical mode
+PASS scope remains honest
+PASS negative control (audience mode): injected failure exits nonzero and suppresses all-success summaries
+PASS negative control (--technical mode): injected audience failure exits nonzero and suppresses LIVE PATHS 3/3
+
+Unified demo audience contract: 14/14

@@ -1,6 +1,6 @@
 {
   "schema": "ecn-public-export-provenance-v1",
-  "preparedAt": "2026-11-30T10:31:43.654958+05:30",
+  "preparedAt": "2026-12-01T21:28:43.301158+05:30",
   "repository": "ecn-deleted-rung-standalone",
   "status": "unpublished local release candidate; no remote configured",
   "privateSourceCommit": "0ee1a5d225bb8b1d6669192d5dbe3958c10c8e1c",
@@ -55,15 +55,20 @@
     },
     {
       "path": "README.md",
-      "exportSha256": "cf083bbad0c324bd270ba1759594b67bd955268e718363b15f53bde64b81fb33",
+      "exportSha256": "1092001e661685cfc7458e9c07d076f66d85189a118f806977b1a5d5c9bd5995",
       "sourceRelativePath": "README.md",
       "sourceCommitSha256": "bdf6c187e5525ac27d61d893111268fe88dede923677979f1071d59248e5d77b",
-      "derivation": "public documentation derivative (scope, links, or reproduction notes)"
+      "derivation": "updated in 2026-12-01 showcase packaging revision"
     },
     {
       "path": "RELEASE_REPRODUCTION.md",
       "exportSha256": "d507323ab79d66c5b1d1eb3f391f1a6ebbc78e762e5bd3d4da9ecb46f216a00b",
       "derivation": "release packaging metadata or verification helper"
+    },
+    {
+      "path": "SHOWCASE_REPRODUCTION.md",
+      "exportSha256": "3899468c0d0bff84d2693ff60a19cab14e7effaef989e3b64da1c22420bcf710",
+      "derivation": "new showcase packaging document"
     },
     {
       "path": "SNAPSHOT_NOTES.md",
@@ -88,10 +93,10 @@
     },
     {
       "path": "package.json",
-      "exportSha256": "50fd701dff3f0e2af6e1c1af236c42c115cdb6d286eb24f8f7f10db7b1c51dd6",
+      "exportSha256": "4a86fd60fff4da8e3c1d0a777040e9bd7dad1530cafd279839f03c42699612d2",
       "sourceRelativePath": "package.json",
       "sourceCommitSha256": "e5b9a340c5fdf8d73cd66b7f06942a83f5b07b5ad024d2c1ee83069b40813cdb",
-      "derivation": "Apache-2.0 release licensing/packaging metadata; dependency resolutions unchanged"
+      "derivation": "updated in 2026-12-01 showcase packaging revision"
     },
     {
       "path": "release-evidence/01-npm-ci.txt",
@@ -114,6 +119,41 @@
       "derivation": "fresh 2026-11-30 clean-install reproduction evidence"
     },
     {
+      "path": "release-evidence/showcase-2026-12-01/01-npm-ci.txt",
+      "exportSha256": "eb8d06dc1e21ed8a137a40b9fe6c48b17827f31281cca7cca0281df5737633fd",
+      "derivation": "new 2026-12-01 clean-install showcase verification evidence"
+    },
+    {
+      "path": "release-evidence/showcase-2026-12-01/02-typecheck.txt",
+      "exportSha256": "872a052b1c41ffcf8d6e795af3ef069a9feb24a11a34e1e1c2436f1854d6804f",
+      "derivation": "new 2026-12-01 clean-install showcase verification evidence"
+    },
+    {
+      "path": "release-evidence/showcase-2026-12-01/03-showcase-audience.txt",
+      "exportSha256": "305bea848a61837ca963b8a4834da7b963ed1936fc5cb1fb36108c48d614da22",
+      "derivation": "new 2026-12-01 clean-install showcase verification evidence"
+    },
+    {
+      "path": "release-evidence/showcase-2026-12-01/04-showcase-technical.txt",
+      "exportSha256": "184d124f992137177439272b69ce767845ef95a23605225df86202b34f631f5a",
+      "derivation": "new 2026-12-01 clean-install showcase verification evidence"
+    },
+    {
+      "path": "release-evidence/showcase-2026-12-01/05-test-audience.txt",
+      "exportSha256": "b8174dca3c74c84986d14799ef4dc30809dda09426868932f88865f4ccec288f",
+      "derivation": "new 2026-12-01 clean-install showcase verification evidence"
+    },
+    {
+      "path": "release-evidence/showcase-2026-12-01/06-reproduce.txt",
+      "exportSha256": "b01e6e637c8ecde51a1b1e583baa351416e3a08ff8755b0e643a499a8bbdae48",
+      "derivation": "new 2026-12-01 clean-install showcase verification evidence"
+    },
+    {
+      "path": "release-evidence/showcase-2026-12-01/RECEIPT.json",
+      "exportSha256": "5f22d04f37757e5133cb866a364c66190b3d5a96e24213dfa3899fb9441408b1",
+      "derivation": "new 2026-12-01 clean-install showcase verification evidence"
+    },
+    {
       "path": "scripts/generate_gold_novelty_coverage_manifest.ts",
       "exportSha256": "298ed27717b50b186f674a125e009bb8f471cfe0e65013d004be6909e8ee1f11",
       "sourceRelativePath": "scripts/generate_gold_novelty_coverage_manifest.ts",
@@ -133,6 +173,11 @@
       "sourceRelativePath": "scripts/reproduce.js",
       "sourceCommitSha256": "436c983f3341c9e60034ecb5cd4b11a60a1a4c31ada5116359933c3429406761",
       "derivation": "unchanged from private HEAD (0ee1a5d2)"
+    },
+    {
+      "path": "scripts/run_ts.js",
+      "exportSha256": "4947fb0dcb27e26e20cda0520f2ac1794b6c46a3d447a673bf883ed026201dfd",
+      "derivation": "cross-platform ts-node runner helper"
     },
     {
       "path": "scripts/verify_release.js",
@@ -616,6 +661,11 @@
       "derivation": "unchanged from private HEAD (0ee1a5d2)"
     },
     {
+      "path": "src/domains/math0/constructiveDivision.ts",
+      "exportSha256": "127cda596d5d7fbb2ed73f62c569130a64ab592542e4673181739b5dc71870dc",
+      "derivation": "verbatim from 2ca315c3"
+    },
+    {
       "path": "src/domains/math0/controlPrimitives.ts",
       "exportSha256": "f42a3bd51a45e4259faf09f93a5982c443a487ab33bfcf20528e521f49e4b14d",
       "sourceRelativePath": "src/domains/math0/controlPrimitives.ts",
@@ -796,6 +846,11 @@
       "sourceRelativePath": "src/domains/math0/verifier.ts",
       "sourceCommitSha256": "7465ff4e8fbe84620343e97a56b37e16ad63ac505839e862b62687ebbab8f6ca",
       "derivation": "unchanged from private HEAD (0ee1a5d2)"
+    },
+    {
+      "path": "src/problems/phase2b.ts",
+      "exportSha256": "7606b0e7f76310341255743a6bd4130667df83b6c8b37f6aaf8fbe592e4aa18e",
+      "derivation": "verbatim from 2ca315c3"
     },
     {
       "path": "src/run/goldHuntActivationManifests.ts",
@@ -1015,6 +1070,16 @@
       "derivation": "unchanged from private HEAD (0ee1a5d2)"
     },
     {
+      "path": "src/run/showcase_runner.ts",
+      "exportSha256": "cb02eabd7fbafc55625c0510a9a099bb7de9ebc16f18d987e467f0686837fac5",
+      "derivation": "extracted from 2ca315c3 + bounded presenter failure-propagation & baseline-wording fix"
+    },
+    {
+      "path": "src/run/terminalPresentation.ts",
+      "exportSha256": "c34963144957a5d3b21ba914e8ab549d25d192e3d2ca322e2604a2ca53fdf1df",
+      "derivation": "verbatim from 2ca315c3"
+    },
+    {
       "path": "src/spike/algebraicBoundaryProbe.ts",
       "exportSha256": "ba6996b7bd324aca0ca1af77a3f48598cada127e22ebc65bc8f5d9f3527b1edb",
       "sourceRelativePath": "src/spike/algebraicBoundaryProbe.ts",
@@ -1134,6 +1199,11 @@
       "derivation": "unchanged from private HEAD (0ee1a5d2)"
     },
     {
+      "path": "tests/unified_demo_audience.test.ts",
+      "exportSha256": "810ad7f373578cff14adf02a216ef35143bc3c0cffb1d42790834022af5af6a4",
+      "derivation": "extracted from 2ca315c3 + 2 failure-propagation negative controls"
+    },
+    {
       "path": "tsconfig.json",
       "exportSha256": "edba8641f46053743225b50438ae71c499f3c09e080814c77b36baa0a58afa76",
       "sourceRelativePath": "tsconfig.json",
@@ -1141,5 +1211,20 @@
       "derivation": "unchanged from private HEAD (0ee1a5d2)"
     }
   ],
-  "omittedPrivateFiles": []
+  "omittedPrivateFiles": [],
+  "showcasePackagingRevision": {
+    "baseCommitPreserved": "24350bb935b91986505b0f1bcaf7ac282afd0af9",
+    "baseTagPreserved": "v0.1.0",
+    "canonicalSourcePin": "2ca315c3d44c934e93943a4a78772c0929d8be0d",
+    "addedShowcaseFiles": {
+      "src/run/showcase_runner.ts": "extracted from 2ca315c3 + bounded presenter failure-propagation & baseline-wording fix",
+      "src/run/terminalPresentation.ts": "verbatim from 2ca315c3",
+      "src/problems/phase2b.ts": "verbatim from 2ca315c3",
+      "src/domains/math0/constructiveDivision.ts": "verbatim from 2ca315c3",
+      "tests/unified_demo_audience.test.ts": "extracted from 2ca315c3 + 2 failure-propagation negative controls",
+      "scripts/run_ts.js": "cross-platform ts-node runner helper"
+    },
+    "existingEngineFilesModified": false,
+    "historicalReceiptsModified": false
+  }
 }

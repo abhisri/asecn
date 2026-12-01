@@ -1,31 +1,53 @@
-# ECN Deleted-Rung Assay (OI-117 / OI-116 Standalone)
+# ECN Reasoning Showcase and Deleted-Rung Assay
 
-> **Scoped claim:** *We study whether typed failure records can drive a bounded curriculum extension: the system frames missing intermediate competencies from recorded boundary walls, validates their transfer against held-out Z3 ground truth, stages verified prerequisites with explicit consumption edges, and stops at human-gated admission (`NO_INSTALL`).*
+> **Scoped claim:** *This repository packages two verified views of the `2ca315c` Evolutionary Contradiction Network (ECN) prototype: (1) a guided 3-domain live reasoning showcase across Classical Logic, Math-0, and Game Theory, and (2) the Z3-verified Deleted-Rung curriculum-extension assay (OI-117 Stages 1 & 2) with unforgeable scorer-token governance controls (OI-116).*
 
-This repository is a self-contained ~144-file TypeScript import-closure extraction of the **Deleted-Rung Test** (OI-117 Stages 1 & 2) and **Scorer-Token Governance Controls** (OI-116) from the Evolutionary Contradiction Network (ECN) codebase (pinned at source commit `2ca315c`; note: `src/domains/math0/definedSymbol.ts` includes an enumeration-cap metadata patch preserved from the snapshot baseline).
+This repository is a self-contained TypeScript extraction from ECN commit `2ca315c3d44c934e93943a4a78772c0929d8be0d` (note: `src/domains/math0/definedSymbol.ts` retains the previously disclosed enumeration-cap metadata patch from the snapshot baseline).
 
-> **Search-guidance gap vs. founding ECN design:** In this `2ca315c` canonical engine closure, contradiction comparison is default-off, RSG has no rewrite-constructing consumer, and EUCE operates as a post-search promotion gate rather than an in-search candidate orderer. This repo demonstrates the governance, deleted-rung framing, and staging machinery — not live contradiction-directed search.
-
-It runs end-to-end against real Z3 (`z3-solver`) in under 15 seconds with a single command.
+> **Search-guidance gap vs. founding ECN design:** In this `2ca315c` canonical engine closure, contradiction comparison is default-off, RSG has no rewrite-constructing consumer, and EUCE operates as a post-search promotion gate rather than an in-search candidate orderer. This repo demonstrates the guided canonical showcase, governance, deleted-rung framing, and staging machinery — not live contradiction-directed search.
 
 ---
 
-## Quickstart
+## Quickstart — Watch the Guided 3-Domain Showcase
 
-Requires Node.js (tested on Node 25.9.0; Node 20+ supported).
+Requires Node.js and npm (tested on Node 22.23.1 / npm 10.9.8; Node 20+ supported).
 
 ```bash
 npm ci
-npm run reproduce
+npm run showcase
 ```
 
-Expected result:
+For the full technical board (showing Identity Axiom **VERIFIED**, Modus Ponens / Modus Tollens / Hypothetical Syllogism / Disjunctive Syllogisms **DISCOVERED**, plus Math-0 and Game Theory candidate/quarantine boundaries):
+
+```bash
+npm run showcase:technical
+# or: npm run demo:unified -- --technical
+```
+
+### Showcase scope & baseline qualifications
+- **“Normal solver” means this learning-disabled baseline:** The showcase compares ECN with learning/technique-search disabled against ECN with learning enabled — it is not a benchmark against Z3 or ordinary external solvers generally.
+- **Supplied primitives and curriculum:** An empty technique library does not mean zero built-in machinery; each domain supplies its primitive vocabulary, candidate grammar, curriculum, and formal verifier.
+- **Reuse is mechanism illustration, not blind evaluation:** Logic's new-symbol reuse is renamed-instance reuse; Game Theory's withheld three-action table is withheld from that discovery call, not blind to the developer. The Game Theory audience story demonstrates live discovery and checked reuse without a disabled-learning arm.
+
+---
+
+## Run the Deleted-Rung Assay & Verification Suites
+
+```bash
+npm run typecheck
+npm run test:audience
+npm run reproduce
+npm run verify:release
+```
+
+Expected results:
+* **Audience showcase contract (`npm run test:audience`)** — `14/14` (12 positive contract checks + 2 failure-propagation negative controls across audience & technical modes)
 * **Stage 1 (`tests/concept_ladder_ablation_signed.ts`)** — `14 passed, 0 failed`
 * **Stage 2 (`tests/r1r2_full_loop_poc.ts`)** — `39 passed, 0 failed`
 * **OI-116 (`tests/oi116_scorer_token_controls.test.ts`)** — `7 passed, 0 failed`
-* **Total:** `60 passed, 0 failed`
+* **Deleted-rung total (`npm run reproduce`):** `60 passed, 0 failed`
 
-You can also run each suite individually:
+You can also run each deleted-rung suite individually:
 
 ```bash
 npm run reproduce:stage1

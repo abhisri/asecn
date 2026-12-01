@@ -1,10 +1,14 @@
 {
   "name": "ecn-deleted-rung-standalone",
   "version": "0.1.0",
-  "description": "Reproducible standalone harness for ECN's Z3-verified deleted-rung curriculum-extension assay (OI-117 Stages 1 & 2 + OI-116 scorer-token controls).",
+  "description": "ECN Reasoning Showcase and Deleted-Rung Assay (OI-117 Stages 1 & 2 + OI-116 scorer-token controls + guided 3-domain canonical showcase).",
   "private": false,
   "license": "Apache-2.0",
   "scripts": {
+    "showcase": "node scripts/run_ts.js src/run/showcase_runner.ts",
+    "showcase:technical": "node scripts/run_ts.js src/run/showcase_runner.ts --technical",
+    "demo:unified": "node scripts/run_ts.js src/run/showcase_runner.ts",
+    "test:audience": "node scripts/run_ts.js tests/unified_demo_audience.test.ts",
     "reproduce": "node scripts/reproduce.js",
     "reproduce:stage1": "node scripts/reproduce.js --only=stage1",
     "reproduce:stage2": "node scripts/reproduce.js --only=stage2",

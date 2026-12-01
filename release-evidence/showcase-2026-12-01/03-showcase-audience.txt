@@ -1,0 +1,111 @@
+
+> ecn-deleted-rung-standalone@0.1.0 showcase
+> node scripts/run_ts.js src/run/showcase_runner.ts
+
+📋 VerificationService: Using existing TruthTableVerifier
+
+╔══════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                            ║
+║  ECN — A SYMBOLIC SYSTEM THAT LEARNS FROM FAILURE                                          ║
+║  UNIFIED DEMO: CLASSICAL LOGIC · MATH-0 · GAME THEORY                                      ║
+║                                                                                            ║
+║  ECN asks whether a machine can build and reuse some of its own reasoning tools            ║
+║  instead of being handed every rule in advance.                                            ║
+║                                                                                            ║
+║  TRY A TASK  →  HIT A WALL  →  BUILD CANDIDATES  →  CHECK THEM  →  REUSE SURVIVORS         ║
+║                                                                                            ║
+║  A wall is useful evidence: it tells ECN exactly what its present tools cannot do.         ║
+║                                                                                            ║
+╚══════════════════════════════════════════════════════════════════════════════════════════╝
+
+────────────────────────────────────────────────────────────────────────────────────────────
+FIRST: A NORMAL SOLVER VS ECN
+The distinction is not the final answer. It is whether the rulebook can grow.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+  Imagine two students facing a question that needs a method missing from their formula book.
+
+  NORMAL SOLVER (ECN WITH LEARNING DISABLED)
+    Uses only the fixed rules already written in this baseline's book.
+    If the needed rule is absent, it stops. Its book is unchanged.
+
+  ECN
+    Starts with supplied primitive vocabulary, candidate grammar, curriculum, and a checker,
+    but an incomplete rulebook. When it stops, it proposes possible methods, lets the checker
+    reject bad ones, writes a surviving method into its rulebook, and tests reuse.
+
+  Important: ECN still uses ordinary solvers and verifiers.
+  They act like the examiner checking a proposed method. They do not supply the method.
+
+  The evidence to watch: learning OFF → stop; learning ON → rulebook grows; fresh task → reuse.
+
+────────────────────────────────────────────────────────────────────────────────────────────
+1 OF 3 · LOGIC — LEARN A MISSING REASONING MOVE
+Plain-English task: “It rains” and “if it rains, the road gets wet.” Must the road get wet?
+────────────────────────────────────────────────────────────────────────────────────────────
+
+  [1] LEARNING SWITCHED OFF
+      The fixed-rule engine stops: its rulebook contains no applicable reasoning move.
+  [2] ECN MEETS THE SAME GAP
+      It proposes a general move: from P and “P implies Q”, derive Q. Rulebook 0 → 1.
+  [3] THE EXAMINER CHECKS IT
+      The candidate is checked for soundness and on 20 symbolic variations before admission.
+  [4] NEW QUESTION, SAME METHOD
+      A and “A implies B” now gives B. No second rule was added: rulebook remains 1.
+
+  [CAUSAL DIFFERENCE SHOWN] The answer matters less than the rulebook growth and fresh-symbol reuse.
+
+────────────────────────────────────────────────────────────────────────────────────────────
+2 OF 3 · MATHEMATICS — LEARN A METHOD, NOT ONE ANSWER
+Task: isolate the unknown in x + c = d, then reuse the method on a harder equation.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+  [1] LEARNING SWITCHED OFF
+      With no solve-for-x rule and no candidate search, the engine cannot move from x + c = d to x = d − c.
+  [2] ECN SEARCHES FOR A METHOD
+      Subtraction is available, but the method is not. ECN discovers how to use it; rulebook 0 → 1.
+  [3] THE ARITHMETIC CHECKER TESTS EACH STEP
+      A proposed equation move is admitted only when the checker confirms that it preserves truth.
+  [4] HARDER QUESTION, NO NEW METHOD
+      x + c + e = d is solved by applying the learned one-step method twice. Rulebook remains 1.
+
+  [CAUSAL DIFFERENCE SHOWN] A calculator returns a value; this run adds and reuses a symbolic procedure.
+
+────────────────────────────────────────────────────────────────────────────────────────────
+3 OF 3 · GAME THEORY — LEARN WHAT TO LOOK FOR IN A NEW TABLE
+Task: discover a reusable rule for identifying an action that is always worse than another.
+────────────────────────────────────────────────────────────────────────────────────────────
+
+  [1] A TABLE CALCULATOR IS NOT ENOUGH
+      It can compare numbers in one payoff table, but it does not automatically leave behind a reusable rule.
+  [2] ECN COMPARES POSSIBLE RULES
+      12 candidate comparison rules are tried across several games; 1 survives every check.
+  [3] THE GAME JUDGE CHECKS THE SURVIVOR
+      Every claimed “always worse” action is checked against every opponent action in the finite table.
+  [4] UNSEEN PAYOFF TABLE
+      The surviving rule is reused on a different three-action game and returns checked dominance relations.
+
+  [LIVE DISCOVERY AND REUSE] The output is a reusable comparison rule, not merely one game’s answer.
+
+════════════════════════════════════════════════════════════════════════════════════════════
+WHAT ECN IS — IN ONE SENTENCE
+ECN is an experimental outer loop that turns a checked failure into a reusable symbolic method.
+════════════════════════════════════════════════════════════════════════════════════════════
+
+  It is not “a solver that solves more questions.”
+  It uses solvers as judges while it tries to grow the rulebook those solvers can apply.
+
+  What changed during this run:
+    LOGIC       no rule → one checked inference move → reused with renamed symbols
+    MATHEMATICS no method → one checked solve-for-x procedure → reused twice
+    GAME THEORY no pattern record → one survivor from a rule search → reused on a withheld table
+
+  Honest boundary: this is a research proof of concept, not a general-purpose reasoner.
+  For the complete research board, run: npm run demo:unified -- --technical
+
+════════════════════════════════════════════════════════════════════════════════════════════
+UNIFIED DEMO COMPLETE
+Three domains. Three live learn-then-reuse demonstrations.
+════════════════════════════════════════════════════════════════════════════════════════════
+
+[LIVE STORIES 3/3] Logic, mathematics, and game theory all completed their live demonstrations.
