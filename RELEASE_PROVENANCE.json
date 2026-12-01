@@ -1,8 +1,8 @@
 {
   "schema": "ecn-public-export-provenance-v1",
-  "preparedAt": "2026-12-01T23:29:27.629571+05:30",
+  "preparedAt": "2026-12-01T23:36:11.378850+05:30",
   "repository": "asecn",
-  "status": "ASECN v0.1.1 release package; see the public GitHub release for publication status",
+  "status": "ASECN v0.1.2 packaging correction; see public GitHub release for publication status",
   "privateSourceCommit": "0ee1a5d225bb8b1d6669192d5dbe3958c10c8e1c",
   "privateSourceRef": "codex/initial-snapshot",
   "priorStates": {
@@ -33,8 +33,8 @@
     },
     {
       "path": "CITATION.cff",
-      "exportSha256": "d3d5be3acb5216b9f78afee2b30de899a36003905b8e39e7a9eb1a7742ae24bc",
-      "derivation": "ASECN v0.1.1 branding/documentation metadata; previous bytes retained in parent commits"
+      "exportSha256": "369aae9d1d6ff63dcb9ff0d028d8c74c63754f41f9a5672427005c44eeaf0708",
+      "derivation": "ASECN v0.1.2 official-license correction and release metadata; earlier bytes preserved in previous tags"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -48,10 +48,10 @@
     },
     {
       "path": "LICENSE",
-      "exportSha256": "28672397d9849d0336e79de355f7b5813abf4ffaf073bc6a77a3dbdd0e75e235",
+      "exportSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "sourceRelativePath": "LICENSE",
       "sourceCommitSha256": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1",
-      "derivation": "Apache-2.0 release licensing/packaging metadata; dependency resolutions unchanged"
+      "derivation": "ASECN v0.1.2 official-license correction and release metadata; earlier bytes preserved in previous tags"
     },
     {
       "path": "NOTICE",
@@ -60,15 +60,20 @@
     },
     {
       "path": "README.md",
-      "exportSha256": "3188374f7f72c8ff20160fdf8a34c61dc8c6e854d44fbc6a2b708c29d804e862",
+      "exportSha256": "6ab0204353c30cb934a0c4a40cdeb0ab989f978e434ba570fa9cf3c99c8e3b93",
       "sourceRelativePath": "README.md",
       "sourceCommitSha256": "bdf6c187e5525ac27d61d893111268fe88dede923677979f1071d59248e5d77b",
-      "derivation": "ASECN v0.1.1 branding/documentation metadata; previous bytes retained in parent commits"
+      "derivation": "ASECN v0.1.2 official-license correction and release metadata; earlier bytes preserved in previous tags"
     },
     {
       "path": "RELEASE_NOTES_v0.1.1.md",
       "derivation": "ASECN v0.1.1 release notes or new clean-install reproduction evidence",
       "exportSha256": "81815988812d9c4ba2b2a946059f98e858a0f3a0b7caa6e9210aff686f775b35"
+    },
+    {
+      "path": "RELEASE_NOTES_v0.1.2.md",
+      "derivation": "ASECN v0.1.2 official-license correction and release metadata; earlier bytes preserved in previous tags",
+      "exportSha256": "c95fe8352b2241d86a9c5800a1c3edcc62f929f48ddd1f86e1f1b57671e1d92b"
     },
     {
       "path": "RELEASE_REPRODUCTION.md",
@@ -96,17 +101,17 @@
     },
     {
       "path": "package-lock.json",
-      "exportSha256": "f0b79e587e89d794889f72305dd6f1e0cfa34e0f30f8bb398b0fac27b83a81cc",
+      "exportSha256": "b20866392b464eb9a294f1ef89ef3b0dcb0159f5438016511b88179ac33e297c",
       "sourceRelativePath": "package-lock.json",
       "sourceCommitSha256": "6f8bebb360b60f7ca8d60bd175128bbf4ac8e2bfc9601b2bc6ee9510bb7c4da4",
-      "derivation": "ASECN v0.1.1 branding/documentation metadata; previous bytes retained in parent commits"
+      "derivation": "ASECN v0.1.2 official-license correction and release metadata; earlier bytes preserved in previous tags"
     },
     {
       "path": "package.json",
-      "exportSha256": "c2bf58bdafadac3aa05ed5cce4483378a671f92038cd2740a23ce385c066c861",
+      "exportSha256": "4ad6732b1169bac73cf61696db9ef9433209b5f7ab54aac75208173470cfd03e",
       "sourceRelativePath": "package.json",
       "sourceCommitSha256": "e5b9a340c5fdf8d73cd66b7f06942a83f5b07b5ad024d2c1ee83069b40813cdb",
-      "derivation": "ASECN v0.1.1 branding/documentation metadata; previous bytes retained in parent commits"
+      "derivation": "ASECN v0.1.2 official-license correction and release metadata; earlier bytes preserved in previous tags"
     },
     {
       "path": "release-evidence/01-npm-ci.txt",
@@ -1279,7 +1284,7 @@
   },
   "previousPackageName": "ecn-deleted-rung-standalone",
   "publicRepository": "https://github.com/abhisri/asecn",
-  "releaseUrl": "https://github.com/abhisri/asecn/releases/tag/v0.1.1",
+  "releaseUrl": "https://github.com/abhisri/asecn/releases/tag/v0.1.2",
   "asecnBrandingRevision": {
     "version": "0.1.1",
     "basedOnReviewedShowcaseCommit": "0ee91632eac96b8fa89421d299dd3cd592c0e203",
@@ -1288,5 +1293,19 @@
     "testSourceChanged": false,
     "dependencyResolutionsChanged": false,
     "note": "ASECN naming/citation/repository metadata and presenter/test-switch documentation; previous evidence retained."
+  },
+  "licenseTextCorrection": {
+    "version": "0.1.2",
+    "parentCommit": "93847e8140dbf4b77b7622e32587f13d284deda2",
+    "reason": "GitHub license detection exposed altered wording inherited from the original export. Replaced with exact official Apache 2.0 text.",
+    "officialSource": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "officialSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "sourceTestsScriptsChanged": false,
+    "dependencyResolutionsChanged": false,
+    "historicalReceiptsChanged": false,
+    "preservedTags": [
+      "v0.1.0",
+      "v0.1.1"
+    ]
   }
 }

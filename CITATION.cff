@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or research artifact, please cite it as below."
 title: "ASECN — Abhishek Srivastava's Evolutionary Contradiction Network"
-version: "0.1.1"
+version: "0.1.2"
 url: "https://github.com/abhisri/asecn"
 repository-code: "https://github.com/abhisri/asecn"
 license: "Apache-2.0"

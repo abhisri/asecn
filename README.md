@@ -4,7 +4,7 @@
 
 Watch a symbolic system build, check, and reuse reasoning procedures across logic, mathematics, and game theory. ASECN is the public project name; the underlying architecture and historical code retain the name **ECN**.
 
-This **v0.1.1** release contains the guided reasoning showcase and the deleted-rung assay. It is an experimental research artifact, not a general-purpose reasoner.
+This **v0.1.2** release contains the guided reasoning showcase and the deleted-rung assay. It is an experimental research artifact, not a general-purpose reasoner.
 
 > **Scoped claim:** *This repository packages two verified views of the `2ca315c` Evolutionary Contradiction Network (ECN) prototype: (1) a guided 3-domain live reasoning showcase across Classical Logic, Math-0, and Game Theory, and (2) the Z3-verified Deleted-Rung curriculum-extension assay (OI-117 Stages 1 & 2) with unforgeable scorer-token governance controls (OI-116).*
 
@@ -124,4 +124,4 @@ A candidate future direction for `ecn-universal-core` is a minimal **interval-ge
 
 ## Release evidence
 
-See the [v0.1.1 release notes](RELEASE_NOTES_v0.1.1.md), [ASECN packaging reproduction](ASECN_REPRODUCTION.md), [earlier clean-install evidence](RELEASE_REPRODUCTION.md), [showcase evidence](SHOWCASE_REPRODUCTION.md), [historical-evidence boundaries](HISTORICAL_EVIDENCE.md), and [export provenance](RELEASE_PROVENANCE.json). Verify bundled bytes with `npm run verify:release`. Historical development results are not a new scientific evaluation. The preserved `v0.1.0` tag predates the showcase; use **v0.1.1** for this public package.
+See the [v0.1.2 release notes](RELEASE_NOTES_v0.1.2.md), [ASECN packaging reproduction](ASECN_REPRODUCTION.md), [earlier clean-install evidence](RELEASE_REPRODUCTION.md), [showcase evidence](SHOWCASE_REPRODUCTION.md), [historical-evidence boundaries](HISTORICAL_EVIDENCE.md), and [export provenance](RELEASE_PROVENANCE.json). Verify bundled bytes with `npm run verify:release`. Historical development results are not a new scientific evaluation. The preserved `v0.1.0` tag predates the showcase; use **v0.1.2** for this public package. The patch corrects inherited alterations in the license file to the official Apache 2.0 text; reasoning code and verification evidence are unchanged.
