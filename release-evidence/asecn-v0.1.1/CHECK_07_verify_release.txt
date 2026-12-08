@@ -1,0 +1,5 @@
+
+> asecn@0.1.1 verify:release
+> node scripts/verify_release.js
+
+Release manifest: 179 files verified; package identity and license consistent.

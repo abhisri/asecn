@@ -1,0 +1,36 @@
+{
+  "name": "asecn",
+  "version": "0.1.0",
+  "description": "ASECN: Abhishek Srivastava's Evolutionary Contradiction Network \u2014 guided symbolic reasoning showcase and deleted-rung research assay.",
+  "private": false,
+  "license": "Apache-2.0",
+  "scripts": {
+    "showcase": "node scripts/run_ts.js src/run/showcase_runner.ts",
+    "showcase:technical": "node scripts/run_ts.js src/run/showcase_runner.ts --technical",
+    "demo:unified": "node scripts/run_ts.js src/run/showcase_runner.ts",
+    "test:audience": "node scripts/run_ts.js tests/unified_demo_audience.test.ts",
+    "reproduce": "node scripts/reproduce.js",
+    "reproduce:stage1": "node scripts/reproduce.js --only=stage1",
+    "reproduce:stage2": "node scripts/reproduce.js --only=stage2",
+    "reproduce:scorer-token": "node scripts/reproduce.js --only=scorer-token",
+    "typecheck": "tsc --noEmit",
+    "verify:release": "node scripts/verify_release.js"
+  },
+  "dependencies": {
+    "z3-solver": "^4.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abhisri/asecn.git"
+  },
+  "homepage": "https://github.com/abhisri/asecn",
+  "bugs": {
+    "url": "https://github.com/abhisri/asecn/issues"
+  },
+  "author": "Abhishek Srivastava <683483+abhisri@users.noreply.github.com>"
+}

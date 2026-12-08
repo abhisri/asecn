@@ -1,0 +1,48 @@
+{
+  "repository": "ecn-deleted-rung-standalone",
+  "verifiedAt": "2026-12-01T21:27:59.730122+05:30",
+  "environment": {
+    "node": "v22.23.1",
+    "npm": "10.9.8",
+    "platform": "Darwin",
+    "architecture": "arm64"
+  },
+  "checks": [
+    {
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "elapsedSeconds": 0.44,
+      "logFile": "01-npm-ci.txt"
+    },
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "elapsedSeconds": 1.92,
+      "logFile": "02-typecheck.txt"
+    },
+    {
+      "command": "npm run showcase",
+      "exitCode": 0,
+      "elapsedSeconds": 2.31,
+      "logFile": "03-showcase-audience.txt"
+    },
+    {
+      "command": "npm run showcase:technical",
+      "exitCode": 0,
+      "elapsedSeconds": 6.38,
+      "logFile": "04-showcase-technical.txt"
+    },
+    {
+      "command": "npm run test:audience",
+      "exitCode": 0,
+      "elapsedSeconds": 11.0,
+      "logFile": "05-test-audience.txt"
+    },
+    {
+      "command": "npm run reproduce",
+      "exitCode": 0,
+      "elapsedSeconds": 3.29,
+      "logFile": "06-reproduce.txt"
+    }
+  ]
+}

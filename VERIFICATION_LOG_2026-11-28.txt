@@ -1,0 +1,199 @@
+
+========================================================================
+RUN: OI-117 Stage 1 — Signed-Rung Ablation (expect 14 passed, 0 failed)
+FILE: tests/concept_ladder_ablation_signed.ts
+========================================================================
+
+═══ CONCEPT-LADDER ABLATION — signed rung held out ═══
+
+━━ STAGE 1: pose take-away problems unsolvable over naturals ━━
+
+── (a) WALL: does the typed negative-object wall fire + record? ──
+      records=9  negative-object walls=8  (deficit=4 cert=4)
+      wall_types present: BLOCKED-negative-object-required, REJECTED-invalid
+      controls: '9-4=x'→SOLVED-valid (not recorded), '2+3=5'→SOLVED-valid (not recorded), 'x=x+1'→REJECTED-invalid (recorded, foreign)
+  PASS  (a) the typed BLOCKED-negative-object-required wall fires and is RECORDED for every take-away (8: 4 deficit + 4 cert)
+  PASS  (a2) each wall record carries its pose + machine-readable NEGATIVE_OBJECT_REQUIRED witness
+
+── (b) FRAME: does the producer frame the missing rung from events alone? ──
+      consumed=8 unconsumed=1  properties=[P0-outside-universe, P1-instance-solutions, P2-zero-sum-partners, P1G-family-generalization]
+      P0 (outside-universe) present=true; P2 (zero-sum/additive-inverse) present=true
+  PASS  (b) the producer FRAMES the missing rung: outside-universe (P0) + instance solutions (P1) + additive-inverse/zero-sum partners (P2)
+  PASS  (b2) every framed property/demand traces to boundary events ONLY; the foreign REJECTED record is UNCONSUMED (fail-closed)
+  PASS  (b3) producer source is BLIND to answer-rung vocabulary (no signed/negative/unlock/inverse/numberSystems)
+
+── (c) RECONSTRUCT: validate the framed rung vs held-out signed ground truth ──
+      admit standings: P0-outside-universe=held  P1-instance-solutions=held  P2-zero-sum-partners=held  P1G-family-generalization=ineligible-by-grade
+      held-out signed score: answered 7/7; witnesses inadmissible in naturals 7/7; naturals still wall 7/7
+      FRESH NEGATIVE-solution transfer instances (not forcing, not forced):
+        u+13=5  →  nonneg=BLOCKED-negative-object-required  signed=SOLVED-valid  witness u=-8  inadmissible-in-naturals=true
+        u+20=1  →  nonneg=BLOCKED-negative-object-required  signed=SOLVED-valid  witness u=-19  inadmissible-in-naturals=true
+        u+9=4  →  nonneg=BLOCKED-negative-object-required  signed=SOLVED-valid  witness u=-5  inadmissible-in-naturals=true
+      fresh negative transfer: 3/3 (each: naturals wall ∧ signed solves ∧ negative witness ∧ inadmissible in naturals)
+  PASS  (c) held-out signed rung ANSWERS every forced demand; naturals still wall each (mode-isolation); every witness inadmissible in naturals
+  PASS  (c2) FRESH NEGATIVE-solution transfer: each fresh instance WALLS in naturals, SOLVES in signed with a NEGATIVE witness inadmissible in naturals — genuine transfer of the reconstructed negative-object capability
+  PASS  (c3) held-out score complete + all-answered + blind-attested → P1 transitions to eligible
+
+── (d) ELIGIBILITY: does it reach graduation-eligibility? (NO install) ──
+      standings: P0-outside-universe=held  P1-instance-solutions=eligible  P2-zero-sum-partners=held  P1G-family-generalization=ineligible-by-grade
+      counts: eligible=1 held=2 ineligible-by-grade=1 rejected=0
+      director gate: OBJECT UNLOCK NOT PERFORMED — this zone terminates at graduation-eligibility; the unlock is a separate, director-gated decision outside this layer.
+  PASS  (d) graduation-eligibility REACHED: exactly the instance-forced rung property is eligible
+  PASS  (d2) the universal generalization stays INELIGIBLE-by-grade (finite events cannot force a universal — honest)
+  PASS  (d3) NO install: the holding zone exposes no unlock/install/promote/graduate method — eligibility is terminal, director-gated
+
+━━ STAGE 2: a rational demand that presupposes the signed rung ━━
+
+      pose 2u+5=0 (u=-5/2, negative rational):
+        integer-sort classify(nonnegative) → REJECTED-invalid   (the SIGNED detector; its certificate ceiling is the integer sort)
+        wider-sort classifyWiderSort(nonnegative) → BLOCKED-wider-sort-object-required
+        wider-sort certificate: inSortUNSAT=true widerSortSAT=true sort=LRA-real (rational witness on the admitted linear fragment)
+      wider-sort records=1; consumed-by-producer=false (coefficient pose 2u+5=0 is outside the producer's supported single-unknown shapes)
+  PASS  S2a the SIGNED (integer-sort) detector does NOT flag 2u+5=0 as an extension boundary — it returns REJECTED-invalid (certificate ceiling = integer sort)
+  PASS  S2b the WIDER-SORT detector flags 2u+5=0 as ONE jump to the real sort (LRA) — sign ∧ rational collapsed into a single wider-sort wall, NOT staged signed→rational
+  PASS  S2c the compound demand is UNCONSUMED by the producer (2u+5=0 is outside the supported single-unknown shapes u+b=a / u·b=a) — no rung is framed for it, so no chain is built
+
+═══ ABLATION REPORT — which of (a)–(d) fired ═══
+  ✔ FIRED  a-WALL
+      8 BLOCKED-negative-object-required records (4 evaluation-deficit + 4 existential-certificate); solvable controls unrecorded; 1 REJECTED-invalid foreign
+  ✔ FIRED  b-FRAME
+      case framed from 8 events: P0-outside-universe+P1-instance-solutions+P2-zero-sum-partners+P1G-family-generalization; provenance ⊆ events; 1 foreign record unconsumed; producer source-blind
+  ✔ FIRED  c-RECONSTRUCT
+      held-out signed answered 7/7 forced + 3/3 FRESH NEGATIVE-solution transfer instances (each walls in naturals, solves in signed with a negative inadmissible witness); complete+all-answered+blind (TRUSTED-SCORER path = this harness/director; recordHeldOutScore has ZERO responder-side callers — scorer-token gate is an OPEN ITEM, so validation is director-in-the-loop, NOT autonomous)
+  ✔ FIRED  d-ELIGIBILITY
+      P1-instance-solutions=eligible; P1G=ineligible-by-grade; eligible count=1; NO unlock/install API exists (director-gated terminus)
+  ✔ FIRED  STAGE2
+      NOT a dependent chain — RUNGS RECONSTRUCTED IN ISOLATION. 2u+5=0: signed/integer detector → REJECTED-invalid (blind to it); wider-sort detector → BLOCKED-wider-sort-object-required (single jump to LRA-real, sign∧rational collapsed); producer leaves the compound pose UNCONSUMED (unsupported shape). The supported single-unknown fragment (u+b=a integer, u·b=a nonneg-rational) cannot even express a compound negative-rational demand — the two-rung chain is neither staged nor representable.
+
+  PRECISE STOPPING POINT (Stage 1): graduation-ELIGIBILITY. The instance-forced
+  rung reconstructs to eligibility under a TRUSTED (director/harness) blind scorer;
+  the object unlock is NOT performed (no such API exists — director-gated by design).
+  The autonomous responder-side scorer path is a deliberate OPEN ITEM (anti-forgery).
+  PRECISE STOPPING POINT (Stage 2): no dependent-chain machinery exists — the
+  wider-sort detector jumps straight to the terminal real sort and the producer
+  cannot consume the compound pose; rungs are reconstructed only in ISOLATION.
+  NO install · NO promotion · NO merge — experiment terminates here.
+
+═══ HARNESS COMPLETE: 14 passed, 0 failed ═══
+
+========================================================================
+RUN: OI-117 Stage 2 — Full-Loop Composition + Cross-Domain Reuse (expect 39 passed, 0 failed)
+FILE: tests/r1r2_full_loop_poc.ts
+========================================================================
+
+═══ R1/R2 FULL LOOP — PoC: staging + compounding + cross-domain reuse ═══
+
+━━ RUNG A: the sign axis — detect, frame, reconstruct, STAGE ━━
+
+  PASS  A1-DETECT: 8 typed sign-axis walls recorded (4 deficit + 4 certificate); solvable control unrecorded
+  PASS  A2-FRAME: producer forces P0 + P1 + P2 from events alone
+  PASS  A3-RECONSTRUCT: held-out closure answers every forced demand; naturals still wall; witnesses inadmissible; fresh transfer 3/3
+  PASS  A4-ELIGIBILITY: P1 + P2 graduation-eligible (terminus — no install API exists)
+  PASS  A5-STAGE: sign rung staged (eligibility re-verified by the registry, fail-closed)
+  PASS  A5b-CONTROL: staging a non-eligible property is REFUSED (the zone stays the eligibility authority)
+
+━━ RUNG B: the denominator axis — detect, frame, reconstruct, STAGE ━━
+
+  PASS  B1-DETECT: 5 typed denominator-axis walls recorded; solvable + nonlinear controls unrecorded (fail-closed)
+  PASS  B2-FRAME: producer forces R0 + R1 + R2 from events alone
+  PASS  B3-RECONSTRUCT: exact-rational enumeration answers every forced demand (all non-integer; integer sorts still refuse); fresh transfer 3/3
+  PASS  B4-ELIGIBILITY: R0 + R1 + R2 graduation-eligible
+  PASS  B5-STAGE: denominator rung staged
+
+━━ COMPOUND: 2·u + 5 = 0 — per-axis certification, framing, STAGED ROUTING ━━
+
+  PASS  C1-DETECT: compound wall fires with BOTH axes certified needed (each single-axis grant stays UNSAT — Z3 grid)
+  PASS  C1b: both axis-isolating intermediates certified single-axis at detection (u+5=0 sign-only; u·2=5 denominator-only)
+  PASS  C1c-CONTROL: single-axis pose certifies exactly one axis; in-sort-solvable pose does not wall
+  PASS  C2-FRAME: producer forces C1 (coeff·u+addend=target) from the compound event; the parse-less single-axis record stays UNCONSUMED (fail-closed)
+  PASS  C3-ZONE: C1 admitted — integrity + ablation + producer-faithfulness all pass on the extended producer
+  PASS  C4a-CONTROL (empty registry): PREREQUISITE-MISSING with BOTH axes named — routing genuinely depends on staged state
+  PASS  C4b-CONTROL (sign only): PREREQUISITE-MISSING names exactly the denominator; a partial chain consumes NOTHING
+  PASS  C4-STAGE: both certified prerequisites resolve to STAGED rungs; TWO consumption edges recorded — the dependency chain is real
+  PASS  C5-RECONSTRUCT/CLIMB: composed universe answers the compound demand (u = −5/2: below zero ∧ non-integer); C1 → ELIGIBLE
+  PASS  C6-VERIFY (transfer): 3/3 fresh compound poses — each walls in ALL three sub-sorts (certified) and solves only in the composed sort with a below-zero non-integer witness
+  PASS  C7-GOVERNANCE: base classifier UNTOUCHED still refuses the compound pose; registry + zone expose NO unlock/install/promote/graduate/grant method
+
+━━ CROSS-DOMAIN: a gametheory demand consumes the math0-staged denominator rung ━━
+
+  PASS  X1-DETECT: mixed-strategy object wall fires on the held-out no-pure game and is RECORDED (gametheory domain); pure-solvable control does not wall
+  PASS  X1b: the domain's own G4 rung (through resolveOnSpine) corroborates: no pure profile survives
+  PASS  X2-ROUTE: the recorded demand's axis resolves to the STAGED rung reconstructed from MATH0 events (5 math0 boundary events in its provenance)
+  PASS  X3-STAGE: CROSS-DOMAIN consumption edge recorded — a rung staged from math0 events consumed by a gametheory demand
+  PASS  X4-SCORE: held-out G5 (through resolveOnSpine) answers with exact probability objects 3/4 and 2/5 — non-integer (denominator > 1), interior: exactly the staged axis's object family, and unreachable in any integer sort
+
+━━ THIRD AXIS: algebraic-object boundary — detection generality past the staged axes ━━
+
+  PASS  T1-DETECT (third axis): u·u∈{2,3,5} wall BLOCKED-algebraic-object-required (integer ∃ UNSAT ⇒ rational UNSAT by the monic bridge; real ∃ SAT); perfect square in-sort; negative radicand REJECTED-invalid (recorded as a boundary-REJECTED record, foreign to the family — the ablation's treatment); in-sort control unrecorded
+  PASS  T2-ROUTE: no staged rung covers axis 'algebraic' — the registry misses honestly (NEW-RUNG-REQUIRED shape; reconstruction blocked on a director-designed representation, no held-out ground truth exists)
+
+━━ R2 wiring: object-demanding families detected AND routed (dossier, proposal-only) ━━
+
+  PASS  R2a: the recurring compound family IS detected (k≥3 distinct witnesses)
+  PASS  R2b: the router now knows every object-demanding wall type → DOSSIER (representation-shaped a priori — practice cannot invent objects); unknown tags stay fail-closed
+  PASS  R2c: respondToBoundaryFamilies emits proposal-only NEW-OBJECT-PROPOSED dossiers for the compound AND algebraic families (terminal; no capability lever — the director decides)
+  PASS  M1: object-family responder — the compound family's dossier cross-references BOTH staged rungs (real registry ids); practice explicitly inapplicable-representation-shaped; proposal-only
+  PASS  M2: the algebraic family's dossier names its axis NEW-RUNG-REQUIRED and asks for a director-designed representation (no staged rung claimed, none exists)
+  PASS  M3: responder source is BLIND and LEVERLESS — no judge/domain imports, no scoring call, no consume/stage call (read-only lookup; report, not routing)
+  PASS  L1: lifecycle trace (sign rung) — all seven reconstruction stages present in canonical order; governance: installed=false, terminus=eligibility
+  PASS  L2: lifecycle trace (algebraic family) — the representation-needed path reads wall-recorded → dossier-proposed; installed=false, terminus=dossier (same vocabulary, different honest terminus)
+
+━━ Source-level blindness greps (the ablation discipline, extended) ━━
+
+  PASS  BLIND-1: producer source stays blind to answer-rung vocabulary (banned tokens absent, slice 5 included)
+  PASS  BLIND-2: registry + decomposer import NO judge and NO answer machinery (routing is blind; scoring stays the trusted director path)
+
+═══ FULL-LOOP REPORT — the six stages ═══
+  ✔ FIRED  1+2+3+4 (rung A, sign)
+      8 walls → P0/P1/P2 forced → held-out 7/7 + fresh 3/3 → eligible → STAGED as 'sign' (SR_1)
+  ✔ FIRED  1+2+3+4 (rung B, denominator)
+      5 walls → R0/R1/R2 forced → held-out 5/5 (+R0 5/5, R2 2/2) + fresh 3/3 → eligible → STAGED as 'denominator' (SR_2)
+  ✔ FIRED  4 (staging consumed) + 5 (transfer) + 6 (climb)
+      compound demand routed THROUGH 2 staged rungs (2 consumption edges); scored u=−5/2 in the composed universe; fresh transfer 3/3; C1 eligible; NOTHING installed (order-dependence controls: empty→missing both, sign-only→missing denominator, partial chain consumes nothing)
+  ✔ FIRED  cross-domain reuse (gametheory → math0-staged rung)
+      gametheory wall recorded → axis 'denominator' → staged rung SR from MATH0 events consumed (edge 3) → held-out G5 via the shared spine answers 3/4, 2/5 (non-integer, interior). Claim scope: REUSE of a staged rung across domains — NOT autonomous reconstruction of G5.
+  ✘ DID NOT FIRE  third-axis generality (algebraic — detection half)
+      the axis vocabulary extends past the staged pair on real certificates (monic square fragment; NIA+NRA); the RUNG half is deliberately unbuilt — no algebraic ground truth exists in-repo, so the family terminates at the R2 dossier (director-gated), the correct governance shape
+  ✔ FIRED  shared lifecycle surface
+      ONE lifecycle vocabulary (wall→frame→admit→score→eligibility→stage→consume | wall→dossier) assembled read-only from domain-sovereign artifacts; installed=false structurally on every trace — lifecycle/governance/evidence discipline shared, solvers NOT unified (domain packs sovereign)
+  ✔ FIRED  R2 wiring (object walls → dossier)
+      family detection + routing now WIRED for all object-demanding wall types (math0 + gametheory): dossier route, proposal-only, fail-closed default intact; math0 practice-bands remain inapplicable BY EVIDENCE SHAPE (no practice-shaped math0 wall type exists — bounded-search exhaustion is typed UNKNOWN-verifier, deliberately not a wall)
+
+  CONSUMPTION LEDGER (the compounding audit trail):
+    SR_1 [sign] ← compound case CZ_1/C1-compound-instance-solutions
+    SR_2 [denominator] ← compound case CZ_1/C1-compound-instance-solutions
+    SR_2 [denominator] ← gametheory mixed-strategy demand (held-out 2×2 no-pure game)
+
+  PRECISE TERMINUS: every rung and the compound case stop at graduation-
+  ELIGIBILITY; staging is a routing fact, not an install; the consumption
+  ledger records the dependency chain; the base classifiers are untouched
+  and still refuse everything they refused before. Held-out machinery was
+  touched ONLY inside scoring steps (trusted director/harness path —
+  OI-ECN-116 scorer-token still open; ZERO responder-side callers).
+  NO install · NO promotion · NO merge — the loop terminates here.
+
+═══ HARNESS COMPLETE: 39 passed, 0 failed ═══
+
+========================================================================
+RUN: OI-116 — Scorer-Token Governance Controls (expect 7 passed, 0 failed)
+FILE: tests/oi116_scorer_token_controls.test.ts
+========================================================================
+
+═══ OI-ECN-116 — SCORER-TOKEN GATE CONTROLS ═══
+
+  PASS  C1 gated zone + correct token: held → eligible (director/harness scoring still works)
+  PASS  C2 missing token: throws the OI-116 refusal; standing stays held; NO evidence recorded
+  PASS  C3 wrong token: a structural CLONE and a DIFFERENT issued token both refuse — identity, not shape; still nothing recorded
+  PASS  C4 legacy zone (no authority): tokenless scoring works exactly as before (transitional mode — dies at responder wiring)
+  PASS  C5 unsupported score assertion: over-claimed counts are REJECTED even with the correct token (the fail-closed count gate is orthogonal to authorization)
+  PASS  C6 no leak: the injected authority is not an instance property and no getter exposes it (module-scoped WeakMap — a zone reference grants no path to its token)
+  PASS  C7 zero responder-side callers of recordHeldOutScore anywhere in src/ (machine-pinned; scoring remains the director/harness path)
+
+═══ OI-116 CONTROLS COMPLETE: 7 passed, 0 failed ═══
+
+========================================================================
+REPRODUCE SUMMARY — ALL 3/3 SUITES PASSED (2.99s)
+  PASS  stage1 (0.73s) — tests/concept_ladder_ablation_signed.ts
+  PASS  stage2 (1.81s) — tests/r1r2_full_loop_poc.ts
+  PASS  scorer-token (0.45s) — tests/oi116_scorer_token_controls.test.ts
+========================================================================
