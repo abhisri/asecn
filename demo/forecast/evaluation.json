@@ -1,0 +1,614 @@
+{
+  "counts": [
+    {
+      "n": 1,
+      "possible": 4,
+      "impossible": 0,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 4
+    },
+    {
+      "n": 2,
+      "possible": 8,
+      "impossible": 8,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 8
+    },
+    {
+      "n": 3,
+      "possible": 16,
+      "impossible": 48,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 16
+    },
+    {
+      "n": 4,
+      "possible": 32,
+      "impossible": 224,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 32
+    },
+    {
+      "n": 5,
+      "possible": 64,
+      "impossible": 960,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 64
+    },
+    {
+      "n": 6,
+      "possible": 128,
+      "impossible": 3968,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 128
+    },
+    {
+      "n": 7,
+      "possible": 256,
+      "impossible": 16128,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 256
+    },
+    {
+      "n": 8,
+      "possible": 512,
+      "impossible": 65024,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 512
+    }
+  ],
+  "lookup": [
+    {
+      "n": 1,
+      "possible": 4,
+      "impossible": 0,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 4
+    },
+    {
+      "n": 2,
+      "possible": 8,
+      "impossible": 8,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 8
+    },
+    {
+      "n": 3,
+      "possible": 16,
+      "impossible": 48,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 16
+    },
+    {
+      "n": 4,
+      "possible": 32,
+      "impossible": 224,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 32
+    },
+    {
+      "n": 5,
+      "possible": 64,
+      "impossible": 960,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 64
+    },
+    {
+      "n": 6,
+      "possible": 128,
+      "impossible": 3968,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 128
+    },
+    {
+      "n": 7,
+      "possible": 256,
+      "impossible": 16128,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 256
+    },
+    {
+      "n": 8,
+      "possible": 512,
+      "impossible": 65024,
+      "falseWarnings": 0,
+      "misses": 0,
+      "wrongButAllowed": 512
+    }
+  ],
+  "folds": [
+    [
+      {
+        "id": "0000",
+        "expected": true,
+        "lookup": false,
+        "learned": true
+      }
+    ],
+    [
+      {
+        "id": "0001",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "0100",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      }
+    ],
+    [
+      {
+        "id": "0010",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "1000",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      }
+    ],
+    [
+      {
+        "id": "0011",
+        "expected": true,
+        "lookup": false,
+        "learned": true
+      },
+      {
+        "id": "1100",
+        "expected": true,
+        "lookup": false,
+        "learned": true
+      }
+    ],
+    [
+      {
+        "id": "0101",
+        "expected": true,
+        "lookup": false,
+        "learned": true
+      }
+    ],
+    [
+      {
+        "id": "0110",
+        "expected": true,
+        "lookup": false,
+        "learned": true
+      },
+      {
+        "id": "1001",
+        "expected": true,
+        "lookup": false,
+        "learned": true
+      }
+    ],
+    [
+      {
+        "id": "0111",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "1101",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      }
+    ],
+    [
+      {
+        "id": "1010",
+        "expected": true,
+        "lookup": false,
+        "learned": true
+      }
+    ],
+    [
+      {
+        "id": "1011",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "1110",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      }
+    ],
+    [
+      {
+        "id": "1111",
+        "expected": true,
+        "lookup": false,
+        "learned": true
+      }
+    ]
+  ],
+  "prefixes": [
+    [
+      {
+        "id": "0000",
+        "expected": true,
+        "lookup": false
+      },
+      {
+        "id": "0001",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "0010",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "0011",
+        "expected": true,
+        "lookup": false
+      },
+      {
+        "id": "0100",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "0101",
+        "expected": true,
+        "lookup": true
+      },
+      {
+        "id": "0110",
+        "expected": true,
+        "lookup": true
+      },
+      {
+        "id": "0111",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "1000",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "1001",
+        "expected": true,
+        "lookup": true
+      },
+      {
+        "id": "1010",
+        "expected": true,
+        "lookup": false
+      },
+      {
+        "id": "1011",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "1100",
+        "expected": true,
+        "lookup": false
+      },
+      {
+        "id": "1101",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "1110",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "1111",
+        "expected": true,
+        "lookup": false
+      }
+    ],
+    [
+      {
+        "id": "0000",
+        "expected": true,
+        "lookup": true
+      },
+      {
+        "id": "0001",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "0010",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "0011",
+        "expected": true,
+        "lookup": true
+      },
+      {
+        "id": "0100",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "0101",
+        "expected": true,
+        "lookup": true
+      },
+      {
+        "id": "0110",
+        "expected": true,
+        "lookup": true
+      },
+      {
+        "id": "0111",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "1000",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "1001",
+        "expected": true,
+        "lookup": true
+      },
+      {
+        "id": "1010",
+        "expected": true,
+        "lookup": false
+      },
+      {
+        "id": "1011",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "1100",
+        "expected": true,
+        "lookup": true
+      },
+      {
+        "id": "1101",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "1110",
+        "expected": false,
+        "lookup": false
+      },
+      {
+        "id": "1111",
+        "expected": true,
+        "lookup": true
+      }
+    ],
+    [
+      {
+        "id": "0000",
+        "expected": true,
+        "lookup": true,
+        "learned": true
+      },
+      {
+        "id": "0001",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "0010",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "0011",
+        "expected": true,
+        "lookup": true,
+        "learned": true
+      },
+      {
+        "id": "0100",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "0101",
+        "expected": true,
+        "lookup": true,
+        "learned": true
+      },
+      {
+        "id": "0110",
+        "expected": true,
+        "lookup": true,
+        "learned": true
+      },
+      {
+        "id": "0111",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "1000",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "1001",
+        "expected": true,
+        "lookup": true,
+        "learned": true
+      },
+      {
+        "id": "1010",
+        "expected": true,
+        "lookup": true,
+        "learned": true
+      },
+      {
+        "id": "1011",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "1100",
+        "expected": true,
+        "lookup": true,
+        "learned": true
+      },
+      {
+        "id": "1101",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "1110",
+        "expected": false,
+        "lookup": false,
+        "learned": false
+      },
+      {
+        "id": "1111",
+        "expected": true,
+        "lookup": true,
+        "learned": true
+      }
+    ]
+  ],
+  "control": [
+    {
+      "id": "0000",
+      "expected": true,
+      "lookup": true,
+      "learned": true
+    },
+    {
+      "id": "0001",
+      "expected": false,
+      "lookup": false,
+      "learned": false
+    },
+    {
+      "id": "0010",
+      "expected": true,
+      "lookup": true,
+      "learned": true
+    },
+    {
+      "id": "0011",
+      "expected": false,
+      "lookup": false,
+      "learned": false
+    },
+    {
+      "id": "0100",
+      "expected": false,
+      "lookup": false,
+      "learned": false
+    },
+    {
+      "id": "0101",
+      "expected": true,
+      "lookup": true,
+      "learned": true
+    },
+    {
+      "id": "0110",
+      "expected": false,
+      "lookup": false,
+      "learned": false
+    },
+    {
+      "id": "0111",
+      "expected": true,
+      "lookup": true,
+      "learned": true
+    },
+    {
+      "id": "1000",
+      "expected": true,
+      "lookup": true,
+      "learned": true
+    },
+    {
+      "id": "1001",
+      "expected": false,
+      "lookup": false,
+      "learned": false
+    },
+    {
+      "id": "1010",
+      "expected": true,
+      "lookup": true,
+      "learned": true
+    },
+    {
+      "id": "1011",
+      "expected": false,
+      "lookup": false,
+      "learned": false
+    },
+    {
+      "id": "1100",
+      "expected": false,
+      "lookup": false,
+      "learned": false
+    },
+    {
+      "id": "1101",
+      "expected": true,
+      "lookup": true,
+      "learned": true
+    },
+    {
+      "id": "1110",
+      "expected": false,
+      "lookup": false,
+      "learned": false
+    },
+    {
+      "id": "1111",
+      "expected": true,
+      "lookup": true,
+      "learned": true
+    }
+  ]
+}

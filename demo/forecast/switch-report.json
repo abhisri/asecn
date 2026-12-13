@@ -1,0 +1,1135 @@
+[
+  {
+    "a": 0,
+    "b": 1,
+    "mode": "ordinary",
+    "asked": [
+      7,
+      11,
+      16
+    ],
+    "actions": [],
+    "stop": "no disagreement",
+    "assessment": {
+      "atLimit": false,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit1(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 54,
+    "unused": 54
+  },
+  {
+    "a": 0,
+    "b": 3,
+    "mode": "ordinary",
+    "asked": [
+      2,
+      4,
+      9,
+      16
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit3(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 0,
+    "b": 5,
+    "mode": "ordinary",
+    "asked": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 2,
+    "b": 1,
+    "mode": "ordinary",
+    "asked": [
+      7,
+      9,
+      16
+    ],
+    "actions": [],
+    "stop": "no disagreement",
+    "assessment": {
+      "atLimit": false,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit1(input), bit2(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 54,
+    "unused": 54
+  },
+  {
+    "a": 2,
+    "b": 3,
+    "mode": "ordinary",
+    "asked": [
+      2,
+      1,
+      12,
+      16
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit2(input), bit3(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 2,
+    "b": 5,
+    "mode": "ordinary",
+    "asked": [
+      2,
+      1,
+      8,
+      16
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit2(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 1,
+    "mode": "ordinary",
+    "asked": [
+      9,
+      4,
+      1,
+      18
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit1(input), bit4(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 3,
+    "mode": "ordinary",
+    "asked": [
+      2,
+      1,
+      4,
+      24
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit3(input), bit4(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 5,
+    "mode": "ordinary",
+    "asked": [
+      2,
+      1,
+      4,
+      8
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit4(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 0,
+    "b": 1,
+    "mode": "frozen",
+    "asked": [
+      7,
+      52,
+      5
+    ],
+    "actions": [],
+    "stop": "no disagreement",
+    "assessment": {
+      "atLimit": false,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit1(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 54,
+    "unused": 54
+  },
+  {
+    "a": 0,
+    "b": 3,
+    "mode": "frozen",
+    "asked": [
+      2,
+      59,
+      28,
+      58
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit3(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 0,
+    "b": 5,
+    "mode": "frozen",
+    "asked": [
+      2,
+      59,
+      29,
+      58
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 2,
+    "b": 1,
+    "mode": "frozen",
+    "asked": [
+      7,
+      54,
+      5
+    ],
+    "actions": [],
+    "stop": "no disagreement",
+    "assessment": {
+      "atLimit": false,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit1(input), bit2(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 54,
+    "unused": 54
+  },
+  {
+    "a": 2,
+    "b": 3,
+    "mode": "frozen",
+    "asked": [
+      2,
+      62,
+      25,
+      58
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit2(input), bit3(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 2,
+    "b": 5,
+    "mode": "frozen",
+    "asked": [
+      2,
+      62,
+      29,
+      58
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit2(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 1,
+    "mode": "frozen",
+    "asked": [
+      9,
+      59,
+      20,
+      56
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit1(input), bit4(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 3,
+    "mode": "frozen",
+    "asked": [
+      2,
+      62,
+      17,
+      50
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit3(input), bit4(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 5,
+    "mode": "frozen",
+    "asked": [
+      2,
+      62,
+      17,
+      34
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit4(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 0,
+    "b": 1,
+    "mode": "switch",
+    "asked": [
+      7,
+      11,
+      16
+    ],
+    "actions": [
+      "switch"
+    ],
+    "stop": "no disagreement",
+    "assessment": {
+      "atLimit": false,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit1(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 54,
+    "unused": 54
+  },
+  {
+    "a": 0,
+    "b": 3,
+    "mode": "switch",
+    "asked": [
+      2,
+      4,
+      9,
+      16
+    ],
+    "actions": [
+      "switch"
+    ],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit3(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 0,
+    "b": 5,
+    "mode": "switch",
+    "asked": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "actions": [
+      "switch"
+    ],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 2,
+    "b": 1,
+    "mode": "switch",
+    "asked": [
+      7,
+      9,
+      16
+    ],
+    "actions": [
+      "switch"
+    ],
+    "stop": "no disagreement",
+    "assessment": {
+      "atLimit": false,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit1(input), bit2(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 54,
+    "unused": 54
+  },
+  {
+    "a": 2,
+    "b": 3,
+    "mode": "switch",
+    "asked": [
+      2,
+      1,
+      12,
+      16
+    ],
+    "actions": [
+      "switch"
+    ],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit2(input), bit3(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 2,
+    "b": 5,
+    "mode": "switch",
+    "asked": [
+      2,
+      1,
+      8,
+      16
+    ],
+    "actions": [
+      "switch"
+    ],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit2(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 1,
+    "mode": "switch",
+    "asked": [
+      9,
+      4,
+      1,
+      18
+    ],
+    "actions": [
+      "switch"
+    ],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit1(input), bit4(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 3,
+    "mode": "switch",
+    "asked": [
+      2,
+      1,
+      4,
+      24
+    ],
+    "actions": [
+      "switch"
+    ],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit3(input), bit4(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 5,
+    "mode": "switch",
+    "asked": [
+      2,
+      1,
+      4,
+      8
+    ],
+    "actions": [
+      "switch"
+    ],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit4(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 0,
+    "b": 1,
+    "mode": "lookup",
+    "asked": [
+      7,
+      11,
+      47
+    ],
+    "actions": [],
+    "stop": "no disagreement",
+    "assessment": {
+      "atLimit": false,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit1(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 54,
+    "unused": 54
+  },
+  {
+    "a": 0,
+    "b": 3,
+    "mode": "lookup",
+    "asked": [
+      2,
+      4,
+      9,
+      47
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit3(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 0,
+    "b": 5,
+    "mode": "lookup",
+    "asked": [
+      2,
+      4,
+      8,
+      47
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 2,
+    "b": 1,
+    "mode": "lookup",
+    "asked": [
+      7,
+      9,
+      47
+    ],
+    "actions": [],
+    "stop": "no disagreement",
+    "assessment": {
+      "atLimit": false,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit1(input), bit2(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 54,
+    "unused": 54
+  },
+  {
+    "a": 2,
+    "b": 3,
+    "mode": "lookup",
+    "asked": [
+      2,
+      1,
+      12,
+      47
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit2(input), bit3(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 2,
+    "b": 5,
+    "mode": "lookup",
+    "asked": [
+      2,
+      1,
+      8,
+      47
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit2(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 1,
+    "mode": "lookup",
+    "asked": [
+      9,
+      4,
+      1,
+      45
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit1(input), bit4(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 3,
+    "mode": "lookup",
+    "asked": [
+      2,
+      1,
+      4,
+      39
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit3(input), bit4(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 5,
+    "mode": "lookup",
+    "asked": [
+      2,
+      1,
+      4,
+      55
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit4(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 0,
+    "b": 1,
+    "mode": "learned",
+    "asked": [
+      7,
+      11,
+      47
+    ],
+    "actions": [],
+    "stop": "no disagreement",
+    "assessment": {
+      "atLimit": false,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit1(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 54,
+    "unused": 54
+  },
+  {
+    "a": 0,
+    "b": 3,
+    "mode": "learned",
+    "asked": [
+      2,
+      4,
+      9,
+      47
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit3(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 0,
+    "b": 5,
+    "mode": "learned",
+    "asked": [
+      2,
+      4,
+      8,
+      47
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit0(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 2,
+    "b": 1,
+    "mode": "learned",
+    "asked": [
+      7,
+      9,
+      47
+    ],
+    "actions": [],
+    "stop": "no disagreement",
+    "assessment": {
+      "atLimit": false,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit1(input), bit2(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 54,
+    "unused": 54
+  },
+  {
+    "a": 2,
+    "b": 3,
+    "mode": "learned",
+    "asked": [
+      2,
+      1,
+      12,
+      47
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit2(input), bit3(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 2,
+    "b": 5,
+    "mode": "learned",
+    "asked": [
+      2,
+      1,
+      8,
+      47
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit2(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 1,
+    "mode": "learned",
+    "asked": [
+      9,
+      4,
+      1,
+      45
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit1(input), bit4(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 3,
+    "mode": "learned",
+    "asked": [
+      2,
+      1,
+      4,
+      39
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit3(input), bit4(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  },
+  {
+    "a": 4,
+    "b": 5,
+    "mode": "learned",
+    "asked": [
+      2,
+      1,
+      4,
+      55
+    ],
+    "actions": [],
+    "stop": "limit",
+    "assessment": {
+      "atLimit": true,
+      "proposals": 124,
+      "splits": 0,
+      "status": "INCOMPLETE",
+      "incomplete": "no rivals"
+    },
+    "program": "equal(bit4(input), bit5(input))",
+    "correct": 60,
+    "total": 60,
+    "reserved": 52,
+    "unused": 52
+  }
+]

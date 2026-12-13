@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASECN Universal Core · Learning a reusable rule</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f31;--accent:#006d62;--line:#d5d9d2;--paper:#f8f6f0;--muted:#536365}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+main{max-width:1150px;padding:0 38px;margin:auto}
+header,footer,.heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:22px 0 16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center;font-size:18px;letter-spacing:-.035em;font-weight:720}
+.brand svg{width:31px;height:31px}
+header span,footer{color:var(--muted);font-size:14px}
+nav{display:flex;align-items:center;gap:20px;font-size:14px}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#944320}
+header a{font-weight:600;text-decoration:none}
+.hero{position:relative;display:grid;grid-template-columns:minmax(295px, .83fr) 1.27fr;align-items:center;gap:clamp(28px,5vw,72px);padding:35px 0}
+figure{margin:0}
+img{width:100%;display:block;aspect-ratio:426/640;object-fit:contain;border-radius:12px}
+figcaption{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:9px;gap:8px}
+small{display:block;font-weight:700;letter-spacing:.15em;font-size:11px;text-transform:uppercase;color:var(--accent)}
+h1,h2{font:normal clamp(42px,5vw,67px)/1.02 Georgia,serif;letter-spacing:-.047em;margin:14px 0 20px}
+p{margin:12px 0} .intro{font-size:18px;max-width:52ch}
+.toggle{display:flex;gap:4px;background:#e4e9e3;width:fit-content;border-radius:30px;padding:4px;margin:24px 0 16px}
+label{cursor:pointer;padding:9px 17px;font-weight:620;font-size:14px;border-radius:24px;text-align:center}
+input{opacity:0;position:absolute;top:45%;left:50%;width:1px;height:1px}
+#far:checked~article [for=far],#near:checked~article [for=near]{background:var(--ink);color:white}
+#far:focus-visible~article [for=far],#near:focus-visible~article [for=near]{outline:3px solid #ce8144;outline-offset:2px}
+#far:checked~* .near,#near:checked~* .far{display:none}
+.note{border-left:3px solid #d28b5d;padding-left:16px;max-width:55ch}
+.note strong{display:block;font-size:17px;margin-bottom:4px}
+.note p{margin:0;min-height:4.7em;color:#354c4e}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px;font-size:14px;font-weight:650}
+hr{border:none;border-top:1px solid var(--line);margin:25px 0 17px}
+.caveat{font-size:14px;color:var(--muted)}
+#lessons,#questions{border-top:1px solid var(--line);padding:36px 0 28px}
+h2{font-size:clamp(31px,4vw,46px);margin:10px 0}
+.heading p{max-width:52ch;font-size:15px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.card{display:flex;flex-direction:column;padding:21px 22px;background:white;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--ink);transition:box-shadow .15s}
+.card:hover,.card:focus-visible{box-shadow:0 5px 18px #16353110;border-color:var(--accent);color:var(--ink)}
+.card span{font-size:14px;color:var(--muted);margin-bottom:26px}
+.card strong{font-size:19px;letter-spacing:-.035em;margin:14px 0 6px;line-height:1.28}
+.card b{color:var(--accent);font-size:14px;margin-top:auto}
+.card:last-child{background:var(--ink);color:white}
+.card:last-child span{color:#d9e4e1}
+.card:last-child b,.card:last-child small{color:#a6e2ca}
+footer{border-top:1px solid var(--line);padding:17px 0 30px;font-size:13px}
+@media(max-width:800px){main{padding:0 20px}.hero{grid-template-columns:1fr 1.3fr;gap:24px}.toggle{margin-top:16px}label{padding:8px 11px;font-size:13px}.grid{grid-template-columns:1fr}.intro{font-size:16px}.note p{min-height:0}}
+@media(max-width:665px){header{padding:16px 0;gap:9px}nav{width:100%;justify-content:space-between}.hero{grid-template-columns:1fr;padding:20px 0;gap:16px}img{max-height:44vh;max-width:100%;width:auto;margin:auto}figure{width:fit-content;margin:auto}figcaption{font-size:11px}h1{font-size:39px;margin:10px 0}#lessons,#questions{padding-top:22px}.card span{margin-bottom:16px}}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #db9258;outline-offset:3px}
+nav{flex-wrap:wrap;gap:10px 17px}
+#rules{padding:clamp(25px,4vw,53px) 0 34px;border-bottom:1px solid var(--line)}
+#rules h1{font-size:clamp(36px,5.1vw,65px);max-width:25ch;text-wrap:balance}
+#rules .intro{margin:0;max-width:70ch}
+.subjects{display:flex;gap:20px 28px;margin:24px 0 0;flex-wrap:wrap}
+.subjects button{border:none;padding:5px 0 10px;background:none;color:var(--muted);font-size:16px;font-weight:650;border-bottom:3px solid transparent}
+.subjects button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.subjects button:hover{color:var(--ink)}
+.lab{display:grid;grid-template-columns:1.25fr 1fr;background:#fff;border:1px solid var(--line);border-radius:0 14px 14px 14px;overflow:hidden}
+.problem,.result{padding:clamp(22px,3vw,34px)}
+.problem{display:flex;flex-direction:column;justify-content:center}
+.problem h2{font-size:clamp(27px,3vw,38px);line-height:1.14}
+#given{color:var(--muted);margin:4px 0 17px}
+#chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:24px/1.3 Georgia,serif}
+#chain span{background:#edf2ed;border-radius:6px;padding:7px 11px}
+#chain i{font:19px system-ui;color:var(--accent)}
+#chain span:last-child{border:1px solid #92c1b4;background:#e2f3eb;color:#07524c}
+#chain.off span:last-child{border:1px dashed #c38f6c;background:#fff5e8;color:#924420}
+.result{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.result small{color:#a6e2ca}
+#rule{font:14px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+.stats{display:flex;margin:18px 0 13px;gap:24px}
+.stats div{font-size:13px;color:#c7d9d7}
+.stats div+div{border-left:1px solid #ffffff38;padding-left:24px}
+.stats b{font:32px/1.3 Georgia,serif;display:block;color:white}
+#meaning{font-size:15px;margin:0 0 18px;min-height:3.1em;color:#e0eceb}
+#change{border:none;padding:11px 17px;border-radius:7px;background:#c0eddb;color:#0e3937;font-weight:680;font-size:15px;align-self:flex-start}
+#change:hover{background:#e3fff4}
+.actions{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+#before{background:none;border:none;border-bottom:1px solid #cbe4dc;color:#ecfff9;padding:3px 0;font-size:14px}
+#before:hover{color:white;border-color:white}
+#rules .result{min-height:292px}
+#rules h1{max-width:none}
+#rules code{white-space:nowrap}
+#lessons,#questions,#goa{scroll-margin-top:12px}
+#goa{border-top:1px solid var(--line)}
+@media(max-width:500px){#rules .result{min-height:232px}header{position:relative}header nav{justify-content:space-between;column-gap:8px}header nav span{position:absolute;right:0;top:20px}}
+#change[data-phase=removed]{background:#ffdfc3}
+#rules .caveat{margin:14px 0 0;max-width:100ch}
+@media(max-width:800px){.lab{grid-template-columns:1fr}.subjects{gap:12px 19px}.subjects button{font-size:14px}.stats{margin:12px 0}.stats b{font-size:27px}#meaning{min-height:0}#chain{font-size:20px;gap:5px}#chain span{padding:6px 8px}}
+@media(max-width:450px){.subjects{gap:11px}.subjects button{font-size:13px}.problem,.result{padding:18px}nav{font-size:13px;gap:7px}#rules .intro{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#006d62"><rect width="32" height="32" rx="8"/><path fill="#fcfbf5" d="M6 7h6v6H6zm0 12h6v6H6zm13-5h7v7h-7z"/><path stroke="#fcfbf5" stroke-width="1.7" fill="none" d="M9 10l13.5 7.5L9 22"/></svg>ASECN Universal Core</div>
+  <nav><span>v0.1.0</span><a href="#rules">Subjects</a><a href="#questions">Questions</a><a href="#lessons">Visual lessons</a><a href="#goa">Photos</a></nav>
+</header>
+<section id="rules">
+  <small>01 &nbsp; / &nbsp; One engine, three subjects</small>
+  <h1>Can a machine learn a method?</h1>
+  <p class="intro">ASECN gets two steps to solve a three-step problem. During practice it can search further and save what it finds. Replay a lesson, then take the new rule away.</p>
+  <div class="subjects" role="group" aria-label="Choose a subject">
+    <button id="classical" aria-pressed="true">Classical logic</button>
+    <button id="math0" aria-pressed="false">Arithmetic</button>
+    <button id="gametheory" aria-pressed="false">Game theory</button>
+  </div>
+  <div class="lab">
+    <div class="problem">
+      <small id="method"></small>
+      <h2 id="challenge"></h2>
+      <p id="given"></p>
+      <div id="chain"></div>
+    </div>
+    <div class="result">
+      <div aria-live="polite" aria-atomic="true">
+        <small id="rule"></small>
+        <div class="stats">
+          <div>Original problem<b id="outcome"></b></div>
+          <div>Related problems<b id="hits"></b></div>
+        </div>
+        <p id="meaning"></p>
+      </div>
+      <div class="actions"><button id="change" type="button">Replay practice</button><button id="before" type="button" hidden>Start over</button></div>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to switch subjects. Each recorded run solved 2/2 related problems with its learned rule and 0/2 without it.</noscript>
+  <p class="caveat">Recorded runs. Each subject starts with three examples and its own library. The follow-up problems include renamed examples. Run <code>npm run showcase</code> to train from scratch and check actual game payoffs separately.</p>
+</section>
+<script id="domain-runs" type="application/json">{"examples":[{"domain":"classical","rule":"CLASSICAL_R4","cold":"UNSOLVED","learned":"SOLVED-self-curriculum","removed":"UNSOLVED","restored":"SOLVED-reused","withRule":2,"withoutRule":0,"total":2},{"domain":"math0","rule":"MATH0_R4","cold":"UNSOLVED","learned":"SOLVED-self-curriculum","removed":"UNSOLVED","restored":"SOLVED-reused","withRule":2,"withoutRule":0,"total":2},{"domain":"gametheory","rule":"GAMETHEORY_R4","cold":"UNSOLVED","learned":"SOLVED-self-curriculum","removed":"UNSOLVED","restored":"SOLVED-reused","withRule":2,"withoutRule":0,"total":2}],"passed":29,"failed":0}</script>
+<script>
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId('domain-runs').textContent);
+const lessons = {
+  classical: {
+    method: 'From one step to three', challenge: 'If P is true, must S follow?',
+    given: 'P implies Q, Q implies R and R implies S. The teacher gives an example of following one implication.',
+    stuck: 'Two steps take us from P to R. We still have to reach S.',
+    saved: 'The new rule follows three implications in one move. Even a chain that begins with two statements joined by “and” can use it.',
+    steps: ['P','Q','R','S']
+  },
+  math0: {
+    method: 'Substitute into a sum', challenge: 'Can we express t using only a, b, c, d and e?',
+    given: 'The teacher shows how to replace one equal term. Here t = a + x, x = b + y, y = c + z and z = d + e.',
+    stuck: 'After replacing x and y we still have z in the sum. The search has no step left to replace it.',
+    saved: 'ASECN combines all three substitutions into one rule. It can use the same method when the numbers and letters change.',
+    steps: ['a + x','a + (b + y)','a + (b + (c + z))','a + (b + (c + (d + e)))']
+  },
+  gametheory: {
+    method: 'Eliminate a dominated choice', challenge: 'Does response x survive?',
+    given: 'The teacher tells us that a beats b in every case, that these are the two choices, and that x is a best response to a.',
+    stuck: 'We can eliminate b and keep a. A third step would tell us what happens to x.',
+    saved: 'The saved rule connects elimination to a best response. The separate payoff checker in the live demo works directly with numbers.',
+    steps: ['Eliminate b','Keep a','Keep x']
+  }
+};
+let current, phase;
+function showRun() {
+  const item = lessons[current.domain];
+  const cold = phase === 'before';
+  const removed = phase === 'removed';
+  const status = cold ? current.cold : removed ? current.removed : phase === 'learned' ? current.learned : current.restored;
+  const solved = ['SOLVED-self-curriculum','SOLVED-reused'].includes(status);
+  byId('rule').textContent = cold ? 'Before practice' : current.rule + ' · ' + phase;
+  byId('outcome').textContent = solved ? 'Solved' : status === 'UNSOLVED' ? 'Unsolved' : status;
+  byId('hits').textContent = cold ? '—' : (removed ? current.withoutRule : current.withRule) + '/' + current.total;
+  byId('meaning').textContent = cold ? item.stuck : removed
+    ? 'The three starting rules are still available. Without the combination, ordinary search runs out of steps again.'
+    : phase === 'restored' ? 'The same two-step limit now suffices. Both related problems also solve with the saved rule.' : item.saved;
+  byId('change').textContent = cold ? 'Replay practice →' : removed ? 'Restore the learned rule' : 'Remove the learned rule';
+  byId('before').hidden = cold;
+  byId('change').dataset.phase = phase;
+  const chain = byId('chain');
+  chain.replaceChildren();
+  chain.classList.toggle('off',!solved);
+  item.steps.forEach((step,i) => {
+    if(i) {
+      const arrow = document.createElement('i');
+      arrow.textContent = '→';
+      chain.append(arrow);
+    }
+    const token = document.createElement('span');
+    token.textContent = !solved && i === item.steps.length-1 ? '?' : step;
+    chain.append(token);
+  });
+}
+function selectSubject(entry) {
+  current = entry;
+  phase = 'before';
+  for (const row of data.examples) byId(row.domain).setAttribute('aria-pressed',String(row===entry));
+  const item = lessons[entry.domain];
+  for (const key of ['method','given','challenge']) byId(key).textContent = item[key];
+  showRun();
+}
+for (const entry of data.examples) byId(entry.domain).onclick = () => selectSubject(entry);
+byId('change').onclick = () => {
+  phase = phase === 'before' ? 'learned' : phase === 'removed' ? 'restored' : 'removed';
+  showRun();
+};
+byId('before').onclick = () => {
+  selectSubject(current);
+  byId('change').focus();
+};
+selectSubject(data.examples[0]);
+</script>
+<section id="questions">
+  <small>02 &nbsp; / &nbsp; Learning from mistakes</small>
+  <div class="heading"><h2>What should it ask next?</h2><p>Take a lesson away, find a case where two answers disagree, then test a forecast before spending one of four questions.</p></div>
+  <div class="grid">
+    <a class="card" href="missing-rung.html"><small>01 &nbsp; / &nbsp; A missing lesson</small><strong>Let mistakes set the exercise</strong><span>Leave out the lesson on counting dots. Change the crop and see why the first replacement works on some pictures and fails on others.</span><b>Change the crop →</b></a>
+    <a class="card" href="two-rules.html"><small>02 &nbsp; / &nbsp; Two explanations</small><strong>Which rule survives a bigger L?</strong><span>Two programs fit six examples. See how one misplaced assumption changes the answer as the letter grows.</span><b>Compare the rules →</b></a>
+    <a class="card" href="disagreement.html"><small>03 &nbsp; / &nbsp; Disagreement</small><strong>Ask for a telling example</strong><span>Watch four programs vote. See why enlarging a letter can teach more than moving it and where four questions fall short.</span><b>See the votes →</b></a>
+  </div>
+  <a class="card" style="margin-top:16px;gap:8px" href="forecast.html"><small>Experiment 10 &nbsp; / &nbsp; Before asking</small><strong>Can four identical votes be half right?</strong><span>Change the votes and the predictions. The browser runs ASECN’s saved program on each pair before any answer is revealed.</span><b>Test the learned rule →</b></a>
+</section>
+<section id="lessons">
+  <small>03 &nbsp; / &nbsp; An application to visual learning</small>
+  <div class="heading"><h2>How can one comparison help a reader?</h2><p>A separate learner builds programs from examples on small synthetic pictures. Follow a comparison from a lesson about shapes to a decision about where to look.</p></div>
+  <div class="grid">
+   <a class="card" href="one-answer.html"><small>VL3 &nbsp; / &nbsp; Relations</small><strong>Change one teaching answer</strong><span>Six pictures fit two explanations. Change the seventh answer and watch the learned comparison switch from left of to above.</span><b>Flip the answer →</b></a>
+   <a class="card" href="view_choice.html"><small>VL6a &nbsp; / &nbsp; View choice</small><strong>Keep, crop or invert?</strong><span>Try a fixed strategy on the same strings. Find the two pictures where every exterior pixel agrees but the required actions differ.</span><b>Compare the choices →</b></a>
+   <a class="card" href="active_evidence.html"><small>VL6b &nbsp; / &nbsp; Selective observation</small><strong>One more look</strong><span>See how six extra pixels resolve the puzzle. Then move a letter by one pixel to find the limit of the rule.</span><b>Replay the decision →</b></a>
+  </div>
+</section>
+<section id="goa" class="hero" aria-label="Switch between two photographs from Goa">
+  <input type="radio" id="far" name="focus" checked>
+  <input type="radio" id="near" name="focus">
+  <figure>
+    <img class="far" src="../data/goa/photo1_bg_sharp_upright.png" alt="Boats and the sun in focus behind a blurred drink can.">
+    <img class="near" src="../data/goa/photo2_can_sharp_upright.png" alt="The drink can is now in focus. The distant boats have disappeared into the blur.">
+    <figcaption><span>Goa, India</span><span>© Abhishek Srivastava</span></figcaption>
+  </figure>
+  <article>
+    <small>04 &nbsp; / &nbsp; Observation in two photographs</small>
+    <h2>When should a machine look again?</h2>
+    <p class="intro">Can you read the label on the can? ASECN gets one extra observation. Switch frames to see what it gained.</p>
+    <div class="toggle"><label for="far">1 &nbsp; Sea in focus</label><label for="near">2 &nbsp; Can in focus</label></div>
+    <div class="note" aria-live="polite">
+      <div class="far"><strong>The can is too blurred to read.</strong><p>Tesseract could not read the marked region. A rule learned from one calibration example used the soft edges to request the other photograph.</p></div>
+      <div class="near"><strong>The frame improved. The label stayed unresolved.</strong><p>With Tesseract 5.5.2 only “4” cleared the confidence filter. A single character was too short, so ASECN returned no label. You can inspect the raw output below.</p></div>
+    </div>
+    <div class="links"><a href="pixel_reading_report.html#dev5_real_beach_can_pair">Inspect the OCR result ↗</a><a href="complementary_focus_report.html">Compare focus measurements ↗</a></div>
+    <hr>
+    <div class="caveat">This recorded run used a supplied region and Tesseract for text. The separate focus experiment uses supplied plane labels and descriptions. The reader trained on synthetic pictures has yet to read the photographed label.</div>
+  </article>
+</section>
+<footer><span>Evolutionary Contradiction Network · Abhishek Srivastava</span><a href="#rules">Back to the three subjects ↑</a></footer>
+</main>
+</body>
+</html>

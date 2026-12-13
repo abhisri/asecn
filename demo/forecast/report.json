@@ -1,0 +1,5030 @@
+[
+  {
+    "name": "columns-0",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 57,
+      "executions": 228,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "original": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      },
+      "shifted": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL3_LEFT_OF_10](observed, box) then \"left\" else \"right\"",
+    "helpers": []
+  },
+  {
+    "name": "columns-1",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 4,
+      "candidates": 1512,
+      "executions": 9716,
+      "votes": 1640
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":1,\"dy\":0,\"scale\":1}",
+        "votes": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "answer": true,
+        "refuted": 3
+      },
+      {
+        "source": 1,
+        "change": "{\"dx\":1,\"dy\":0,\"scale\":1}",
+        "votes": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "answer": false,
+        "refuted": 2
+      },
+      {
+        "source": 2,
+        "change": "{\"dx\":4,\"dy\":0,\"scale\":1}",
+        "votes": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "answer": true,
+        "refuted": 2
+      },
+      {
+        "source": 1,
+        "change": "{\"dx\":2,\"dy\":0,\"scale\":1}",
+        "votes": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "answer": false,
+        "refuted": 1
+      }
+    ],
+    "grades": {
+      "original": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      },
+      "shifted": {
+        "correct": 48,
+        "total": 96,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "limit",
+        "atLimit": true,
+        "proposals": 84,
+        "splits": 17,
+        "status": "UNRESOLVED_CAP_REACHED",
+        "witness": {
+          "source": 0,
+          "change": "{\"dx\":4,\"dy\":0,\"scale\":1}",
+          "votes": [
+            false,
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    ],
+    "parent": "if call[CONTRAST_30](observed, box) then \"left\" else \"right\"",
+    "helpers": [
+      "le(bounds_min_x(observed), bounds_max_y(observed))"
+    ]
+  },
+  {
+    "name": "marks-0",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 657,
+      "executions": 7227,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-1",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 609,
+      "executions": 6699,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-2",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-3",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-4",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-5",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-6",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "reconsidered",
+    "work": {
+      "questions": 1,
+      "candidates": 2825,
+      "executions": 25205,
+      "votes": 508
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "answer": true,
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 14,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[VL4_IS_O_20](img) then \"O\" else if call[CONTRAST_22](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": [
+      "let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in ge(v10, 1)"
+    ]
+  },
+  {
+    "name": "marks-7",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "reconsidered",
+    "work": {
+      "questions": 1,
+      "candidates": 2668,
+      "executions": 23517,
+      "votes": 508
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "answer": true,
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 14,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[VL4_IS_O_20](img) then \"O\" else if call[CONTRAST_22](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": [
+      "let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in ge(v10, 1)"
+    ]
+  },
+  {
+    "name": "marks-8",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-9",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-10",
+    "mode": "ordinary",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1947,
+      "executions": 14053,
+      "votes": 84
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 21,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-11",
+    "mode": "ordinary",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1869,
+      "executions": 13216,
+      "votes": 84
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 21,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-12",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 1,
+      "candidates": 4545,
+      "executions": 32908,
+      "votes": 508
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "answer": true,
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_22](img) then \"MIRROR_L\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-13",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 1,
+      "candidates": 4388,
+      "executions": 31220,
+      "votes": 508
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "answer": true,
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_22](img) then \"MIRROR_L\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-14",
+    "mode": "ordinary",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1824,
+      "executions": 14819,
+      "votes": 124
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 31,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-15",
+    "mode": "ordinary",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1751,
+      "executions": 14031,
+      "votes": 124
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 31,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "sizes-0-0",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 12,
+      "executions": 48,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "reserved": {
+        "correct": 86,
+        "total": 152,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if list_is_empty_coord(a) then \"A\" else \"B\"",
+    "helpers": []
+  },
+  {
+    "name": "sizes-0-1",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 12,
+      "executions": 48,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "reserved": {
+        "correct": 86,
+        "total": 152,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if list_is_empty_coord(a) then \"A\" else \"B\"",
+    "helpers": []
+  },
+  {
+    "name": "sizes-1-0",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 2,
+      "candidates": 313,
+      "executions": 1543,
+      "votes": 749
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "refuted": 2
+      },
+      {
+        "source": 1,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          true,
+          false,
+          false
+        ],
+        "answer": false,
+        "refuted": 1
+      }
+    ],
+    "grades": {
+      "reserved": {
+        "correct": 150,
+        "total": 150,
+        "errors": 0
+      },
+      "askedByAny": {
+        "correct": 2,
+        "total": 2,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_1](a, b) then \"A\" else \"B\"",
+    "helpers": [
+      "le(list_len_coord(a), list_len_coord(b))"
+    ]
+  },
+  {
+    "name": "sizes-1-1",
+    "mode": "ordinary",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 2,
+      "candidates": 313,
+      "executions": 1543,
+      "votes": 749
+    },
+    "questions": [
+      {
+        "source": 1,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "refuted": 2
+      },
+      {
+        "source": 0,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          true,
+          false,
+          false
+        ],
+        "answer": false,
+        "refuted": 1
+      }
+    ],
+    "grades": {
+      "reserved": {
+        "correct": 150,
+        "total": 150,
+        "errors": 0
+      },
+      "askedByAny": {
+        "correct": 2,
+        "total": 2,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_1](a, b) then \"A\" else \"B\"",
+    "helpers": [
+      "le(list_len_coord(a), list_len_coord(b))"
+    ]
+  },
+  {
+    "name": "columns-0",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 57,
+      "executions": 228,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "original": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      },
+      "shifted": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL3_LEFT_OF_10](observed, box) then \"left\" else \"right\"",
+    "helpers": []
+  },
+  {
+    "name": "columns-1",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 3,
+      "candidates": 1297,
+      "executions": 7495,
+      "votes": 1320,
+      "valueExecutions": 1320,
+      "valueSteps": 6600
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":2,\"dy\":0,\"scale\":1}",
+        "votes": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 4,
+        "refuted": 4
+      },
+      {
+        "source": 1,
+        "change": "{\"dx\":2,\"dy\":0,\"scale\":1}",
+        "votes": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "answer": false,
+        "predicted": 3,
+        "refuted": 3
+      },
+      {
+        "source": 0,
+        "change": "{\"dx\":4,\"dy\":0,\"scale\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "original": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      },
+      "shifted": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_30](observed, box) then \"left\" else \"right\"",
+    "helpers": [
+      "le(bounds_min_x(observed), bounds_max_x(box))"
+    ]
+  },
+  {
+    "name": "marks-0",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 657,
+      "executions": 7227,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-1",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 609,
+      "executions": 6699,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-2",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-3",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-4",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-5",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-6",
+    "mode": "frozen",
+    "accepted": false,
+    "reason": "NO_VALID_CANDIDATE",
+    "work": {
+      "questions": 2,
+      "candidates": 3892,
+      "executions": 31552,
+      "votes": 756,
+      "valueExecutions": 756,
+      "valueSteps": 3780
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 2
+      },
+      {
+        "source": 2,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": false,
+        "predicted": 4,
+        "refuted": 4
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in le(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-7",
+    "mode": "frozen",
+    "accepted": false,
+    "reason": "NO_VALID_CANDIDATE",
+    "work": {
+      "questions": 2,
+      "candidates": 3733,
+      "executions": 29857,
+      "votes": 756,
+      "valueExecutions": 756,
+      "valueSteps": 3780
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 2
+      },
+      {
+        "source": 2,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": false,
+        "predicted": 4,
+        "refuted": 4
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in le(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-8",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-9",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-10",
+    "mode": "frozen",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1947,
+      "executions": 14053,
+      "votes": 84
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 21,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-11",
+    "mode": "frozen",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1869,
+      "executions": 13216,
+      "votes": 84
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 21,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-12",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 1,
+      "candidates": 4545,
+      "executions": 32908,
+      "votes": 508,
+      "valueExecutions": 508,
+      "valueSteps": 2540
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_22](img) then \"MIRROR_L\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-13",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 1,
+      "candidates": 4388,
+      "executions": 31220,
+      "votes": 508,
+      "valueExecutions": 508,
+      "valueSteps": 2540
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_22](img) then \"MIRROR_L\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-14",
+    "mode": "frozen",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1824,
+      "executions": 14819,
+      "votes": 124
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 31,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-15",
+    "mode": "frozen",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1751,
+      "executions": 14031,
+      "votes": 124
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 31,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "sizes-0-0",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 12,
+      "executions": 48,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "reserved": {
+        "correct": 86,
+        "total": 152,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if list_is_empty_coord(a) then \"A\" else \"B\"",
+    "helpers": []
+  },
+  {
+    "name": "sizes-0-1",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 12,
+      "executions": 48,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "reserved": {
+        "correct": 86,
+        "total": 152,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if list_is_empty_coord(a) then \"A\" else \"B\"",
+    "helpers": []
+  },
+  {
+    "name": "sizes-1-0",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 4,
+      "candidates": 491,
+      "executions": 2894,
+      "votes": 1640,
+      "valueExecutions": 1320,
+      "valueSteps": 6600
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"kind\":\"translate\",\"k\":1}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 0
+      },
+      {
+        "source": 2,
+        "change": "{\"kind\":\"translate\",\"k\":1}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 0
+      },
+      {
+        "source": 0,
+        "change": "{\"kind\":\"translate\",\"k\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 0
+      },
+      {
+        "source": 2,
+        "change": "{\"kind\":\"translate\",\"k\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 0
+      }
+    ],
+    "grades": {
+      "reserved": {
+        "correct": 83,
+        "total": 150,
+        "errors": 0
+      },
+      "askedByAny": {
+        "correct": 1,
+        "total": 2,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "limit",
+        "atLimit": true,
+        "proposals": 84,
+        "splits": 56,
+        "status": "UNRESOLVED_CAP_REACHED",
+        "witness": {
+          "source": 0,
+          "change": "{\"kind\":\"add\",\"k\":1}",
+          "votes": [
+            false,
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    ],
+    "parent": "if call[CONTRAST_1](a, b) then \"A\" else \"B\"",
+    "helpers": [
+      "eq_num(list_len_coord(a), 1)"
+    ]
+  },
+  {
+    "name": "sizes-1-1",
+    "mode": "frozen",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 4,
+      "candidates": 491,
+      "executions": 2894,
+      "votes": 1640,
+      "valueExecutions": 1320,
+      "valueSteps": 6600
+    },
+    "questions": [
+      {
+        "source": 1,
+        "change": "{\"kind\":\"translate\",\"k\":1}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 0
+      },
+      {
+        "source": 3,
+        "change": "{\"kind\":\"translate\",\"k\":1}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 0
+      },
+      {
+        "source": 1,
+        "change": "{\"kind\":\"translate\",\"k\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 0
+      },
+      {
+        "source": 3,
+        "change": "{\"kind\":\"translate\",\"k\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "refuted": 0
+      }
+    ],
+    "grades": {
+      "reserved": {
+        "correct": 83,
+        "total": 150,
+        "errors": 0
+      },
+      "askedByAny": {
+        "correct": 1,
+        "total": 2,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "limit",
+        "atLimit": true,
+        "proposals": 84,
+        "splits": 56,
+        "status": "UNRESOLVED_CAP_REACHED",
+        "witness": {
+          "source": 0,
+          "change": "{\"kind\":\"add\",\"k\":1}",
+          "votes": [
+            false,
+            true,
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "parent": "if call[CONTRAST_1](a, b) then \"A\" else \"B\"",
+    "helpers": [
+      "eq_num(list_len_coord(a), 1)"
+    ]
+  },
+  {
+    "name": "columns-0",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 57,
+      "executions": 228,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "original": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      },
+      "shifted": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL3_LEFT_OF_10](observed, box) then \"left\" else \"right\"",
+    "helpers": []
+  },
+  {
+    "name": "columns-1",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 3,
+      "candidates": 1297,
+      "executions": 7495,
+      "votes": 1320,
+      "valueExecutions": 1320,
+      "valueSteps": 6600
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":2,\"dy\":0,\"scale\":1}",
+        "votes": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 4,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "feedback": {
+          "actual": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "errors": 0,
+          "rows": 4,
+          "action": "keep",
+          "candidates": 0,
+          "executions": 0,
+          "searches": []
+        },
+        "refuted": 4
+      },
+      {
+        "source": 1,
+        "change": "{\"dx\":2,\"dy\":0,\"scale\":1}",
+        "votes": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "answer": false,
+        "predicted": 3,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "feedback": {
+          "actual": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "errors": 0,
+          "rows": 8,
+          "action": "keep",
+          "candidates": 0,
+          "executions": 0,
+          "searches": []
+        },
+        "refuted": 3
+      },
+      {
+        "source": 0,
+        "change": "{\"dx\":4,\"dy\":0,\"scale\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "feedback": {
+          "actual": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "errors": 0,
+          "rows": 12,
+          "action": "keep",
+          "candidates": 0,
+          "executions": 0,
+          "searches": []
+        },
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "original": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      },
+      "shifted": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_30](observed, box) then \"left\" else \"right\"",
+    "helpers": [
+      "le(bounds_min_x(observed), bounds_max_x(box))"
+    ]
+  },
+  {
+    "name": "marks-0",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 657,
+      "executions": 7227,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-1",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 609,
+      "executions": 6699,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-2",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-3",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-4",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-5",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-6",
+    "mode": "switch",
+    "accepted": false,
+    "reason": "NO_VALID_CANDIDATE",
+    "work": {
+      "questions": 2,
+      "candidates": 3892,
+      "executions": 31552,
+      "votes": 756,
+      "valueExecutions": 756,
+      "valueSteps": 3780
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "feedback": {
+          "actual": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "errors": 0,
+          "rows": 4,
+          "action": "keep",
+          "candidates": 0,
+          "executions": 0,
+          "searches": []
+        },
+        "refuted": 2
+      },
+      {
+        "source": 2,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": false,
+        "predicted": 4,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "feedback": {
+          "actual": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "errors": 0,
+          "rows": 8,
+          "action": "keep",
+          "candidates": 0,
+          "executions": 0,
+          "searches": []
+        },
+        "refuted": 4
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in le(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-7",
+    "mode": "switch",
+    "accepted": false,
+    "reason": "NO_VALID_CANDIDATE",
+    "work": {
+      "questions": 2,
+      "candidates": 3733,
+      "executions": 29857,
+      "votes": 756,
+      "valueExecutions": 756,
+      "valueSteps": 3780
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "feedback": {
+          "actual": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "errors": 0,
+          "rows": 4,
+          "action": "keep",
+          "candidates": 0,
+          "executions": 0,
+          "searches": []
+        },
+        "refuted": 2
+      },
+      {
+        "source": 2,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": false,
+        "predicted": 4,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "feedback": {
+          "actual": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "errors": 0,
+          "rows": 8,
+          "action": "keep",
+          "candidates": 0,
+          "executions": 0,
+          "searches": []
+        },
+        "refuted": 4
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in le(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-8",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-9",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-10",
+    "mode": "switch",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1947,
+      "executions": 14053,
+      "votes": 84
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 21,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-11",
+    "mode": "switch",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1869,
+      "executions": 13216,
+      "votes": 84
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 21,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-12",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 1,
+      "candidates": 4545,
+      "executions": 32908,
+      "votes": 508,
+      "valueExecutions": 508,
+      "valueSteps": 2540
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "feedback": {
+          "actual": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "errors": 0,
+          "rows": 4,
+          "action": "keep",
+          "candidates": 0,
+          "executions": 0,
+          "searches": []
+        },
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_22](img) then \"MIRROR_L\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-13",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 1,
+      "candidates": 4388,
+      "executions": 31220,
+      "votes": 508,
+      "valueExecutions": 508,
+      "valueSteps": 2540
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "feedback": {
+          "actual": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "errors": 0,
+          "rows": 4,
+          "action": "keep",
+          "candidates": 0,
+          "executions": 0,
+          "searches": []
+        },
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_22](img) then \"MIRROR_L\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-14",
+    "mode": "switch",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1824,
+      "executions": 14819,
+      "votes": 124
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 31,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-15",
+    "mode": "switch",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1751,
+      "executions": 14031,
+      "votes": 124
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 31,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "sizes-0-0",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 12,
+      "executions": 48,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "reserved": {
+        "correct": 86,
+        "total": 152,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if list_is_empty_coord(a) then \"A\" else \"B\"",
+    "helpers": []
+  },
+  {
+    "name": "sizes-0-1",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 12,
+      "executions": 48,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "reserved": {
+        "correct": 86,
+        "total": 152,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if list_is_empty_coord(a) then \"A\" else \"B\"",
+    "helpers": []
+  },
+  {
+    "name": "sizes-1-0",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 3,
+      "candidates": 406,
+      "executions": 2202,
+      "votes": 1076,
+      "valueExecutions": 336,
+      "valueSteps": 1680
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"kind\":\"translate\",\"k\":1}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "feedback": {
+          "actual": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "errors": 2,
+          "rows": 4,
+          "action": "switch",
+          "candidates": 0,
+          "executions": 0,
+          "searches": []
+        },
+        "refuted": 0
+      },
+      {
+        "source": 0,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "ordinaryChoice": true,
+        "refuted": 2
+      },
+      {
+        "source": 1,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          true,
+          false,
+          false
+        ],
+        "answer": false,
+        "ordinaryChoice": true,
+        "refuted": 1
+      }
+    ],
+    "grades": {
+      "reserved": {
+        "correct": 150,
+        "total": 150,
+        "errors": 0
+      },
+      "askedByAny": {
+        "correct": 2,
+        "total": 2,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_1](a, b) then \"A\" else \"B\"",
+    "helpers": [
+      "le(list_len_coord(a), list_len_coord(b))"
+    ]
+  },
+  {
+    "name": "sizes-1-1",
+    "mode": "switch",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 3,
+      "candidates": 406,
+      "executions": 2202,
+      "votes": 1076,
+      "valueExecutions": 336,
+      "valueSteps": 1680
+    },
+    "questions": [
+      {
+        "source": 1,
+        "change": "{\"kind\":\"translate\",\"k\":1}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "feedback": {
+          "actual": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "errors": 2,
+          "rows": 4,
+          "action": "switch",
+          "candidates": 0,
+          "executions": 0,
+          "searches": []
+        },
+        "refuted": 0
+      },
+      {
+        "source": 1,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "ordinaryChoice": true,
+        "refuted": 2
+      },
+      {
+        "source": 0,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          true,
+          false,
+          false
+        ],
+        "answer": false,
+        "ordinaryChoice": true,
+        "refuted": 1
+      }
+    ],
+    "grades": {
+      "reserved": {
+        "correct": 150,
+        "total": 150,
+        "errors": 0
+      },
+      "askedByAny": {
+        "correct": 2,
+        "total": 2,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_1](a, b) then \"A\" else \"B\"",
+    "helpers": [
+      "le(list_len_coord(a), list_len_coord(b))"
+    ]
+  },
+  {
+    "name": "columns-0",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 57,
+      "executions": 228,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "original": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      },
+      "shifted": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL3_LEFT_OF_10](observed, box) then \"left\" else \"right\"",
+    "helpers": []
+  },
+  {
+    "name": "columns-1",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 3,
+      "candidates": 1297,
+      "executions": 7495,
+      "votes": 1320,
+      "pairComparisons": 36,
+      "pairSteps": 0,
+      "valueExecutions": 1320,
+      "valueSteps": 6600
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":2,\"dy\":0,\"scale\":1}",
+        "votes": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 4,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "review": {
+          "proposal": 12,
+          "votes": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "forecast": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 0
+        },
+        "refuted": 4
+      },
+      {
+        "source": 1,
+        "change": "{\"dx\":2,\"dy\":0,\"scale\":1}",
+        "votes": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "answer": false,
+        "predicted": 3,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "review": {
+          "proposal": 12,
+          "votes": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "forecast": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 0
+        },
+        "refuted": 3
+      },
+      {
+        "source": 0,
+        "change": "{\"dx\":4,\"dy\":0,\"scale\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "review": {
+          "proposal": 22,
+          "votes": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "forecast": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 0
+        },
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "original": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      },
+      "shifted": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_30](observed, box) then \"left\" else \"right\"",
+    "helpers": [
+      "le(bounds_min_x(observed), bounds_max_x(box))"
+    ]
+  },
+  {
+    "name": "marks-0",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 657,
+      "executions": 7227,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-1",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 609,
+      "executions": 6699,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-2",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-3",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-4",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-5",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-6",
+    "mode": "lookup",
+    "accepted": false,
+    "reason": "NO_VALID_CANDIDATE",
+    "work": {
+      "questions": 2,
+      "candidates": 3892,
+      "executions": 31552,
+      "votes": 756,
+      "pairComparisons": 24,
+      "pairSteps": 0,
+      "valueExecutions": 756,
+      "valueSteps": 3780
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "review": {
+          "proposal": 8,
+          "votes": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "forecast": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 0
+        },
+        "refuted": 2
+      },
+      {
+        "source": 2,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": false,
+        "predicted": 4,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "review": {
+          "proposal": 9,
+          "votes": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 0
+        },
+        "refuted": 4
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in le(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-7",
+    "mode": "lookup",
+    "accepted": false,
+    "reason": "NO_VALID_CANDIDATE",
+    "work": {
+      "questions": 2,
+      "candidates": 3733,
+      "executions": 29857,
+      "votes": 756,
+      "pairComparisons": 24,
+      "pairSteps": 0,
+      "valueExecutions": 756,
+      "valueSteps": 3780
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "review": {
+          "proposal": 8,
+          "votes": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "forecast": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 0
+        },
+        "refuted": 2
+      },
+      {
+        "source": 2,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": false,
+        "predicted": 4,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "review": {
+          "proposal": 9,
+          "votes": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 0
+        },
+        "refuted": 4
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in le(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-8",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-9",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-10",
+    "mode": "lookup",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1947,
+      "executions": 14053,
+      "votes": 84
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 21,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-11",
+    "mode": "lookup",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1869,
+      "executions": 13216,
+      "votes": 84
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 21,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-12",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 1,
+      "candidates": 4545,
+      "executions": 32908,
+      "votes": 508,
+      "pairComparisons": 12,
+      "pairSteps": 0,
+      "valueExecutions": 508,
+      "valueSteps": 2540
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "review": {
+          "proposal": 8,
+          "votes": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 0
+        },
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_22](img) then \"MIRROR_L\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-13",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 1,
+      "candidates": 4388,
+      "executions": 31220,
+      "votes": 508,
+      "pairComparisons": 12,
+      "pairSteps": 0,
+      "valueExecutions": 508,
+      "valueSteps": 2540
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "review": {
+          "proposal": 8,
+          "votes": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 0
+        },
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_22](img) then \"MIRROR_L\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-14",
+    "mode": "lookup",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1824,
+      "executions": 14819,
+      "votes": 124
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 31,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-15",
+    "mode": "lookup",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1751,
+      "executions": 14031,
+      "votes": 124
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 31,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "sizes-0-0",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 12,
+      "executions": 48,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "reserved": {
+        "correct": 86,
+        "total": 152,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if list_is_empty_coord(a) then \"A\" else \"B\"",
+    "helpers": []
+  },
+  {
+    "name": "sizes-0-1",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 12,
+      "executions": 48,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "reserved": {
+        "correct": 86,
+        "total": 152,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if list_is_empty_coord(a) then \"A\" else \"B\"",
+    "helpers": []
+  },
+  {
+    "name": "sizes-1-0",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 2,
+      "candidates": 313,
+      "executions": 1543,
+      "votes": 749,
+      "pairComparisons": 2,
+      "pairSteps": 0,
+      "valueExecutions": 749,
+      "valueSteps": 3745
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "ordinaryChoice": true,
+        "review": {
+          "proposal": 8,
+          "votes": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "action": "replace",
+          "comparisons": 1,
+          "steps": 0
+        },
+        "refuted": 2
+      },
+      {
+        "source": 1,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          true,
+          false,
+          false
+        ],
+        "answer": false,
+        "ordinaryChoice": true,
+        "review": {
+          "proposal": 8,
+          "votes": [
+            false,
+            false,
+            false
+          ],
+          "forecast": [
+            true,
+            false,
+            false
+          ],
+          "action": "replace",
+          "comparisons": 1,
+          "steps": 0
+        },
+        "refuted": 1
+      }
+    ],
+    "grades": {
+      "reserved": {
+        "correct": 150,
+        "total": 150,
+        "errors": 0
+      },
+      "askedByAny": {
+        "correct": 2,
+        "total": 2,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_1](a, b) then \"A\" else \"B\"",
+    "helpers": [
+      "le(list_len_coord(a), list_len_coord(b))"
+    ]
+  },
+  {
+    "name": "sizes-1-1",
+    "mode": "lookup",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 2,
+      "candidates": 313,
+      "executions": 1543,
+      "votes": 749,
+      "pairComparisons": 2,
+      "pairSteps": 0,
+      "valueExecutions": 749,
+      "valueSteps": 3745
+    },
+    "questions": [
+      {
+        "source": 1,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "ordinaryChoice": true,
+        "review": {
+          "proposal": 9,
+          "votes": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "action": "replace",
+          "comparisons": 1,
+          "steps": 0
+        },
+        "refuted": 2
+      },
+      {
+        "source": 0,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          true,
+          false,
+          false
+        ],
+        "answer": false,
+        "ordinaryChoice": true,
+        "review": {
+          "proposal": 7,
+          "votes": [
+            false,
+            false,
+            false
+          ],
+          "forecast": [
+            true,
+            false,
+            false
+          ],
+          "action": "replace",
+          "comparisons": 1,
+          "steps": 0
+        },
+        "refuted": 1
+      }
+    ],
+    "grades": {
+      "reserved": {
+        "correct": 150,
+        "total": 150,
+        "errors": 0
+      },
+      "askedByAny": {
+        "correct": 2,
+        "total": 2,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_1](a, b) then \"A\" else \"B\"",
+    "helpers": [
+      "le(list_len_coord(a), list_len_coord(b))"
+    ]
+  },
+  {
+    "name": "columns-0",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 57,
+      "executions": 228,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "original": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      },
+      "shifted": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL3_LEFT_OF_10](observed, box) then \"left\" else \"right\"",
+    "helpers": []
+  },
+  {
+    "name": "columns-1",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 3,
+      "candidates": 1297,
+      "executions": 7495,
+      "votes": 1320,
+      "pairComparisons": 36,
+      "pairSteps": 396,
+      "valueExecutions": 1320,
+      "valueSteps": 6600
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":2,\"dy\":0,\"scale\":1}",
+        "votes": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 4,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "review": {
+          "proposal": 12,
+          "votes": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "forecast": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 132
+        },
+        "refuted": 4
+      },
+      {
+        "source": 1,
+        "change": "{\"dx\":2,\"dy\":0,\"scale\":1}",
+        "votes": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "answer": false,
+        "predicted": 3,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "review": {
+          "proposal": 12,
+          "votes": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "forecast": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 132
+        },
+        "refuted": 3
+      },
+      {
+        "source": 0,
+        "change": "{\"dx\":4,\"dy\":0,\"scale\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "review": {
+          "proposal": 22,
+          "votes": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "forecast": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 132
+        },
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "original": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      },
+      "shifted": {
+        "correct": 96,
+        "total": 96,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_30](observed, box) then \"left\" else \"right\"",
+    "helpers": [
+      "le(bounds_min_x(observed), bounds_max_x(box))"
+    ]
+  },
+  {
+    "name": "marks-0",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 657,
+      "executions": 7227,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-1",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 609,
+      "executions": 6699,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-2",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-3",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-4",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-5",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"MIRROR_L\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-6",
+    "mode": "learned",
+    "accepted": false,
+    "reason": "NO_VALID_CANDIDATE",
+    "work": {
+      "questions": 2,
+      "candidates": 3892,
+      "executions": 31552,
+      "votes": 756,
+      "pairComparisons": 24,
+      "pairSteps": 264,
+      "valueExecutions": 756,
+      "valueSteps": 3780
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "review": {
+          "proposal": 8,
+          "votes": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "forecast": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 132
+        },
+        "refuted": 2
+      },
+      {
+        "source": 2,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": false,
+        "predicted": 4,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "review": {
+          "proposal": 9,
+          "votes": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 132
+        },
+        "refuted": 4
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in le(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-7",
+    "mode": "learned",
+    "accepted": false,
+    "reason": "NO_VALID_CANDIDATE",
+    "work": {
+      "questions": 2,
+      "candidates": 3733,
+      "executions": 29857,
+      "votes": 756,
+      "pairComparisons": 24,
+      "pairSteps": 264,
+      "valueExecutions": 756,
+      "valueSteps": 3780
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "review": {
+          "proposal": 8,
+          "votes": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "forecast": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 132
+        },
+        "refuted": 2
+      },
+      {
+        "source": 2,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "answer": false,
+        "predicted": 4,
+        "ordinaryChoice": false,
+        "forecast": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "review": {
+          "proposal": 9,
+          "votes": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 132
+        },
+        "refuted": 4
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in le(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-8",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 992,
+      "executions": 10912,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-9",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 915,
+      "executions": 10065,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if call[VL4_IS_L_18](img) then \"L\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": []
+  },
+  {
+    "name": "marks-10",
+    "mode": "learned",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1947,
+      "executions": 14053,
+      "votes": 84
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 21,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-11",
+    "mode": "learned",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1869,
+      "executions": 13216,
+      "votes": 84
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 21,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-12",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 1,
+      "candidates": 4545,
+      "executions": 32908,
+      "votes": 508,
+      "pairComparisons": 12,
+      "pairSteps": 132,
+      "valueExecutions": 508,
+      "valueSteps": 2540
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "review": {
+          "proposal": 8,
+          "votes": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 132
+        },
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_22](img) then \"MIRROR_L\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-13",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 1,
+      "candidates": 4388,
+      "executions": 31220,
+      "votes": 508,
+      "pairComparisons": 12,
+      "pairSteps": 132,
+      "valueExecutions": 508,
+      "valueSteps": 2540
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"dx\":0,\"dy\":0,\"scale\":2}",
+        "votes": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "answer": true,
+        "predicted": 2,
+        "ordinaryChoice": true,
+        "forecast": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "review": {
+          "proposal": 8,
+          "votes": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "action": "trust",
+          "comparisons": 12,
+          "steps": 132
+        },
+        "refuted": 2
+      }
+    ],
+    "grades": {
+      "changed": {
+        "correct": 17,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 64,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_22](img) then \"MIRROR_L\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"O\"",
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)"
+    ]
+  },
+  {
+    "name": "marks-14",
+    "mode": "learned",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1824,
+      "executions": 14819,
+      "votes": 124
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 31,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "marks-15",
+    "mode": "learned",
+    "accepted": false,
+    "reason": "budget before retry",
+    "work": {
+      "questions": 0,
+      "candidates": 1751,
+      "executions": 14031,
+      "votes": 124
+    },
+    "questions": [],
+    "grades": {
+      "changed": {
+        "correct": 0,
+        "total": 17,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "budget",
+        "atLimit": false,
+        "proposals": 31,
+        "splits": 0,
+        "status": "INCOMPLETE",
+        "incomplete": "execution limit"
+      }
+    ],
+    "helpers": [
+      "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, 1)"
+    ]
+  },
+  {
+    "name": "sizes-0-0",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 12,
+      "executions": 48,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "reserved": {
+        "correct": 86,
+        "total": 152,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if list_is_empty_coord(a) then \"A\" else \"B\"",
+    "helpers": []
+  },
+  {
+    "name": "sizes-0-1",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "direct",
+    "work": {
+      "questions": 0,
+      "candidates": 12,
+      "executions": 48,
+      "votes": 0
+    },
+    "questions": [],
+    "grades": {
+      "reserved": {
+        "correct": 86,
+        "total": 152,
+        "errors": 0
+      }
+    },
+    "assessments": [],
+    "parent": "if list_is_empty_coord(a) then \"A\" else \"B\"",
+    "helpers": []
+  },
+  {
+    "name": "sizes-1-0",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 2,
+      "candidates": 313,
+      "executions": 1543,
+      "votes": 749,
+      "pairComparisons": 2,
+      "pairSteps": 22,
+      "valueExecutions": 749,
+      "valueSteps": 3745
+    },
+    "questions": [
+      {
+        "source": 0,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "ordinaryChoice": true,
+        "review": {
+          "proposal": 8,
+          "votes": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "action": "replace",
+          "comparisons": 1,
+          "steps": 11
+        },
+        "refuted": 2
+      },
+      {
+        "source": 1,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          true,
+          false,
+          false
+        ],
+        "answer": false,
+        "ordinaryChoice": true,
+        "review": {
+          "proposal": 8,
+          "votes": [
+            false,
+            false,
+            false
+          ],
+          "forecast": [
+            true,
+            false,
+            false
+          ],
+          "action": "replace",
+          "comparisons": 1,
+          "steps": 11
+        },
+        "refuted": 1
+      }
+    ],
+    "grades": {
+      "reserved": {
+        "correct": 150,
+        "total": 150,
+        "errors": 0
+      },
+      "askedByAny": {
+        "correct": 2,
+        "total": 2,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_1](a, b) then \"A\" else \"B\"",
+    "helpers": [
+      "le(list_len_coord(a), list_len_coord(b))"
+    ]
+  },
+  {
+    "name": "sizes-1-1",
+    "mode": "learned",
+    "accepted": true,
+    "reason": "composed",
+    "work": {
+      "questions": 2,
+      "candidates": 313,
+      "executions": 1543,
+      "votes": 749,
+      "pairComparisons": 2,
+      "pairSteps": 22,
+      "valueExecutions": 749,
+      "valueSteps": 3745
+    },
+    "questions": [
+      {
+        "source": 1,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "answer": true,
+        "ordinaryChoice": true,
+        "review": {
+          "proposal": 9,
+          "votes": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "forecast": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "action": "replace",
+          "comparisons": 1,
+          "steps": 11
+        },
+        "refuted": 2
+      },
+      {
+        "source": 0,
+        "change": "{\"kind\":\"add\",\"k\":1}",
+        "votes": [
+          true,
+          false,
+          false
+        ],
+        "answer": false,
+        "ordinaryChoice": true,
+        "review": {
+          "proposal": 7,
+          "votes": [
+            false,
+            false,
+            false
+          ],
+          "forecast": [
+            true,
+            false,
+            false
+          ],
+          "action": "replace",
+          "comparisons": 1,
+          "steps": 11
+        },
+        "refuted": 1
+      }
+    ],
+    "grades": {
+      "reserved": {
+        "correct": 150,
+        "total": 150,
+        "errors": 0
+      },
+      "askedByAny": {
+        "correct": 2,
+        "total": 2,
+        "errors": 0
+      }
+    },
+    "assessments": [
+      {
+        "stop": "no disagreement",
+        "atLimit": false,
+        "proposals": 84,
+        "splits": 0,
+        "status": "AGREEMENT_ON_TESTED"
+      }
+    ],
+    "parent": "if call[CONTRAST_1](a, b) then \"A\" else \"B\"",
+    "helpers": [
+      "le(list_len_coord(a), list_len_coord(b))"
+    ]
+  }
+]

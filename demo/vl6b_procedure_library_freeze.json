@@ -1,0 +1,4941 @@
+{
+  "version": "ECN-PROC-LIBRARY-1",
+  "domainId": "vision-curriculum",
+  "primitiveFloorVersion": "vl6b-floor-v1",
+  "nextId": 32,
+  "procedures": [
+    {
+      "id": "VL1_MASK_1",
+      "name": "select_dark_mark_pixels",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "list<coord>",
+      "body": {
+        "kind": "filter",
+        "list": {
+          "kind": "prim",
+          "op": "all_coords",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<coord>"
+        },
+        "itemVar": "p",
+        "itemType": "coord",
+        "predicate": {
+          "kind": "prim",
+          "op": "lt",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "pixel_at",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "img",
+                  "type": "image"
+                },
+                {
+                  "kind": "var",
+                  "name": "p",
+                  "type": "coord"
+                }
+              ],
+              "type": "num"
+            },
+            {
+              "kind": "const",
+              "value": 128,
+              "type": "num"
+            }
+          ],
+          "type": "bool"
+        },
+        "type": "list<coord>"
+      },
+      "prettyBody": "filter(all_coords(img), p => lt(pixel_at(img, p), 128))",
+      "astSize": 8,
+      "dependencyIds": [],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL1a_replay",
+        "passedExamples": 10,
+        "totalExamples": 10,
+        "notes": "Empirically verified on 10/10 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 144,
+        "candidateExecutionsUsed": 1440,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 1440,
+        "elapsedMs": 8,
+        "failureCluesUsed": [
+          "too_few_selected->relax_threshold"
+        ],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "filter(all_coords(img), p => lt(pixel_at(img, p), 128))",
+          "filter(all_coords(img), p => lt(pixel_at(img, p), 160))",
+          "filter(all_coords(img), p => lt(pixel_at(img, p), 64))",
+          "filter(all_coords(img), p => lt(pixel_at(img, p), 96))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL1_BOUNDS_2",
+      "name": "dark_mark_bounds",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "option<bounds>",
+      "body": {
+        "kind": "let",
+        "name": "xs",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL1_MASK_1",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<coord>"
+        },
+        "body": {
+          "kind": "if",
+          "cond": {
+            "kind": "prim",
+            "op": "list_is_empty_coord",
+            "args": [
+              {
+                "kind": "var",
+                "name": "xs",
+                "type": "list<coord>"
+              }
+            ],
+            "type": "bool"
+          },
+          "thenBranch": {
+            "kind": "prim",
+            "op": "null_bounds",
+            "args": [],
+            "type": "option<bounds>"
+          },
+          "elseBranch": {
+            "kind": "prim",
+            "op": "make_bounds",
+            "args": [
+              {
+                "kind": "reduce",
+                "list": {
+                  "kind": "map",
+                  "list": {
+                    "kind": "var",
+                    "name": "xs",
+                    "type": "list<coord>"
+                  },
+                  "itemVar": "p",
+                  "itemType": "coord",
+                  "mapper": {
+                    "kind": "prim",
+                    "op": "coord_x",
+                    "args": [
+                      {
+                        "kind": "var",
+                        "name": "p",
+                        "type": "coord"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  "type": "list<num>"
+                },
+                "itemVar": "v",
+                "itemType": "num",
+                "accVar": "acc",
+                "init": {
+                  "kind": "prim",
+                  "op": "img_width",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "img",
+                      "type": "image"
+                    }
+                  ],
+                  "type": "num"
+                },
+                "reducer": {
+                  "kind": "prim",
+                  "op": "min_num",
+                  "args": [
+                    {
+                      "kind": "var",
+                      "name": "acc",
+                      "type": "num"
+                    },
+                    {
+                      "kind": "var",
+                      "name": "v",
+                      "type": "num"
+                    }
+                  ],
+                  "type": "num"
+                },
+                "type": "num"
+              },
+              {
+                "kind": "reduce",
+                "list": {
+                  "kind": "map",
+                  "list": {
+                    "kind": "var",
+                    "name": "xs",
+                    "type": "list<coord>"
+                  },
+                  "itemVar": "p",
+                  "itemType": "coord",
+                  "mapper": {
+                    "kind": "prim",
+                    "op": "coord_x",
+                    "args": [
+                      {
+                        "kind": "var",
+                        "name": "p",
+                        "type": "coord"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  "type": "list<num>"
+                },
+                "itemVar": "v",
+                "itemType": "num",
+                "accVar": "acc",
+                "init": {
+                  "kind": "const",
+                  "value": 0,
+                  "type": "num"
+                },
+                "reducer": {
+                  "kind": "prim",
+                  "op": "max_num",
+                  "args": [
+                    {
+                      "kind": "var",
+                      "name": "acc",
+                      "type": "num"
+                    },
+                    {
+                      "kind": "var",
+                      "name": "v",
+                      "type": "num"
+                    }
+                  ],
+                  "type": "num"
+                },
+                "type": "num"
+              },
+              {
+                "kind": "prim",
+                "op": "list_head_num",
+                "args": [
+                  {
+                    "kind": "map",
+                    "list": {
+                      "kind": "var",
+                      "name": "xs",
+                      "type": "list<coord>"
+                    },
+                    "itemVar": "p",
+                    "itemType": "coord",
+                    "mapper": {
+                      "kind": "prim",
+                      "op": "coord_y",
+                      "args": [
+                        {
+                          "kind": "var",
+                          "name": "p",
+                          "type": "coord"
+                        }
+                      ],
+                      "type": "num"
+                    },
+                    "type": "list<num>"
+                  }
+                ],
+                "type": "num"
+              },
+              {
+                "kind": "reduce",
+                "list": {
+                  "kind": "map",
+                  "list": {
+                    "kind": "var",
+                    "name": "xs",
+                    "type": "list<coord>"
+                  },
+                  "itemVar": "p",
+                  "itemType": "coord",
+                  "mapper": {
+                    "kind": "prim",
+                    "op": "coord_y",
+                    "args": [
+                      {
+                        "kind": "var",
+                        "name": "p",
+                        "type": "coord"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  "type": "list<num>"
+                },
+                "itemVar": "v",
+                "itemType": "num",
+                "accVar": "acc",
+                "init": {
+                  "kind": "const",
+                  "value": 0,
+                  "type": "num"
+                },
+                "reducer": {
+                  "kind": "prim",
+                  "op": "max_num",
+                  "args": [
+                    {
+                      "kind": "var",
+                      "name": "acc",
+                      "type": "num"
+                    },
+                    {
+                      "kind": "var",
+                      "name": "v",
+                      "type": "num"
+                    }
+                  ],
+                  "type": "num"
+                },
+                "type": "num"
+              }
+            ],
+            "type": "option<bounds>"
+          },
+          "type": "option<bounds>"
+        },
+        "type": "option<bounds>"
+      },
+      "prettyBody": "let xs = call[VL1_MASK_1](img) in if list_is_empty_coord(xs) then null_bounds() else make_bounds(reduce(map(xs, p => coord_x(p)), img_width(img), (acc, v) => min_num(acc, v)), reduce(map(xs, p => coord_x(p)), 0, (acc, v) => max_num(acc, v)), list_head_num(map(xs, p => coord_y(p))), reduce(map(xs, p => coord_y(p)), 0, (acc, v) => max_num(acc, v)))",
+      "astSize": 41,
+      "dependencyIds": [
+        "VL1_MASK_1"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL1b_replay",
+        "passedExamples": 10,
+        "totalExamples": 10,
+        "notes": "Empirically verified on 10/10 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 1850,
+        "candidateExecutionsUsed": 18500,
+        "preprocessingExecutionsUsed": 1880,
+        "executionsUsed": 20380,
+        "elapsedMs": 650,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard"
+        ],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "let xs = call[VL1_MASK_1](img) in if list_is_empty_coord(xs) then null_bounds() else make_bounds(reduce(map(xs, p => coord_x(p)), img_width(img), (acc, v) => min_num(acc, v)), reduce(map(xs, p => coord_x(p)), 0, (acc, v) => max_num(acc, v)), list_head_num(map(xs, p => coord_y(p))), reduce(map(xs, p => coord_y(p)), 0, (acc, v) => max_num(acc, v)))",
+          "let xs = call[VL1_MASK_1](img) in if list_is_empty_coord(xs) then null_bounds() else make_bounds(reduce(map(xs, p => coord_x(p)), list_head_num(map(xs, p => coord_x(p))), (acc, v) => min_num(acc, v)), reduce(map(xs, p => coord_x(p)), 0, (acc, v) => max_num(acc, v)), list_head_num(map(xs, p => coord_y(p))), reduce(map(xs, p => coord_y(p)), 0, (acc, v) => max_num(acc, v)))",
+          "let xs = call[VL1_MASK_1](img) in if list_is_empty_coord(xs) then null_bounds() else make_bounds(reduce(map(xs, p => coord_x(p)), img_width(img), (acc, v) => min_num(acc, v)), reduce(map(xs, p => coord_x(p)), 0, (acc, v) => max_num(acc, v)), reduce(map(xs, p => coord_y(p)), img_width(img), (acc, v) => min_num(acc, v)), reduce(map(xs, p => coord_y(p)), 0, (acc, v) => max_num(acc, v)))",
+          "let xs = call[VL1_MASK_1](img) in if list_is_empty_coord(xs) then null_bounds() else make_bounds(reduce(map(xs, p => coord_x(p)), list_head_num(map(xs, p => coord_x(p))), (acc, v) => min_num(acc, v)), reduce(map(xs, p => coord_x(p)), 0, (acc, v) => max_num(acc, v)), reduce(map(xs, p => coord_y(p)), img_width(img), (acc, v) => min_num(acc, v)), reduce(map(xs, p => coord_y(p)), 0, (acc, v) => max_num(acc, v)))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL2_OCCUPANCY_3",
+      "name": "mark_bounding_occupancy",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "num",
+      "body": {
+        "kind": "let",
+        "name": "v0",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL1_MASK_1",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<coord>"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v1",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL1_BOUNDS_2",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "option<bounds>"
+          },
+          "body": {
+            "kind": "if",
+            "cond": {
+              "kind": "prim",
+              "op": "bounds_is_null",
+              "args": [
+                {
+                  "kind": "var",
+                  "name": "v1",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "bool"
+            },
+            "thenBranch": {
+              "kind": "const",
+              "value": 0,
+              "type": "num"
+            },
+            "elseBranch": {
+              "kind": "prim",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "list_len_coord",
+                  "args": [
+                    {
+                      "kind": "var",
+                      "name": "v0",
+                      "type": "list<coord>"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "prim",
+                      "op": "add",
+                      "args": [
+                        {
+                          "kind": "prim",
+                          "op": "sub",
+                          "args": [
+                            {
+                              "kind": "prim",
+                              "op": "bounds_max_x",
+                              "args": [
+                                {
+                                  "kind": "var",
+                                  "name": "v1",
+                                  "type": "option<bounds>"
+                                }
+                              ],
+                              "type": "num"
+                            },
+                            {
+                              "kind": "prim",
+                              "op": "bounds_min_x",
+                              "args": [
+                                {
+                                  "kind": "var",
+                                  "name": "v1",
+                                  "type": "option<bounds>"
+                                }
+                              ],
+                              "type": "num"
+                            }
+                          ],
+                          "type": "num"
+                        },
+                        {
+                          "kind": "const",
+                          "value": 1,
+                          "type": "num"
+                        }
+                      ],
+                      "type": "num"
+                    },
+                    {
+                      "kind": "prim",
+                      "op": "add",
+                      "args": [
+                        {
+                          "kind": "prim",
+                          "op": "sub",
+                          "args": [
+                            {
+                              "kind": "prim",
+                              "op": "bounds_max_y",
+                              "args": [
+                                {
+                                  "kind": "var",
+                                  "name": "v1",
+                                  "type": "option<bounds>"
+                                }
+                              ],
+                              "type": "num"
+                            },
+                            {
+                              "kind": "prim",
+                              "op": "bounds_min_y",
+                              "args": [
+                                {
+                                  "kind": "var",
+                                  "name": "v1",
+                                  "type": "option<bounds>"
+                                }
+                              ],
+                              "type": "num"
+                            }
+                          ],
+                          "type": "num"
+                        },
+                        {
+                          "kind": "const",
+                          "value": 1,
+                          "type": "num"
+                        }
+                      ],
+                      "type": "num"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "num"
+            },
+            "type": "num"
+          },
+          "type": "num"
+        },
+        "type": "num"
+      },
+      "prettyBody": "let v0 = call[VL1_MASK_1](img) in let v1 = call[VL1_BOUNDS_2](img) in if bounds_is_null(v1) then 0 else div(list_len_coord(v0), mul(add(sub(bounds_max_x(v1), bounds_min_x(v1)), 1), add(sub(bounds_max_y(v1), bounds_min_y(v1)), 1)))",
+      "astSize": 28,
+      "dependencyIds": [
+        "VL1_BOUNDS_2",
+        "VL1_MASK_1"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL2a_replay",
+        "passedExamples": 12,
+        "totalExamples": 12,
+        "notes": "Empirically verified on 12/12 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 229,
+        "candidateExecutionsUsed": 2748,
+        "preprocessingExecutionsUsed": 6547,
+        "executionsUsed": 9295,
+        "elapsedMs": 769,
+        "failureCluesUsed": [
+          "denominator_too_small_or_zero->increment_factors",
+          "empty_input_unhandled->conditional_guard"
+        ],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "let v0 = call[VL1_MASK_1](img) in let v1 = call[VL1_BOUNDS_2](img) in if bounds_is_null(v1) then 0 else div(list_len_coord(v0), mul(add(sub(bounds_max_x(v1), bounds_min_x(v1)), 1), add(sub(bounds_max_y(v1), bounds_min_y(v1)), 1)))",
+          "let v0 = call[VL1_MASK_1](img) in let v1 = call[VL1_BOUNDS_2](img) in if list_is_empty_coord(v0) then 0 else div(list_len_coord(v0), mul(add(sub(bounds_max_x(v1), bounds_min_x(v1)), 1), add(sub(bounds_max_y(v1), bounds_min_y(v1)), 1)))",
+          "let v0 = call[VL1_MASK_1](img) in let v1 = call[VL1_BOUNDS_2](img) in if list_is_empty_coord(v0) then 0 else div(list_len_coord(v0), mul(add(sub(bounds_max_x(v1), bounds_min_x(v1)), 1), sub(add(bounds_max_y(v1), 1), bounds_min_y(v1))))",
+          "let v0 = call[VL1_MASK_1](img) in let v1 = call[VL1_BOUNDS_2](img) in if list_is_empty_coord(v0) then 0 else div(list_len_coord(v0), mul(sub(add(bounds_max_x(v1), 1), bounds_min_x(v1)), add(sub(bounds_max_y(v1), bounds_min_y(v1)), 1)))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL2_IS_FILLED_4",
+      "name": "is_filled_rectangle",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "let",
+        "name": "v2",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL2_OCCUPANCY_3",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "num"
+        },
+        "body": {
+          "kind": "prim",
+          "op": "eq_num",
+          "args": [
+            {
+              "kind": "var",
+              "name": "v2",
+              "type": "num"
+            },
+            {
+              "kind": "const",
+              "value": 1,
+              "type": "num"
+            }
+          ],
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "prettyBody": "let v2 = call[VL2_OCCUPANCY_3](img) in eq_num(v2, 1)",
+      "astSize": 6,
+      "dependencyIds": [
+        "VL2_OCCUPANCY_3"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL2b_replay",
+        "passedExamples": 12,
+        "totalExamples": 12,
+        "notes": "Empirically verified on 12/12 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 457,
+        "candidateExecutionsUsed": 5484,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 5484,
+        "elapsedMs": 318,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard",
+          "polarity_inverted->boolean_negation",
+          "polarity_inverted->dual_operator_flip"
+        ],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "let v2 = call[VL2_OCCUPANCY_3](img) in eq_num(v2, 1)",
+          "let v2 = call[VL2_OCCUPANCY_3](img) in ge(v2, 1)",
+          "let v2 = call[VL2_OCCUPANCY_3](img) in not(lt(v2, 1))",
+          "let v2 = call[VL2_OCCUPANCY_3](img) in not(lt(abs(v2), 1))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL2_ADJ_5",
+      "name": "is_4_adjacent",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "a",
+          "type": "coord"
+        },
+        {
+          "name": "b",
+          "type": "coord"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "prim",
+        "op": "eq_num",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "add",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "abs",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "sub",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coord_x",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "a",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      },
+                      {
+                        "kind": "prim",
+                        "op": "coord_x",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "b",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "num"
+              },
+              {
+                "kind": "prim",
+                "op": "abs",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "sub",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coord_y",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "a",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      },
+                      {
+                        "kind": "prim",
+                        "op": "coord_y",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "b",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "num"
+              }
+            ],
+            "type": "num"
+          },
+          {
+            "kind": "const",
+            "value": 1,
+            "type": "num"
+          }
+        ],
+        "type": "bool"
+      },
+      "prettyBody": "eq_num(add(abs(sub(coord_x(a), coord_x(b))), abs(sub(coord_y(a), coord_y(b)))), 1)",
+      "astSize": 15,
+      "dependencyIds": [],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL2c_1_replay",
+        "passedExamples": 14,
+        "totalExamples": 14,
+        "notes": "Empirically verified on 14/14 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 930,
+        "candidateExecutionsUsed": 13020,
+        "preprocessingExecutionsUsed": 2100,
+        "executionsUsed": 15120,
+        "elapsedMs": 21,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "eq_num(add(abs(sub(coord_x(a), coord_x(b))), abs(sub(coord_y(a), coord_y(b)))), 1)",
+          "eq_num(add(abs(sub(coord_x(a), coord_x(b))), mul(sub(coord_y(a), coord_y(b)), sub(coord_y(a), coord_y(b)))), 1)",
+          "eq_num(add(mul(sub(coord_x(a), coord_x(b)), sub(coord_x(a), coord_x(b))), abs(sub(coord_y(a), coord_y(b)))), 1)",
+          "eq_num(add(mul(sub(coord_x(a), coord_x(b)), sub(coord_x(a), coord_x(b))), mul(sub(coord_y(a), coord_y(b)), sub(coord_y(a), coord_y(b)))), 1)"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL2_TOUCHES_6",
+      "name": "pixel_touches_group",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "p",
+          "type": "coord"
+        },
+        {
+          "name": "g",
+          "type": "list<coord>"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "prim",
+        "op": "not",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "list_is_empty_coord",
+            "args": [
+              {
+                "kind": "filter",
+                "list": {
+                  "kind": "param",
+                  "name": "g",
+                  "type": "list<coord>"
+                },
+                "itemVar": "q",
+                "itemType": "coord",
+                "predicate": {
+                  "kind": "call_proc",
+                  "procId": "VL2_ADJ_5",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "coord"
+                    },
+                    {
+                      "kind": "var",
+                      "name": "q",
+                      "type": "coord"
+                    }
+                  ],
+                  "type": "bool"
+                },
+                "type": "list<coord>"
+              }
+            ],
+            "type": "bool"
+          }
+        ],
+        "type": "bool"
+      },
+      "prettyBody": "not(list_is_empty_coord(filter(g, q => call[VL2_ADJ_5](p, q))))",
+      "astSize": 7,
+      "dependencyIds": [
+        "VL2_ADJ_5"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL2c_2_replay",
+        "passedExamples": 10,
+        "totalExamples": 10,
+        "notes": "Empirically verified on 10/10 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 161,
+        "candidateExecutionsUsed": 1610,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 1610,
+        "elapsedMs": 2,
+        "failureCluesUsed": [
+          "polarity_inverted->boolean_negation",
+          "polarity_inverted->dual_operator_flip"
+        ],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "not(list_is_empty_coord(filter(g, q => call[VL2_ADJ_5](p, q))))",
+          "gt(list_len_coord(filter(g, q => call[VL2_ADJ_5](p, q))), 0)",
+          "not(le(list_len_coord(filter(g, q => call[VL2_ADJ_5](p, q))), 0))",
+          "not(lt(list_len_coord(filter(g, q => call[VL2_ADJ_5](p, q))), 1))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL2_MERGE_7",
+      "name": "merge_pixel_into_groups",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "gs",
+          "type": "list<list<coord>>"
+        },
+        {
+          "name": "p",
+          "type": "coord"
+        }
+      ],
+      "returnType": "list<list<coord>>",
+      "body": {
+        "kind": "prim",
+        "op": "prepend_group",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "prepend_coord",
+            "args": [
+              {
+                "kind": "param",
+                "name": "p",
+                "type": "coord"
+              },
+              {
+                "kind": "prim",
+                "op": "flatten_coords",
+                "args": [
+                  {
+                    "kind": "filter",
+                    "list": {
+                      "kind": "param",
+                      "name": "gs",
+                      "type": "list<list<coord>>"
+                    },
+                    "itemVar": "g",
+                    "itemType": "list<coord>",
+                    "predicate": {
+                      "kind": "call_proc",
+                      "procId": "VL2_TOUCHES_6",
+                      "args": [
+                        {
+                          "kind": "param",
+                          "name": "p",
+                          "type": "coord"
+                        },
+                        {
+                          "kind": "var",
+                          "name": "g",
+                          "type": "list<coord>"
+                        }
+                      ],
+                      "type": "bool"
+                    },
+                    "type": "list<list<coord>>"
+                  }
+                ],
+                "type": "list<coord>"
+              }
+            ],
+            "type": "list<coord>"
+          },
+          {
+            "kind": "filter",
+            "list": {
+              "kind": "param",
+              "name": "gs",
+              "type": "list<list<coord>>"
+            },
+            "itemVar": "g",
+            "itemType": "list<coord>",
+            "predicate": {
+              "kind": "prim",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call_proc",
+                  "procId": "VL2_TOUCHES_6",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "coord"
+                    },
+                    {
+                      "kind": "var",
+                      "name": "g",
+                      "type": "list<coord>"
+                    }
+                  ],
+                  "type": "bool"
+                }
+              ],
+              "type": "bool"
+            },
+            "type": "list<list<coord>>"
+          }
+        ],
+        "type": "list<list<coord>>"
+      },
+      "prettyBody": "prepend_group(prepend_coord(p, flatten_coords(filter(gs, g => call[VL2_TOUCHES_6](p, g)))), filter(gs, g => not(call[VL2_TOUCHES_6](p, g))))",
+      "astSize": 15,
+      "dependencyIds": [
+        "VL2_TOUCHES_6"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL2c_3_replay",
+        "passedExamples": 7,
+        "totalExamples": 7,
+        "notes": "Empirically verified on 7/7 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 1430,
+        "candidateExecutionsUsed": 10010,
+        "preprocessingExecutionsUsed": 686,
+        "executionsUsed": 10696,
+        "elapsedMs": 72,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 1,
+        "alternativePrettyBodies": [
+          "prepend_group(prepend_coord(p, flatten_coords(filter(gs, g => call[VL2_TOUCHES_6](p, g)))), filter(gs, g => not(call[VL2_TOUCHES_6](p, g))))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL2_GROUP_8",
+      "name": "group_foreground_pixels",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "list<list<coord>>",
+      "body": {
+        "kind": "reduce",
+        "list": {
+          "kind": "call_proc",
+          "procId": "VL1_MASK_1",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<coord>"
+        },
+        "itemVar": "p",
+        "itemType": "coord",
+        "accVar": "acc",
+        "init": {
+          "kind": "prim",
+          "op": "empty_groups",
+          "args": [],
+          "type": "list<list<coord>>"
+        },
+        "reducer": {
+          "kind": "call_proc",
+          "procId": "VL2_MERGE_7",
+          "args": [
+            {
+              "kind": "var",
+              "name": "acc",
+              "type": "list<list<coord>>"
+            },
+            {
+              "kind": "var",
+              "name": "p",
+              "type": "coord"
+            }
+          ],
+          "type": "list<list<coord>>"
+        },
+        "type": "list<list<coord>>"
+      },
+      "prettyBody": "reduce(call[VL1_MASK_1](img), empty_groups(), (acc, p) => call[VL2_MERGE_7](acc, p))",
+      "astSize": 7,
+      "dependencyIds": [
+        "VL1_MASK_1",
+        "VL2_MERGE_7"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL2c_4_replay",
+        "passedExamples": 13,
+        "totalExamples": 13,
+        "notes": "Empirically verified on 13/13 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 99,
+        "candidateExecutionsUsed": 1287,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 1287,
+        "elapsedMs": 55,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 1,
+        "alternativePrettyBodies": [
+          "reduce(call[VL1_MASK_1](img), empty_groups(), (acc, p) => call[VL2_MERGE_7](acc, p))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL2_FILLED_GROUPS_9",
+      "name": "select_filled_groups",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "list<list<coord>>",
+      "body": {
+        "kind": "filter",
+        "list": {
+          "kind": "call_proc",
+          "procId": "VL2_GROUP_8",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<list<coord>>"
+        },
+        "itemVar": "p",
+        "itemType": "list<coord>",
+        "predicate": {
+          "kind": "call_proc",
+          "procId": "VL2_IS_FILLED_4",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "coords_to_mask_image",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "img",
+                  "type": "image"
+                },
+                {
+                  "kind": "var",
+                  "name": "p",
+                  "type": "list<coord>"
+                }
+              ],
+              "type": "image"
+            }
+          ],
+          "type": "bool"
+        },
+        "type": "list<list<coord>>"
+      },
+      "prettyBody": "filter(call[VL2_GROUP_8](img), p => call[VL2_IS_FILLED_4](coords_to_mask_image(img, p)))",
+      "astSize": 7,
+      "dependencyIds": [
+        "VL2_GROUP_8",
+        "VL2_IS_FILLED_4"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL2d_replay",
+        "passedExamples": 8,
+        "totalExamples": 8,
+        "notes": "Empirically verified on 8/8 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 190,
+        "candidateExecutionsUsed": 1520,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 1520,
+        "elapsedMs": 446,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 3,
+        "alternativePrettyBodies": [
+          "filter(call[VL2_GROUP_8](img), p => call[VL2_IS_FILLED_4](coords_to_mask_image(img, p)))",
+          "filter(call[VL2_GROUP_8](img), p => eq_num(call[VL2_OCCUPANCY_3](coords_to_mask_image(img, p)), 1))",
+          "filter(call[VL2_GROUP_8](img), p => ge(call[VL2_OCCUPANCY_3](coords_to_mask_image(img, p)), 1))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL3_LEFT_OF_10",
+      "name": "bounds_left_of",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "a",
+          "type": "option<bounds>"
+        },
+        {
+          "name": "b",
+          "type": "option<bounds>"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "prim",
+          "op": "bounds_is_null",
+          "args": [
+            {
+              "kind": "param",
+              "name": "a",
+              "type": "option<bounds>"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": false,
+          "type": "bool"
+        },
+        "elseBranch": {
+          "kind": "if",
+          "cond": {
+            "kind": "prim",
+            "op": "bounds_is_null",
+            "args": [
+              {
+                "kind": "param",
+                "name": "b",
+                "type": "option<bounds>"
+              }
+            ],
+            "type": "bool"
+          },
+          "thenBranch": {
+            "kind": "const",
+            "value": false,
+            "type": "bool"
+          },
+          "elseBranch": {
+            "kind": "prim",
+            "op": "lt",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "bounds_max_x",
+                "args": [
+                  {
+                    "kind": "param",
+                    "name": "a",
+                    "type": "option<bounds>"
+                  }
+                ],
+                "type": "num"
+              },
+              {
+                "kind": "prim",
+                "op": "bounds_min_x",
+                "args": [
+                  {
+                    "kind": "param",
+                    "name": "b",
+                    "type": "option<bounds>"
+                  }
+                ],
+                "type": "num"
+              }
+            ],
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "prettyBody": "if bounds_is_null(a) then false else if bounds_is_null(b) then false else lt(bounds_max_x(a), bounds_min_x(b))",
+      "astSize": 13,
+      "dependencyIds": [],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL3a_replay",
+        "passedExamples": 14,
+        "totalExamples": 14,
+        "notes": "Empirically verified on 14/14 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 1242,
+        "candidateExecutionsUsed": 17388,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 17388,
+        "elapsedMs": 51,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard"
+        ],
+        "alternativeValidCount": 2,
+        "alternativePrettyBodies": [
+          "if bounds_is_null(a) then false else if bounds_is_null(b) then false else lt(bounds_max_x(a), bounds_min_x(b))",
+          "if bounds_is_null(b) then false else if bounds_is_null(a) then false else lt(bounds_max_x(a), bounds_min_x(b))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL3_ABOVE_11",
+      "name": "bounds_above",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "a",
+          "type": "option<bounds>"
+        },
+        {
+          "name": "b",
+          "type": "option<bounds>"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "prim",
+          "op": "bounds_is_null",
+          "args": [
+            {
+              "kind": "param",
+              "name": "a",
+              "type": "option<bounds>"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": false,
+          "type": "bool"
+        },
+        "elseBranch": {
+          "kind": "if",
+          "cond": {
+            "kind": "prim",
+            "op": "bounds_is_null",
+            "args": [
+              {
+                "kind": "param",
+                "name": "b",
+                "type": "option<bounds>"
+              }
+            ],
+            "type": "bool"
+          },
+          "thenBranch": {
+            "kind": "const",
+            "value": false,
+            "type": "bool"
+          },
+          "elseBranch": {
+            "kind": "prim",
+            "op": "lt",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "bounds_max_y",
+                "args": [
+                  {
+                    "kind": "param",
+                    "name": "a",
+                    "type": "option<bounds>"
+                  }
+                ],
+                "type": "num"
+              },
+              {
+                "kind": "prim",
+                "op": "bounds_min_y",
+                "args": [
+                  {
+                    "kind": "param",
+                    "name": "b",
+                    "type": "option<bounds>"
+                  }
+                ],
+                "type": "num"
+              }
+            ],
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "prettyBody": "if bounds_is_null(a) then false else if bounds_is_null(b) then false else lt(bounds_max_y(a), bounds_min_y(b))",
+      "astSize": 13,
+      "dependencyIds": [],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL3b_replay",
+        "passedExamples": 14,
+        "totalExamples": 14,
+        "notes": "Empirically verified on 14/14 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 1246,
+        "candidateExecutionsUsed": 17444,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 17444,
+        "elapsedMs": 53,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard"
+        ],
+        "alternativeValidCount": 2,
+        "alternativePrettyBodies": [
+          "if bounds_is_null(a) then false else if bounds_is_null(b) then false else lt(bounds_max_y(a), bounds_min_y(b))",
+          "if bounds_is_null(b) then false else if bounds_is_null(a) then false else lt(bounds_max_y(a), bounds_min_y(b))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL3_PARTIAL_GROUPS_12",
+      "name": "select_partial_groups",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "list<list<coord>>",
+      "body": {
+        "kind": "filter",
+        "list": {
+          "kind": "call_proc",
+          "procId": "VL2_GROUP_8",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<list<coord>>"
+        },
+        "itemVar": "p",
+        "itemType": "list<coord>",
+        "predicate": {
+          "kind": "prim",
+          "op": "not",
+          "args": [
+            {
+              "kind": "call_proc",
+              "procId": "VL2_IS_FILLED_4",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "coords_to_mask_image",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "img",
+                      "type": "image"
+                    },
+                    {
+                      "kind": "var",
+                      "name": "p",
+                      "type": "list<coord>"
+                    }
+                  ],
+                  "type": "image"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        },
+        "type": "list<list<coord>>"
+      },
+      "prettyBody": "filter(call[VL2_GROUP_8](img), p => not(call[VL2_IS_FILLED_4](coords_to_mask_image(img, p))))",
+      "astSize": 8,
+      "dependencyIds": [
+        "VL2_GROUP_8",
+        "VL2_IS_FILLED_4"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL3c_replay",
+        "passedExamples": 8,
+        "totalExamples": 8,
+        "notes": "Empirically verified on 8/8 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 284,
+        "candidateExecutionsUsed": 2272,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 2272,
+        "elapsedMs": 1039,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 2,
+        "alternativePrettyBodies": [
+          "filter(call[VL2_GROUP_8](img), p => not(call[VL2_IS_FILLED_4](coords_to_mask_image(img, p))))",
+          "filter(call[VL2_GROUP_8](img), p => lt(call[VL2_OCCUPANCY_3](coords_to_mask_image(img, p)), 1))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL3_FILLED_LEFT_OF_PARTIAL_13",
+      "name": "is_filled_left_of_partial",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "let",
+        "name": "v5",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL2_FILLED_GROUPS_9",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<list<coord>>"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v6",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL3_PARTIAL_GROUPS_12",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "list<list<coord>>"
+          },
+          "body": {
+            "kind": "if",
+            "cond": {
+              "kind": "prim",
+              "op": "list_is_empty_group",
+              "args": [
+                {
+                  "kind": "var",
+                  "name": "v5",
+                  "type": "list<list<coord>>"
+                }
+              ],
+              "type": "bool"
+            },
+            "thenBranch": {
+              "kind": "const",
+              "value": false,
+              "type": "bool"
+            },
+            "elseBranch": {
+              "kind": "if",
+              "cond": {
+                "kind": "prim",
+                "op": "list_is_empty_group",
+                "args": [
+                  {
+                    "kind": "var",
+                    "name": "v6",
+                    "type": "list<list<coord>>"
+                  }
+                ],
+                "type": "bool"
+              },
+              "thenBranch": {
+                "kind": "const",
+                "value": false,
+                "type": "bool"
+              },
+              "elseBranch": {
+                "kind": "call_proc",
+                "procId": "VL3_LEFT_OF_10",
+                "args": [
+                  {
+                    "kind": "call_proc",
+                    "procId": "VL1_BOUNDS_2",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coords_to_mask_image",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "img",
+                            "type": "image"
+                          },
+                          {
+                            "kind": "prim",
+                            "op": "list_head_group",
+                            "args": [
+                              {
+                                "kind": "var",
+                                "name": "v5",
+                                "type": "list<list<coord>>"
+                              }
+                            ],
+                            "type": "list<coord>"
+                          }
+                        ],
+                        "type": "image"
+                      }
+                    ],
+                    "type": "option<bounds>"
+                  },
+                  {
+                    "kind": "call_proc",
+                    "procId": "VL1_BOUNDS_2",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coords_to_mask_image",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "img",
+                            "type": "image"
+                          },
+                          {
+                            "kind": "prim",
+                            "op": "list_head_group",
+                            "args": [
+                              {
+                                "kind": "var",
+                                "name": "v6",
+                                "type": "list<list<coord>>"
+                              }
+                            ],
+                            "type": "list<coord>"
+                          }
+                        ],
+                        "type": "image"
+                      }
+                    ],
+                    "type": "option<bounds>"
+                  }
+                ],
+                "type": "bool"
+              },
+              "type": "bool"
+            },
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "prettyBody": "let v5 = call[VL2_FILLED_GROUPS_9](img) in let v6 = call[VL3_PARTIAL_GROUPS_12](img) in if list_is_empty_group(v5) then false else if list_is_empty_group(v6) then false else call[VL3_LEFT_OF_10](call[VL1_BOUNDS_2](coords_to_mask_image(img, list_head_group(v5))), call[VL1_BOUNDS_2](coords_to_mask_image(img, list_head_group(v6))))",
+      "astSize": 25,
+      "dependencyIds": [
+        "VL1_BOUNDS_2",
+        "VL2_FILLED_GROUPS_9",
+        "VL3_LEFT_OF_10",
+        "VL3_PARTIAL_GROUPS_12"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL3d_replay",
+        "passedExamples": 10,
+        "totalExamples": 10,
+        "notes": "Empirically verified on 10/10 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 1424,
+        "candidateExecutionsUsed": 14240,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 14240,
+        "elapsedMs": 1939,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard"
+        ],
+        "alternativeValidCount": 2,
+        "alternativePrettyBodies": [
+          "let v5 = call[VL2_FILLED_GROUPS_9](img) in let v6 = call[VL3_PARTIAL_GROUPS_12](img) in if list_is_empty_group(v5) then false else if list_is_empty_group(v6) then false else call[VL3_LEFT_OF_10](call[VL1_BOUNDS_2](coords_to_mask_image(img, list_head_group(v5))), call[VL1_BOUNDS_2](coords_to_mask_image(img, list_head_group(v6))))",
+          "let v5 = call[VL2_FILLED_GROUPS_9](img) in let v6 = call[VL3_PARTIAL_GROUPS_12](img) in if list_is_empty_group(v6) then false else if list_is_empty_group(v5) then false else call[VL3_LEFT_OF_10](call[VL1_BOUNDS_2](coords_to_mask_image(img, list_head_group(v5))), call[VL1_BOUNDS_2](coords_to_mask_image(img, list_head_group(v6))))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL4_MEAN_X_14",
+      "name": "foreground_mean_x",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "num",
+      "body": {
+        "kind": "let",
+        "name": "v0",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL1_MASK_1",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<coord>"
+        },
+        "body": {
+          "kind": "if",
+          "cond": {
+            "kind": "prim",
+            "op": "list_is_empty_coord",
+            "args": [
+              {
+                "kind": "var",
+                "name": "v0",
+                "type": "list<coord>"
+              }
+            ],
+            "type": "bool"
+          },
+          "thenBranch": {
+            "kind": "const",
+            "value": 0,
+            "type": "num"
+          },
+          "elseBranch": {
+            "kind": "prim",
+            "op": "div",
+            "args": [
+              {
+                "kind": "reduce",
+                "list": {
+                  "kind": "map",
+                  "list": {
+                    "kind": "var",
+                    "name": "v0",
+                    "type": "list<coord>"
+                  },
+                  "itemVar": "p",
+                  "itemType": "coord",
+                  "mapper": {
+                    "kind": "prim",
+                    "op": "coord_x",
+                    "args": [
+                      {
+                        "kind": "var",
+                        "name": "p",
+                        "type": "coord"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  "type": "list<num>"
+                },
+                "itemVar": "v",
+                "itemType": "num",
+                "accVar": "acc",
+                "init": {
+                  "kind": "const",
+                  "value": 0,
+                  "type": "num"
+                },
+                "reducer": {
+                  "kind": "prim",
+                  "op": "add",
+                  "args": [
+                    {
+                      "kind": "var",
+                      "name": "acc",
+                      "type": "num"
+                    },
+                    {
+                      "kind": "var",
+                      "name": "v",
+                      "type": "num"
+                    }
+                  ],
+                  "type": "num"
+                },
+                "type": "num"
+              },
+              {
+                "kind": "prim",
+                "op": "list_len_coord",
+                "args": [
+                  {
+                    "kind": "var",
+                    "name": "v0",
+                    "type": "list<coord>"
+                  }
+                ],
+                "type": "num"
+              }
+            ],
+            "type": "num"
+          },
+          "type": "num"
+        },
+        "type": "num"
+      },
+      "prettyBody": "let v0 = call[VL1_MASK_1](img) in if list_is_empty_coord(v0) then 0 else div(reduce(map(v0, p => coord_x(p)), 0, (acc, v) => add(acc, v)), list_len_coord(v0))",
+      "astSize": 19,
+      "dependencyIds": [
+        "VL1_MASK_1"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL4a_replay",
+        "passedExamples": 10,
+        "totalExamples": 10,
+        "notes": "Empirically verified on 10/10 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 354,
+        "candidateExecutionsUsed": 3540,
+        "preprocessingExecutionsUsed": 203,
+        "executionsUsed": 3743,
+        "elapsedMs": 216,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard"
+        ],
+        "alternativeValidCount": 1,
+        "alternativePrettyBodies": [
+          "let v0 = call[VL1_MASK_1](img) in if list_is_empty_coord(v0) then 0 else div(reduce(map(v0, p => coord_x(p)), 0, (acc, v) => add(acc, v)), list_len_coord(v0))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL4_LEFT_MASS_DIST_15",
+      "name": "left_mass_distance",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "num",
+      "body": {
+        "kind": "let",
+        "name": "v1",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL1_BOUNDS_2",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "option<bounds>"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v8",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL4_MEAN_X_14",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "num"
+          },
+          "body": {
+            "kind": "if",
+            "cond": {
+              "kind": "prim",
+              "op": "bounds_is_null",
+              "args": [
+                {
+                  "kind": "var",
+                  "name": "v1",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "bool"
+            },
+            "thenBranch": {
+              "kind": "const",
+              "value": 0,
+              "type": "num"
+            },
+            "elseBranch": {
+              "kind": "prim",
+              "op": "sub",
+              "args": [
+                {
+                  "kind": "var",
+                  "name": "v8",
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "bounds_min_x",
+                  "args": [
+                    {
+                      "kind": "var",
+                      "name": "v1",
+                      "type": "option<bounds>"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "num"
+            },
+            "type": "num"
+          },
+          "type": "num"
+        },
+        "type": "num"
+      },
+      "prettyBody": "let v1 = call[VL1_BOUNDS_2](img) in let v8 = call[VL4_MEAN_X_14](img) in if bounds_is_null(v1) then 0 else sub(v8, bounds_min_x(v1))",
+      "astSize": 14,
+      "dependencyIds": [
+        "VL1_BOUNDS_2",
+        "VL4_MEAN_X_14"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL4b_replay",
+        "passedExamples": 10,
+        "totalExamples": 10,
+        "notes": "Empirically verified on 10/10 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 418,
+        "candidateExecutionsUsed": 4180,
+        "preprocessingExecutionsUsed": 221,
+        "executionsUsed": 4401,
+        "elapsedMs": 264,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard"
+        ],
+        "alternativeValidCount": 1,
+        "alternativePrettyBodies": [
+          "let v1 = call[VL1_BOUNDS_2](img) in let v8 = call[VL4_MEAN_X_14](img) in if bounds_is_null(v1) then 0 else sub(v8, bounds_min_x(v1))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL4_RIGHT_MASS_DIST_16",
+      "name": "right_mass_distance",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "num",
+      "body": {
+        "kind": "let",
+        "name": "v1",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL1_BOUNDS_2",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "option<bounds>"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v8",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL4_MEAN_X_14",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "num"
+          },
+          "body": {
+            "kind": "if",
+            "cond": {
+              "kind": "prim",
+              "op": "bounds_is_null",
+              "args": [
+                {
+                  "kind": "var",
+                  "name": "v1",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "bool"
+            },
+            "thenBranch": {
+              "kind": "const",
+              "value": 0,
+              "type": "num"
+            },
+            "elseBranch": {
+              "kind": "prim",
+              "op": "sub",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "bounds_max_x",
+                  "args": [
+                    {
+                      "kind": "var",
+                      "name": "v1",
+                      "type": "option<bounds>"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "var",
+                  "name": "v8",
+                  "type": "num"
+                }
+              ],
+              "type": "num"
+            },
+            "type": "num"
+          },
+          "type": "num"
+        },
+        "type": "num"
+      },
+      "prettyBody": "let v1 = call[VL1_BOUNDS_2](img) in let v8 = call[VL4_MEAN_X_14](img) in if bounds_is_null(v1) then 0 else sub(bounds_max_x(v1), v8)",
+      "astSize": 14,
+      "dependencyIds": [
+        "VL1_BOUNDS_2",
+        "VL4_MEAN_X_14"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL4c_replay",
+        "passedExamples": 10,
+        "totalExamples": 10,
+        "notes": "Empirically verified on 10/10 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 474,
+        "candidateExecutionsUsed": 4740,
+        "preprocessingExecutionsUsed": 239,
+        "executionsUsed": 4979,
+        "elapsedMs": 307,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard"
+        ],
+        "alternativeValidCount": 1,
+        "alternativePrettyBodies": [
+          "let v1 = call[VL1_BOUNDS_2](img) in let v8 = call[VL4_MEAN_X_14](img) in if bounds_is_null(v1) then 0 else sub(bounds_max_x(v1), v8)"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL4_IS_I_17",
+      "name": "is_glyph_I",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "call_proc",
+        "procId": "VL2_IS_FILLED_4",
+        "args": [
+          {
+            "kind": "param",
+            "name": "img",
+            "type": "image"
+          }
+        ],
+        "type": "bool"
+      },
+      "prettyBody": "call[VL2_IS_FILLED_4](img)",
+      "astSize": 2,
+      "dependencyIds": [
+        "VL2_IS_FILLED_4"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL4d_replay_I",
+        "passedExamples": 13,
+        "totalExamples": 13,
+        "notes": "Empirically verified on 13/13 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 95,
+        "candidateExecutionsUsed": 1235,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 1235,
+        "elapsedMs": 391,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard",
+          "polarity_inverted->boolean_negation",
+          "polarity_inverted->dual_operator_flip"
+        ],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "call[VL2_IS_FILLED_4](img)",
+          "let v3 = call[VL2_IS_FILLED_4](img) in v3",
+          "let v3 = call[VL2_IS_FILLED_4](img) in not(not(v3))",
+          "let v2 = call[VL2_OCCUPANCY_3](img) in not(lt(v2, 1))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL4_IS_L_18",
+      "name": "is_glyph_L",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "let",
+        "name": "v9",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL4_LEFT_MASS_DIST_15",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "num"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v10",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL4_RIGHT_MASS_DIST_16",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "num"
+          },
+          "body": {
+            "kind": "prim",
+            "op": "lt",
+            "args": [
+              {
+                "kind": "var",
+                "name": "v9",
+                "type": "num"
+              },
+              {
+                "kind": "var",
+                "name": "v10",
+                "type": "num"
+              }
+            ],
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "prettyBody": "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in lt(v9, v10)",
+      "astSize": 9,
+      "dependencyIds": [
+        "VL4_LEFT_MASS_DIST_15",
+        "VL4_RIGHT_MASS_DIST_16"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL4d_replay_L",
+        "passedExamples": 13,
+        "totalExamples": 13,
+        "notes": "Empirically verified on 13/13 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 1391,
+        "candidateExecutionsUsed": 18083,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 18083,
+        "elapsedMs": 1638,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard",
+          "polarity_inverted->boolean_negation",
+          "polarity_inverted->dual_operator_flip"
+        ],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in lt(v9, v10)",
+          "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in lt(v9, abs(v10))",
+          "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in not(ge(v9, v10))",
+          "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in not(ge(v9, abs(v10)))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL4_IS_MIRROR_L_19",
+      "name": "is_glyph_MIRROR_L",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "let",
+        "name": "v9",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL4_LEFT_MASS_DIST_15",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "num"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v10",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL4_RIGHT_MASS_DIST_16",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "num"
+          },
+          "body": {
+            "kind": "prim",
+            "op": "gt",
+            "args": [
+              {
+                "kind": "var",
+                "name": "v9",
+                "type": "num"
+              },
+              {
+                "kind": "var",
+                "name": "v10",
+                "type": "num"
+              }
+            ],
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "prettyBody": "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)",
+      "astSize": 9,
+      "dependencyIds": [
+        "VL4_LEFT_MASS_DIST_15",
+        "VL4_RIGHT_MASS_DIST_16"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL4d_replay_MIRROR_L",
+        "passedExamples": 13,
+        "totalExamples": 13,
+        "notes": "Empirically verified on 13/13 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 1394,
+        "candidateExecutionsUsed": 18122,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 18122,
+        "elapsedMs": 1631,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard",
+          "polarity_inverted->boolean_negation",
+          "polarity_inverted->dual_operator_flip"
+        ],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, v10)",
+          "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in gt(v9, abs(v10))",
+          "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in not(le(v9, v10))",
+          "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in not(le(v9, abs(v10)))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL4_IS_O_20",
+      "name": "is_glyph_O",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "let",
+        "name": "v6",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL3_PARTIAL_GROUPS_12",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<list<coord>>"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v9",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL4_LEFT_MASS_DIST_15",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "num"
+          },
+          "body": {
+            "kind": "let",
+            "name": "v10",
+            "value": {
+              "kind": "call_proc",
+              "procId": "VL4_RIGHT_MASS_DIST_16",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "img",
+                  "type": "image"
+                }
+              ],
+              "type": "num"
+            },
+            "body": {
+              "kind": "if",
+              "cond": {
+                "kind": "prim",
+                "op": "list_is_empty_group",
+                "args": [
+                  {
+                    "kind": "var",
+                    "name": "v6",
+                    "type": "list<list<coord>>"
+                  }
+                ],
+                "type": "bool"
+              },
+              "thenBranch": {
+                "kind": "const",
+                "value": false,
+                "type": "bool"
+              },
+              "elseBranch": {
+                "kind": "prim",
+                "op": "and",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "eq_num",
+                    "args": [
+                      {
+                        "kind": "var",
+                        "name": "v9",
+                        "type": "num"
+                      },
+                      {
+                        "kind": "var",
+                        "name": "v10",
+                        "type": "num"
+                      }
+                    ],
+                    "type": "bool"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "ge",
+                    "args": [
+                      {
+                        "kind": "var",
+                        "name": "v10",
+                        "type": "num"
+                      },
+                      {
+                        "kind": "const",
+                        "value": 1,
+                        "type": "num"
+                      }
+                    ],
+                    "type": "bool"
+                  }
+                ],
+                "type": "bool"
+              },
+              "type": "bool"
+            },
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "prettyBody": "let v6 = call[VL3_PARTIAL_GROUPS_12](img) in let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in if list_is_empty_group(v6) then false else and(eq_num(v9, v10), ge(v10, 1))",
+      "astSize": 20,
+      "dependencyIds": [
+        "VL3_PARTIAL_GROUPS_12",
+        "VL4_LEFT_MASS_DIST_15",
+        "VL4_RIGHT_MASS_DIST_16"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL4d_replay_O",
+        "passedExamples": 13,
+        "totalExamples": 13,
+        "notes": "Empirically verified on 13/13 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 2641,
+        "candidateExecutionsUsed": 34333,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 34333,
+        "elapsedMs": 4102,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard"
+        ],
+        "alternativeValidCount": 3,
+        "alternativePrettyBodies": [
+          "let v6 = call[VL3_PARTIAL_GROUPS_12](img) in let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in if list_is_empty_group(v6) then false else and(eq_num(v9, v10), ge(v10, 1))",
+          "let v6 = call[VL3_PARTIAL_GROUPS_12](img) in let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in if list_is_empty_group(v6) then false else and(eq_num(v9, v10), ge(v9, 1))",
+          "let v1 = call[VL1_BOUNDS_2](img) in let v6 = call[VL3_PARTIAL_GROUPS_12](img) in let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in and(eq_num(v9, v10), if list_is_empty_group(v6) then false else gt(bounds_min_x(v1), list_len_group(v6)))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL5_ISOLATE_MARKS_21",
+      "name": "isolate_connected_marks",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "list<image>",
+      "body": {
+        "kind": "map",
+        "list": {
+          "kind": "call_proc",
+          "procId": "VL2_GROUP_8",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<list<coord>>"
+        },
+        "itemVar": "p",
+        "itemType": "list<coord>",
+        "mapper": {
+          "kind": "prim",
+          "op": "coords_to_mask_image",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            },
+            {
+              "kind": "var",
+              "name": "p",
+              "type": "list<coord>"
+            }
+          ],
+          "type": "image"
+        },
+        "type": "list<image>"
+      },
+      "prettyBody": "map(call[VL2_GROUP_8](img), p => coords_to_mask_image(img, p))",
+      "astSize": 6,
+      "dependencyIds": [
+        "VL2_GROUP_8"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL5a_1_isolate_marks",
+        "passedExamples": 6,
+        "totalExamples": 6,
+        "notes": "Empirically verified on 6/6 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 287,
+        "candidateExecutionsUsed": 1722,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 1722,
+        "elapsedMs": 17,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 1,
+        "alternativePrettyBodies": [
+          "map(call[VL2_GROUP_8](img), p => coords_to_mask_image(img, p))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL5_CLASSIFY_MARK_22",
+      "name": "classify_isolated_mark",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "str",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "call_proc",
+          "procId": "VL4_IS_MIRROR_L_19",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": "MIRROR_L",
+          "type": "str"
+        },
+        "elseBranch": {
+          "kind": "if",
+          "cond": {
+            "kind": "call_proc",
+            "procId": "VL4_IS_O_20",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "bool"
+          },
+          "thenBranch": {
+            "kind": "const",
+            "value": "O",
+            "type": "str"
+          },
+          "elseBranch": {
+            "kind": "if",
+            "cond": {
+              "kind": "call_proc",
+              "procId": "VL4_IS_L_18",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "img",
+                  "type": "image"
+                }
+              ],
+              "type": "bool"
+            },
+            "thenBranch": {
+              "kind": "const",
+              "value": "L",
+              "type": "str"
+            },
+            "elseBranch": {
+              "kind": "if",
+              "cond": {
+                "kind": "call_proc",
+                "procId": "VL2_IS_FILLED_4",
+                "args": [
+                  {
+                    "kind": "param",
+                    "name": "img",
+                    "type": "image"
+                  }
+                ],
+                "type": "bool"
+              },
+              "thenBranch": {
+                "kind": "const",
+                "value": "I",
+                "type": "str"
+              },
+              "elseBranch": {
+                "kind": "const",
+                "value": "?",
+                "type": "str"
+              },
+              "type": "str"
+            },
+            "type": "str"
+          },
+          "type": "str"
+        },
+        "type": "str"
+      },
+      "prettyBody": "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+      "astSize": 17,
+      "dependencyIds": [
+        "VL2_IS_FILLED_4",
+        "VL4_IS_L_18",
+        "VL4_IS_MIRROR_L_19",
+        "VL4_IS_O_20"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL5a_2_classify_mark",
+        "passedExamples": 11,
+        "totalExamples": 11,
+        "notes": "Empirically verified on 11/11 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 657,
+        "candidateExecutionsUsed": 7227,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 7227,
+        "elapsedMs": 786,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+          "if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_L_18](img) then \"L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else \"?\"",
+          "if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL4_IS_O_20](img) then \"O\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\"",
+          "if call[VL4_IS_O_20](img) then \"O\" else if call[VL4_IS_MIRROR_L_19](img) then \"MIRROR_L\" else if call[VL2_IS_FILLED_4](img) then \"I\" else if list_is_empty_group(call[VL3_PARTIAL_GROUPS_12](img)) then \"?\" else \"L\""
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL5_COMES_BEFORE_LTR_23",
+      "name": "mark_comes_before_ltr",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "a",
+          "type": "image"
+        },
+        {
+          "name": "b",
+          "type": "image"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "let",
+        "name": "v2",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL1_BOUNDS_2",
+          "args": [
+            {
+              "kind": "param",
+              "name": "a",
+              "type": "image"
+            }
+          ],
+          "type": "option<bounds>"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v3",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL1_BOUNDS_2",
+            "args": [
+              {
+                "kind": "param",
+                "name": "b",
+                "type": "image"
+              }
+            ],
+            "type": "option<bounds>"
+          },
+          "body": {
+            "kind": "call_proc",
+            "procId": "VL3_LEFT_OF_10",
+            "args": [
+              {
+                "kind": "var",
+                "name": "v2",
+                "type": "option<bounds>"
+              },
+              {
+                "kind": "var",
+                "name": "v3",
+                "type": "option<bounds>"
+              }
+            ],
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "prettyBody": "let v2 = call[VL1_BOUNDS_2](a) in let v3 = call[VL1_BOUNDS_2](b) in call[VL3_LEFT_OF_10](v2, v3)",
+      "astSize": 9,
+      "dependencyIds": [
+        "VL1_BOUNDS_2",
+        "VL3_LEFT_OF_10"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL5b_1_comes_before_ltr",
+        "passedExamples": 12,
+        "totalExamples": 12,
+        "notes": "Empirically verified on 12/12 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 53,
+        "candidateExecutionsUsed": 636,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 636,
+        "elapsedMs": 81,
+        "failureCluesUsed": [
+          "empty_input_unhandled->conditional_guard",
+          "polarity_inverted->boolean_negation"
+        ],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "let v2 = call[VL1_BOUNDS_2](a) in let v3 = call[VL1_BOUNDS_2](b) in call[VL3_LEFT_OF_10](v2, v3)",
+          "let v2 = call[VL1_BOUNDS_2](a) in let v3 = call[VL1_BOUNDS_2](b) in not(call[VL3_LEFT_OF_10](v3, v2))",
+          "let v2 = call[VL1_BOUNDS_2](a) in let v9 = call[VL2_GROUP_8](b) in call[VL3_LEFT_OF_10](v2, call[VL1_BOUNDS_2](coords_to_mask_image(b, list_head_group(v9))))",
+          "let v3 = call[VL1_BOUNDS_2](b) in let v8 = call[VL2_GROUP_8](a) in not(call[VL3_LEFT_OF_10](v3, call[VL1_BOUNDS_2](coords_to_mask_image(a, list_head_group(v8)))))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL5_INSERT_ORDERED_LTR_24",
+      "name": "insert_mark_ordered_ltr",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "xs",
+          "type": "list<image>"
+        },
+        {
+          "name": "x",
+          "type": "image"
+        }
+      ],
+      "returnType": "list<image>",
+      "body": {
+        "kind": "prim",
+        "op": "concat_images",
+        "args": [
+          {
+            "kind": "filter",
+            "list": {
+              "kind": "param",
+              "name": "xs",
+              "type": "list<image>"
+            },
+            "itemVar": "g",
+            "itemType": "image",
+            "predicate": {
+              "kind": "call_proc",
+              "procId": "VL5_COMES_BEFORE_LTR_23",
+              "args": [
+                {
+                  "kind": "var",
+                  "name": "g",
+                  "type": "image"
+                },
+                {
+                  "kind": "param",
+                  "name": "x",
+                  "type": "image"
+                }
+              ],
+              "type": "bool"
+            },
+            "type": "list<image>"
+          },
+          {
+            "kind": "prim",
+            "op": "prepend_image",
+            "args": [
+              {
+                "kind": "param",
+                "name": "x",
+                "type": "image"
+              },
+              {
+                "kind": "filter",
+                "list": {
+                  "kind": "param",
+                  "name": "xs",
+                  "type": "list<image>"
+                },
+                "itemVar": "g",
+                "itemType": "image",
+                "predicate": {
+                  "kind": "prim",
+                  "op": "not",
+                  "args": [
+                    {
+                      "kind": "call_proc",
+                      "procId": "VL5_COMES_BEFORE_LTR_23",
+                      "args": [
+                        {
+                          "kind": "var",
+                          "name": "g",
+                          "type": "image"
+                        },
+                        {
+                          "kind": "param",
+                          "name": "x",
+                          "type": "image"
+                        }
+                      ],
+                      "type": "bool"
+                    }
+                  ],
+                  "type": "bool"
+                },
+                "type": "list<image>"
+              }
+            ],
+            "type": "list<image>"
+          }
+        ],
+        "type": "list<image>"
+      },
+      "prettyBody": "concat_images(filter(xs, g => call[VL5_COMES_BEFORE_LTR_23](g, x)), prepend_image(x, filter(xs, g => not(call[VL5_COMES_BEFORE_LTR_23](g, x)))))",
+      "astSize": 14,
+      "dependencyIds": [
+        "VL5_COMES_BEFORE_LTR_23"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL5b_2_insert_ordered_ltr",
+        "passedExamples": 8,
+        "totalExamples": 8,
+        "notes": "Empirically verified on 8/8 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 2430,
+        "candidateExecutionsUsed": 19440,
+        "preprocessingExecutionsUsed": 2352,
+        "executionsUsed": 21792,
+        "elapsedMs": 2104,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 2,
+        "alternativePrettyBodies": [
+          "concat_images(filter(xs, g => call[VL5_COMES_BEFORE_LTR_23](g, x)), prepend_image(x, filter(xs, g => not(call[VL5_COMES_BEFORE_LTR_23](g, x)))))",
+          "concat_images(concat_images(filter(xs, g => call[VL5_COMES_BEFORE_LTR_23](g, x)), call[VL5_ISOLATE_MARKS_21](x)), filter(xs, g => not(call[VL5_COMES_BEFORE_LTR_23](g, x))))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL5_ORDER_MARKS_LTR_25",
+      "name": "order_isolated_marks_ltr",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "list<image>",
+      "body": {
+        "kind": "reduce",
+        "list": {
+          "kind": "call_proc",
+          "procId": "VL5_ISOLATE_MARKS_21",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<image>"
+        },
+        "itemVar": "p",
+        "itemType": "image",
+        "accVar": "acc",
+        "init": {
+          "kind": "prim",
+          "op": "empty_images",
+          "args": [],
+          "type": "list<image>"
+        },
+        "reducer": {
+          "kind": "call_proc",
+          "procId": "VL5_INSERT_ORDERED_LTR_24",
+          "args": [
+            {
+              "kind": "var",
+              "name": "acc",
+              "type": "list<image>"
+            },
+            {
+              "kind": "var",
+              "name": "p",
+              "type": "image"
+            }
+          ],
+          "type": "list<image>"
+        },
+        "type": "list<image>"
+      },
+      "prettyBody": "reduce(call[VL5_ISOLATE_MARKS_21](img), empty_images(), (acc, p) => call[VL5_INSERT_ORDERED_LTR_24](acc, p))",
+      "astSize": 7,
+      "dependencyIds": [
+        "VL5_INSERT_ORDERED_LTR_24",
+        "VL5_ISOLATE_MARKS_21"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL5b_3_order_marks_ltr",
+        "passedExamples": 10,
+        "totalExamples": 10,
+        "notes": "Empirically verified on 10/10 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 610,
+        "candidateExecutionsUsed": 6100,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 6100,
+        "elapsedMs": 624,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 1,
+        "alternativePrettyBodies": [
+          "reduce(call[VL5_ISOLATE_MARKS_21](img), empty_images(), (acc, p) => call[VL5_INSERT_ORDERED_LTR_24](acc, p))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL5_READ_STRING_LTR_26",
+      "name": "read_short_string_ltr",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl5-floor-v1",
+      "params": [
+        {
+          "name": "img",
+          "type": "image"
+        }
+      ],
+      "returnType": "list<str>",
+      "body": {
+        "kind": "map",
+        "list": {
+          "kind": "call_proc",
+          "procId": "VL5_ORDER_MARKS_LTR_25",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<image>"
+        },
+        "itemVar": "p",
+        "itemType": "image",
+        "mapper": {
+          "kind": "call_proc",
+          "procId": "VL5_CLASSIFY_MARK_22",
+          "args": [
+            {
+              "kind": "var",
+              "name": "p",
+              "type": "image"
+            }
+          ],
+          "type": "str"
+        },
+        "type": "list<str>"
+      },
+      "prettyBody": "map(call[VL5_ORDER_MARKS_LTR_25](img), p => call[VL5_CLASSIFY_MARK_22](p))",
+      "astSize": 5,
+      "dependencyIds": [
+        "VL5_CLASSIFY_MARK_22",
+        "VL5_ORDER_MARKS_LTR_25"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL5c_read_string_ltr",
+        "passedExamples": 10,
+        "totalExamples": 10,
+        "notes": "Empirically verified on 10/10 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 3,
+        "candidateExecutionsUsed": 30,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 30,
+        "elapsedMs": 14,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 1,
+        "alternativePrettyBodies": [
+          "map(call[VL5_ORDER_MARKS_LTR_25](img), p => call[VL5_CLASSIFY_MARK_22](p))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL6_COMPARE_27",
+      "name": "compare_points",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl6a-floor-v1",
+      "params": [
+        {
+          "name": "a",
+          "type": "list<coord>"
+        },
+        {
+          "name": "b",
+          "type": "list<coord>"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "prim",
+        "op": "gt",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "list_len_coord",
+            "args": [
+              {
+                "kind": "param",
+                "name": "a",
+                "type": "list<coord>"
+              }
+            ],
+            "type": "num"
+          },
+          {
+            "kind": "prim",
+            "op": "list_len_coord",
+            "args": [
+              {
+                "kind": "param",
+                "name": "b",
+                "type": "list<coord>"
+              }
+            ],
+            "type": "num"
+          }
+        ],
+        "type": "bool"
+      },
+      "prettyBody": "gt(list_len_coord(a), list_len_coord(b))",
+      "astSize": 5,
+      "dependencyIds": [],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL6a_points",
+        "passedExamples": 10,
+        "totalExamples": 10,
+        "notes": "Empirically verified on 10/10 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 195,
+        "candidateExecutionsUsed": 1950,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 1950,
+        "elapsedMs": 9,
+        "failureCluesUsed": [
+          "polarity_inverted->boolean_negation",
+          "polarity_inverted->dual_operator_flip"
+        ],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "gt(list_len_coord(a), list_len_coord(b))",
+          "not(le(list_len_coord(a), list_len_coord(b)))",
+          "gt(list_len_coord(a), list_len_coord(filter(a, q => call[VL2_TOUCHES_6](q, b))))",
+          "not(le(list_len_coord(a), list_len_coord(filter(a, q => call[VL2_TOUCHES_6](q, b)))))"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL6_CHOOSE_28",
+      "name": "choose_view",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl6a-floor-v1",
+      "params": [
+        {
+          "name": "dark",
+          "type": "list<coord>"
+        },
+        {
+          "name": "light",
+          "type": "list<coord>"
+        }
+      ],
+      "returnType": "view",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "prim",
+          "op": "list_is_empty_coord",
+          "args": [
+            {
+              "kind": "param",
+              "name": "dark",
+              "type": "list<coord>"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": "crop",
+          "type": "view"
+        },
+        "elseBranch": {
+          "kind": "if",
+          "cond": {
+            "kind": "call_proc",
+            "procId": "VL6_COMPARE_27",
+            "args": [
+              {
+                "kind": "param",
+                "name": "dark",
+                "type": "list<coord>"
+              },
+              {
+                "kind": "param",
+                "name": "light",
+                "type": "list<coord>"
+              }
+            ],
+            "type": "bool"
+          },
+          "thenBranch": {
+            "kind": "const",
+            "value": "invert",
+            "type": "view"
+          },
+          "elseBranch": {
+            "kind": "const",
+            "value": "keep",
+            "type": "view"
+          },
+          "type": "view"
+        },
+        "type": "view"
+      },
+      "prettyBody": "if list_is_empty_coord(dark) then \"crop\" else if call[VL6_COMPARE_27](dark, light) then \"invert\" else \"keep\"",
+      "astSize": 10,
+      "dependencyIds": [
+        "VL6_COMPARE_27"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL6a_view",
+        "passedExamples": 15,
+        "totalExamples": 15,
+        "notes": "Finite practice pairs. Inputs are exterior coordinate lists from the VL1 mask and supplied proposal."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 69,
+        "candidateExecutionsUsed": 1035,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 1035,
+        "elapsedMs": 1,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 1,
+        "alternativePrettyBodies": [
+          "if list_is_empty_coord(dark) then \"crop\" else if call[VL6_COMPARE_27](dark, light) then \"invert\" else \"keep\""
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL6_ASK_29",
+      "name": "needs_more_evidence",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl6b-floor-v1",
+      "params": [
+        {
+          "name": "dark",
+          "type": "list<coord>"
+        },
+        {
+          "name": "light",
+          "type": "list<coord>"
+        }
+      ],
+      "returnType": "bool",
+      "body": {
+        "kind": "prim",
+        "op": "list_is_empty_coord",
+        "args": [
+          {
+            "kind": "param",
+            "name": "light",
+            "type": "list<coord>"
+          }
+        ],
+        "type": "bool"
+      },
+      "prettyBody": "list_is_empty_coord(light)",
+      "astSize": 2,
+      "dependencyIds": [],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL6b_conflict",
+        "passedExamples": 11,
+        "totalExamples": 11,
+        "notes": "Empirically verified on 11/11 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 74,
+        "candidateExecutionsUsed": 814,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 814,
+        "elapsedMs": 33,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "list_is_empty_coord(light)",
+          "le(list_len_coord(light), 0)",
+          "le(list_len_coord(light), 1)",
+          "lt(list_len_coord(light), 1)"
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL6_WHERE_30",
+      "name": "choose_column",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl6b-floor-v1",
+      "params": [
+        {
+          "name": "observed",
+          "type": "option<bounds>"
+        },
+        {
+          "name": "box",
+          "type": "option<bounds>"
+        }
+      ],
+      "returnType": "column",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "call_proc",
+          "procId": "VL3_LEFT_OF_10",
+          "args": [
+            {
+              "kind": "param",
+              "name": "observed",
+              "type": "option<bounds>"
+            },
+            {
+              "kind": "param",
+              "name": "box",
+              "type": "option<bounds>"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": "left",
+          "type": "column"
+        },
+        "elseBranch": {
+          "kind": "const",
+          "value": "right",
+          "type": "column"
+        },
+        "type": "column"
+      },
+      "prettyBody": "if call[VL3_LEFT_OF_10](observed, box) then \"left\" else \"right\"",
+      "astSize": 6,
+      "dependencyIds": [
+        "VL3_LEFT_OF_10"
+      ],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL6b_location",
+        "passedExamples": 4,
+        "totalExamples": 4,
+        "notes": "Empirically verified on 4/4 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 57,
+        "candidateExecutionsUsed": 228,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 228,
+        "elapsedMs": 1,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 2,
+        "alternativePrettyBodies": [
+          "if call[VL3_LEFT_OF_10](observed, box) then \"left\" else \"right\"",
+          "if call[VL3_LEFT_OF_10](observed, box) then \"left\" else if list_is_empty_coord(empty_coords()) then \"right\" else \"middle\""
+        ]
+      },
+      "observedFailures": []
+    },
+    {
+      "id": "VL6_DECIDE_31",
+      "name": "choose_view",
+      "domainId": "vision-curriculum",
+      "primitiveFloorVersion": "vl6b-floor-v1",
+      "params": [
+        {
+          "name": "dark",
+          "type": "list<coord>"
+        },
+        {
+          "name": "light",
+          "type": "list<coord>"
+        }
+      ],
+      "returnType": "view",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "prim",
+          "op": "list_is_empty_coord",
+          "args": [
+            {
+              "kind": "param",
+              "name": "dark",
+              "type": "list<coord>"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": "keep",
+          "type": "view"
+        },
+        "elseBranch": {
+          "kind": "const",
+          "value": "invert",
+          "type": "view"
+        },
+        "type": "view"
+      },
+      "prettyBody": "if list_is_empty_coord(dark) then \"keep\" else \"invert\"",
+      "astSize": 5,
+      "dependencyIds": [],
+      "status": "empirical-pass",
+      "validationScope": {
+        "kind": "finite-empirical-examples",
+        "lessonId": "VL6_DECIDE",
+        "passedExamples": 8,
+        "totalExamples": 8,
+        "notes": "Empirically verified on 8/8 finite teaching examples; not a universal proof."
+      },
+      "lifecycleState": "active",
+      "acquisitionMeta": {
+        "method": "synthesized",
+        "candidatesEvaluated": 23,
+        "candidateExecutionsUsed": 184,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 184,
+        "elapsedMs": 0,
+        "failureCluesUsed": [],
+        "alternativeValidCount": 4,
+        "alternativePrettyBodies": [
+          "if list_is_empty_coord(dark) then \"keep\" else \"invert\"",
+          "if list_is_empty_coord(light) then \"invert\" else \"keep\"",
+          "if call[VL6_ASK_29](dark, light) then \"invert\" else \"keep\"",
+          "if call[VL6_COMPARE_27](dark, light) then \"invert\" else \"keep\""
+        ]
+      },
+      "observedFailures": []
+    }
+  ],
+  "dormantFailures": [
+    {
+      "lessonId": "VL5b_2_insert_ordered_ltr",
+      "prettyBody": "concat_images(filter(xs, g => not(call[VL5_COMES_BEFORE_LTR_23](x, g))), prepend_image(x, filter(xs, g => call[VL5_COMES_BEFORE_LTR_23](x, g))))",
+      "body": {
+        "kind": "prim",
+        "op": "concat_images",
+        "args": [
+          {
+            "kind": "filter",
+            "list": {
+              "kind": "param",
+              "name": "xs",
+              "type": "list<image>"
+            },
+            "itemVar": "g",
+            "itemType": "image",
+            "predicate": {
+              "kind": "prim",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call_proc",
+                  "procId": "VL5_COMES_BEFORE_LTR_23",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "x",
+                      "type": "image"
+                    },
+                    {
+                      "kind": "var",
+                      "name": "g",
+                      "type": "image"
+                    }
+                  ],
+                  "type": "bool"
+                }
+              ],
+              "type": "bool"
+            },
+            "type": "list<image>"
+          },
+          {
+            "kind": "prim",
+            "op": "prepend_image",
+            "args": [
+              {
+                "kind": "param",
+                "name": "x",
+                "type": "image"
+              },
+              {
+                "kind": "filter",
+                "list": {
+                  "kind": "param",
+                  "name": "xs",
+                  "type": "list<image>"
+                },
+                "itemVar": "g",
+                "itemType": "image",
+                "predicate": {
+                  "kind": "call_proc",
+                  "procId": "VL5_COMES_BEFORE_LTR_23",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "x",
+                      "type": "image"
+                    },
+                    {
+                      "kind": "var",
+                      "name": "g",
+                      "type": "image"
+                    }
+                  ],
+                  "type": "bool"
+                },
+                "type": "list<image>"
+              }
+            ],
+            "type": "list<image>"
+          }
+        ],
+        "type": "list<image>"
+      },
+      "score": 0.9375,
+      "failureTags": [
+        "order_mismatch"
+      ],
+      "summary": "Ordered image mismatch: pred=2 vs exp=2, positional=0/2 (same marks, wrong order)"
+    },
+    {
+      "lessonId": "VL5b_2_insert_ordered_ltr",
+      "prettyBody": "concat_images(concat_images(filter(xs, g => not(call[VL5_COMES_BEFORE_LTR_23](x, g))), call[VL5_ISOLATE_MARKS_21](x)), filter(xs, g => call[VL5_COMES_BEFORE_LTR_23](x, g)))",
+      "body": {
+        "kind": "prim",
+        "op": "concat_images",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "concat_images",
+            "args": [
+              {
+                "kind": "filter",
+                "list": {
+                  "kind": "param",
+                  "name": "xs",
+                  "type": "list<image>"
+                },
+                "itemVar": "g",
+                "itemType": "image",
+                "predicate": {
+                  "kind": "prim",
+                  "op": "not",
+                  "args": [
+                    {
+                      "kind": "call_proc",
+                      "procId": "VL5_COMES_BEFORE_LTR_23",
+                      "args": [
+                        {
+                          "kind": "param",
+                          "name": "x",
+                          "type": "image"
+                        },
+                        {
+                          "kind": "var",
+                          "name": "g",
+                          "type": "image"
+                        }
+                      ],
+                      "type": "bool"
+                    }
+                  ],
+                  "type": "bool"
+                },
+                "type": "list<image>"
+              },
+              {
+                "kind": "call_proc",
+                "procId": "VL5_ISOLATE_MARKS_21",
+                "args": [
+                  {
+                    "kind": "param",
+                    "name": "x",
+                    "type": "image"
+                  }
+                ],
+                "type": "list<image>"
+              }
+            ],
+            "type": "list<image>"
+          },
+          {
+            "kind": "filter",
+            "list": {
+              "kind": "param",
+              "name": "xs",
+              "type": "list<image>"
+            },
+            "itemVar": "g",
+            "itemType": "image",
+            "predicate": {
+              "kind": "call_proc",
+              "procId": "VL5_COMES_BEFORE_LTR_23",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "x",
+                  "type": "image"
+                },
+                {
+                  "kind": "var",
+                  "name": "g",
+                  "type": "image"
+                }
+              ],
+              "type": "bool"
+            },
+            "type": "list<image>"
+          }
+        ],
+        "type": "list<image>"
+      },
+      "score": 0.9375,
+      "failureTags": [
+        "order_mismatch"
+      ],
+      "summary": "Ordered image mismatch: pred=2 vs exp=2, positional=0/2 (same marks, wrong order)"
+    },
+    {
+      "lessonId": "VL2c_1_replay",
+      "prettyBody": "le(add(abs(sub(coord_x(a), coord_x(b))), abs(sub(coord_y(a), coord_y(b)))), 1)",
+      "body": {
+        "kind": "prim",
+        "op": "le",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "add",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "abs",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "sub",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coord_x",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "a",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      },
+                      {
+                        "kind": "prim",
+                        "op": "coord_x",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "b",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "num"
+              },
+              {
+                "kind": "prim",
+                "op": "abs",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "sub",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coord_y",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "a",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      },
+                      {
+                        "kind": "prim",
+                        "op": "coord_y",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "b",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "num"
+              }
+            ],
+            "type": "num"
+          },
+          {
+            "kind": "const",
+            "value": 1,
+            "type": "num"
+          }
+        ],
+        "type": "bool"
+      },
+      "score": 0.9286,
+      "failureTags": [
+        "bool_mismatch"
+      ],
+      "summary": "Boolean mismatch: pred=true vs exp=false"
+    },
+    {
+      "lessonId": "VL2c_1_replay",
+      "prettyBody": "le(add(abs(sub(coord_x(a), coord_x(b))), mul(sub(coord_y(a), coord_y(b)), sub(coord_y(a), coord_y(b)))), 1)",
+      "body": {
+        "kind": "prim",
+        "op": "le",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "add",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "abs",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "sub",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coord_x",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "a",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      },
+                      {
+                        "kind": "prim",
+                        "op": "coord_x",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "b",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "num"
+              },
+              {
+                "kind": "prim",
+                "op": "mul",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "sub",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coord_y",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "a",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      },
+                      {
+                        "kind": "prim",
+                        "op": "coord_y",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "b",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "sub",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coord_y",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "a",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      },
+                      {
+                        "kind": "prim",
+                        "op": "coord_y",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "b",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "num"
+              }
+            ],
+            "type": "num"
+          },
+          {
+            "kind": "const",
+            "value": 1,
+            "type": "num"
+          }
+        ],
+        "type": "bool"
+      },
+      "score": 0.9286,
+      "failureTags": [
+        "bool_mismatch"
+      ],
+      "summary": "Boolean mismatch: pred=true vs exp=false"
+    },
+    {
+      "lessonId": "VL2c_1_replay",
+      "prettyBody": "le(add(mul(sub(coord_x(a), coord_x(b)), sub(coord_x(a), coord_x(b))), abs(sub(coord_y(a), coord_y(b)))), 1)",
+      "body": {
+        "kind": "prim",
+        "op": "le",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "add",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "mul",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "sub",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coord_x",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "a",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      },
+                      {
+                        "kind": "prim",
+                        "op": "coord_x",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "b",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "sub",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coord_x",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "a",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      },
+                      {
+                        "kind": "prim",
+                        "op": "coord_x",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "b",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "num"
+              },
+              {
+                "kind": "prim",
+                "op": "abs",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "sub",
+                    "args": [
+                      {
+                        "kind": "prim",
+                        "op": "coord_y",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "a",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      },
+                      {
+                        "kind": "prim",
+                        "op": "coord_y",
+                        "args": [
+                          {
+                            "kind": "param",
+                            "name": "b",
+                            "type": "coord"
+                          }
+                        ],
+                        "type": "num"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "num"
+              }
+            ],
+            "type": "num"
+          },
+          {
+            "kind": "const",
+            "value": 1,
+            "type": "num"
+          }
+        ],
+        "type": "bool"
+      },
+      "score": 0.9286,
+      "failureTags": [
+        "bool_mismatch"
+      ],
+      "summary": "Boolean mismatch: pred=true vs exp=false"
+    },
+    {
+      "lessonId": "VL3a_replay",
+      "prettyBody": "if bounds_is_null(a) then false else lt(bounds_max_x(a), bounds_min_x(b))",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "prim",
+          "op": "bounds_is_null",
+          "args": [
+            {
+              "kind": "param",
+              "name": "a",
+              "type": "option<bounds>"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": false,
+          "type": "bool"
+        },
+        "elseBranch": {
+          "kind": "prim",
+          "op": "lt",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "bounds_max_x",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "a",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            },
+            {
+              "kind": "prim",
+              "op": "bounds_min_x",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "b",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            }
+          ],
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "score": 0.9286,
+      "failureTags": [
+        "empty_input_unhandled",
+        "exec_runtime_error"
+      ],
+      "summary": "Execution failed (RUNTIME_ERROR) vs expected=false"
+    },
+    {
+      "lessonId": "VL3a_replay",
+      "prettyBody": "if bounds_is_null(b) then false else lt(bounds_max_x(a), bounds_min_x(b))",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "prim",
+          "op": "bounds_is_null",
+          "args": [
+            {
+              "kind": "param",
+              "name": "b",
+              "type": "option<bounds>"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": false,
+          "type": "bool"
+        },
+        "elseBranch": {
+          "kind": "prim",
+          "op": "lt",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "bounds_max_x",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "a",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            },
+            {
+              "kind": "prim",
+              "op": "bounds_min_x",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "b",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            }
+          ],
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "score": 0.9286,
+      "failureTags": [
+        "empty_input_unhandled",
+        "exec_runtime_error"
+      ],
+      "summary": "Execution failed (RUNTIME_ERROR) vs expected=false"
+    },
+    {
+      "lessonId": "VL3a_replay",
+      "prettyBody": "if bounds_is_null(b) then false else gt(bounds_min_x(b), bounds_min_y(b))",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "prim",
+          "op": "bounds_is_null",
+          "args": [
+            {
+              "kind": "param",
+              "name": "b",
+              "type": "option<bounds>"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": false,
+          "type": "bool"
+        },
+        "elseBranch": {
+          "kind": "prim",
+          "op": "gt",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "bounds_min_x",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "b",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            },
+            {
+              "kind": "prim",
+              "op": "bounds_min_y",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "b",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            }
+          ],
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "score": 0.9286,
+      "failureTags": [
+        "bool_mismatch"
+      ],
+      "summary": "Boolean mismatch: pred=true vs exp=false"
+    },
+    {
+      "lessonId": "VL3b_replay",
+      "prettyBody": "if bounds_is_null(a) then false else lt(bounds_max_y(a), bounds_min_y(b))",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "prim",
+          "op": "bounds_is_null",
+          "args": [
+            {
+              "kind": "param",
+              "name": "a",
+              "type": "option<bounds>"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": false,
+          "type": "bool"
+        },
+        "elseBranch": {
+          "kind": "prim",
+          "op": "lt",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "bounds_max_y",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "a",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            },
+            {
+              "kind": "prim",
+              "op": "bounds_min_y",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "b",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            }
+          ],
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "score": 0.9286,
+      "failureTags": [
+        "empty_input_unhandled",
+        "exec_runtime_error"
+      ],
+      "summary": "Execution failed (RUNTIME_ERROR) vs expected=false"
+    },
+    {
+      "lessonId": "VL3b_replay",
+      "prettyBody": "if bounds_is_null(b) then false else lt(bounds_max_y(a), bounds_min_y(b))",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "prim",
+          "op": "bounds_is_null",
+          "args": [
+            {
+              "kind": "param",
+              "name": "b",
+              "type": "option<bounds>"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": false,
+          "type": "bool"
+        },
+        "elseBranch": {
+          "kind": "prim",
+          "op": "lt",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "bounds_max_y",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "a",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            },
+            {
+              "kind": "prim",
+              "op": "bounds_min_y",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "b",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            }
+          ],
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "score": 0.9286,
+      "failureTags": [
+        "empty_input_unhandled",
+        "exec_runtime_error"
+      ],
+      "summary": "Execution failed (RUNTIME_ERROR) vs expected=false"
+    },
+    {
+      "lessonId": "VL3b_replay",
+      "prettyBody": "if bounds_is_null(b) then false else lt(bounds_min_x(b), bounds_min_y(b))",
+      "body": {
+        "kind": "if",
+        "cond": {
+          "kind": "prim",
+          "op": "bounds_is_null",
+          "args": [
+            {
+              "kind": "param",
+              "name": "b",
+              "type": "option<bounds>"
+            }
+          ],
+          "type": "bool"
+        },
+        "thenBranch": {
+          "kind": "const",
+          "value": false,
+          "type": "bool"
+        },
+        "elseBranch": {
+          "kind": "prim",
+          "op": "lt",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "bounds_min_x",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "b",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            },
+            {
+              "kind": "prim",
+              "op": "bounds_min_y",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "b",
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "num"
+            }
+          ],
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "score": 0.9286,
+      "failureTags": [
+        "bool_mismatch"
+      ],
+      "summary": "Boolean mismatch: pred=true vs exp=false"
+    },
+    {
+      "lessonId": "VL4d_replay_L",
+      "prettyBody": "let v6 = call[VL3_PARTIAL_GROUPS_12](img) in let v9 = call[VL4_LEFT_MASS_DIST_15](img) in lt(v9, list_len_group(v6))",
+      "body": {
+        "kind": "let",
+        "name": "v6",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL3_PARTIAL_GROUPS_12",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<list<coord>>"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v9",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL4_LEFT_MASS_DIST_15",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "num"
+          },
+          "body": {
+            "kind": "prim",
+            "op": "lt",
+            "args": [
+              {
+                "kind": "var",
+                "name": "v9",
+                "type": "num"
+              },
+              {
+                "kind": "prim",
+                "op": "list_len_group",
+                "args": [
+                  {
+                    "kind": "var",
+                    "name": "v6",
+                    "type": "list<list<coord>>"
+                  }
+                ],
+                "type": "num"
+              }
+            ],
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "score": 0.9231,
+      "failureTags": [
+        "bool_mismatch"
+      ],
+      "summary": "Boolean mismatch: pred=false vs exp=true"
+    },
+    {
+      "lessonId": "VL4d_replay_O",
+      "prettyBody": "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in and(eq_num(v9, v10), ge(v9, 1))",
+      "body": {
+        "kind": "let",
+        "name": "v9",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL4_LEFT_MASS_DIST_15",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "num"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v10",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL4_RIGHT_MASS_DIST_16",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "num"
+          },
+          "body": {
+            "kind": "prim",
+            "op": "and",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq_num",
+                "args": [
+                  {
+                    "kind": "var",
+                    "name": "v9",
+                    "type": "num"
+                  },
+                  {
+                    "kind": "var",
+                    "name": "v10",
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "ge",
+                "args": [
+                  {
+                    "kind": "var",
+                    "name": "v9",
+                    "type": "num"
+                  },
+                  {
+                    "kind": "const",
+                    "value": 1,
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "score": 0.9231,
+      "failureTags": [
+        "bool_mismatch"
+      ],
+      "summary": "Boolean mismatch: pred=true vs exp=false"
+    },
+    {
+      "lessonId": "VL4d_replay_O",
+      "prettyBody": "let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in and(eq_num(v9, v10), ge(v10, 1))",
+      "body": {
+        "kind": "let",
+        "name": "v9",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL4_LEFT_MASS_DIST_15",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "num"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v10",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL4_RIGHT_MASS_DIST_16",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "num"
+          },
+          "body": {
+            "kind": "prim",
+            "op": "and",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq_num",
+                "args": [
+                  {
+                    "kind": "var",
+                    "name": "v9",
+                    "type": "num"
+                  },
+                  {
+                    "kind": "var",
+                    "name": "v10",
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "ge",
+                "args": [
+                  {
+                    "kind": "var",
+                    "name": "v10",
+                    "type": "num"
+                  },
+                  {
+                    "kind": "const",
+                    "value": 1,
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "score": 0.9231,
+      "failureTags": [
+        "bool_mismatch"
+      ],
+      "summary": "Boolean mismatch: pred=true vs exp=false"
+    },
+    {
+      "lessonId": "VL4d_replay_O",
+      "prettyBody": "let v0 = call[VL1_MASK_1](img) in let v9 = call[VL4_LEFT_MASS_DIST_15](img) in let v10 = call[VL4_RIGHT_MASS_DIST_16](img) in if list_is_empty_coord(v0) then false else and(eq_num(v9, v10), ge(v9, 1))",
+      "body": {
+        "kind": "let",
+        "name": "v0",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL1_MASK_1",
+          "args": [
+            {
+              "kind": "param",
+              "name": "img",
+              "type": "image"
+            }
+          ],
+          "type": "list<coord>"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v9",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL4_LEFT_MASS_DIST_15",
+            "args": [
+              {
+                "kind": "param",
+                "name": "img",
+                "type": "image"
+              }
+            ],
+            "type": "num"
+          },
+          "body": {
+            "kind": "let",
+            "name": "v10",
+            "value": {
+              "kind": "call_proc",
+              "procId": "VL4_RIGHT_MASS_DIST_16",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "img",
+                  "type": "image"
+                }
+              ],
+              "type": "num"
+            },
+            "body": {
+              "kind": "if",
+              "cond": {
+                "kind": "prim",
+                "op": "list_is_empty_coord",
+                "args": [
+                  {
+                    "kind": "var",
+                    "name": "v0",
+                    "type": "list<coord>"
+                  }
+                ],
+                "type": "bool"
+              },
+              "thenBranch": {
+                "kind": "const",
+                "value": false,
+                "type": "bool"
+              },
+              "elseBranch": {
+                "kind": "prim",
+                "op": "and",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "eq_num",
+                    "args": [
+                      {
+                        "kind": "var",
+                        "name": "v9",
+                        "type": "num"
+                      },
+                      {
+                        "kind": "var",
+                        "name": "v10",
+                        "type": "num"
+                      }
+                    ],
+                    "type": "bool"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "ge",
+                    "args": [
+                      {
+                        "kind": "var",
+                        "name": "v9",
+                        "type": "num"
+                      },
+                      {
+                        "kind": "const",
+                        "value": 1,
+                        "type": "num"
+                      }
+                    ],
+                    "type": "bool"
+                  }
+                ],
+                "type": "bool"
+              },
+              "type": "bool"
+            },
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "score": 0.9231,
+      "failureTags": [
+        "bool_mismatch"
+      ],
+      "summary": "Boolean mismatch: pred=true vs exp=false"
+    },
+    {
+      "lessonId": "VL5b_1_comes_before_ltr",
+      "prettyBody": "let v2 = call[VL1_BOUNDS_2](a) in let v13 = call[VL3_PARTIAL_GROUPS_12](b) in if list_is_empty_group(v13) then false else call[VL3_LEFT_OF_10](v2, call[VL1_BOUNDS_2](coords_to_mask_image(b, list_head_group(v13))))",
+      "body": {
+        "kind": "let",
+        "name": "v2",
+        "value": {
+          "kind": "call_proc",
+          "procId": "VL1_BOUNDS_2",
+          "args": [
+            {
+              "kind": "param",
+              "name": "a",
+              "type": "image"
+            }
+          ],
+          "type": "option<bounds>"
+        },
+        "body": {
+          "kind": "let",
+          "name": "v13",
+          "value": {
+            "kind": "call_proc",
+            "procId": "VL3_PARTIAL_GROUPS_12",
+            "args": [
+              {
+                "kind": "param",
+                "name": "b",
+                "type": "image"
+              }
+            ],
+            "type": "list<list<coord>>"
+          },
+          "body": {
+            "kind": "if",
+            "cond": {
+              "kind": "prim",
+              "op": "list_is_empty_group",
+              "args": [
+                {
+                  "kind": "var",
+                  "name": "v13",
+                  "type": "list<list<coord>>"
+                }
+              ],
+              "type": "bool"
+            },
+            "thenBranch": {
+              "kind": "const",
+              "value": false,
+              "type": "bool"
+            },
+            "elseBranch": {
+              "kind": "call_proc",
+              "procId": "VL3_LEFT_OF_10",
+              "args": [
+                {
+                  "kind": "var",
+                  "name": "v2",
+                  "type": "option<bounds>"
+                },
+                {
+                  "kind": "call_proc",
+                  "procId": "VL1_BOUNDS_2",
+                  "args": [
+                    {
+                      "kind": "prim",
+                      "op": "coords_to_mask_image",
+                      "args": [
+                        {
+                          "kind": "param",
+                          "name": "b",
+                          "type": "image"
+                        },
+                        {
+                          "kind": "prim",
+                          "op": "list_head_group",
+                          "args": [
+                            {
+                              "kind": "var",
+                              "name": "v13",
+                              "type": "list<list<coord>>"
+                            }
+                          ],
+                          "type": "list<coord>"
+                        }
+                      ],
+                      "type": "image"
+                    }
+                  ],
+                  "type": "option<bounds>"
+                }
+              ],
+              "type": "bool"
+            },
+            "type": "bool"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "score": 0.9167,
+      "failureTags": [
+        "bool_mismatch"
+      ],
+      "summary": "Boolean mismatch: pred=false vs exp=true"
+    }
+  ]
+}

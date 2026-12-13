@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Change one answer · ASECN Universal Core</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6f0;color:#162f31;font:16px/1.55 system-ui,sans-serif}
+main{max-width:930px;margin:auto;padding:32px 24px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;font-weight:650}
+a{color:#006663;text-underline-offset:4px}
+h1{font:normal clamp(35px,6vw,56px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:26px 0 14px}
+h3{font-size:16px}h2{font-size:28px;line-height:1.2;color:#09655d}
+#ecn-one-answer{--paper:#f5f6f3;--grid:#dde2df;--foreground:#142e2d;--gap:1.4rem;background:white;padding:25px;border:1px solid #d5d9d2;border-radius:15px;margin:20px 0}
+#ecn-one-answer .panel{border-top:1px solid #d5d9d2;padding-top:20px}
+#ecn-one-answer .capt{font-weight:650}#ecn-one-answer .center{background:#eff7f4;border-radius:9px;padding:18px}
+.viz-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+label{cursor:pointer;font-size:16px}input{accent-color:#006663;margin-right:4px}
+.text-small{font-size:14px}.text-muted{color:#516661}
+@media(max-width:600px){main{padding:20px 12px}#ecn-one-answer{padding:16px;--gap:12px}}
+</style>
+</head>
+<body><main>
+<nav><a href="index.html">← ASECN Universal Core</a><a href="view_choice.html">Next · Choosing a view →</a></nav>
+<h1>Change one answer</h1>
+<p>The first six answers fit two questions. Is the square left of the ring? Is it above the ring? Change the answer to picture seven and see how the program classifies a new layout.</p>
+<div id="ecn-one-answer" role="group" aria-label="How changing the seventh teaching answer changes ASECN’s comparison">
+  <style>
+    #ecn-one-answer {
+      --gap: var(--font-size-base, 1rem);
+      --paper: var(--muted, color-mix(in srgb, CanvasText 6%, Canvas));
+      --grid: var(--border, color-mix(in srgb, CanvasText 14%, Canvas));
+      display: grid;
+      gap: var(--gap);
+      color: var(--foreground, CanvasText);
+    }
+    #ecn-one-answer .examples {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:calc(var(--gap)*.65); max-width:540px}
+    #ecn-one-answer .capt {display:grid; grid-template-columns:minmax(0,1fr); text-align:center; gap:calc(var(--gap)*.25); justify-items:center}
+    #ecn-one-answer svg {
+      display:block; width:100%; height:auto; aspect-ratio:1; fill:currentColor;
+      background-color:var(--paper);
+      background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+      background-size:calc(100% / 11) calc(100% / 11);
+    }
+    #ecn-one-answer .panel {display:grid; align-items:center; grid-template-columns:minmax(90px,.8fr) minmax(150px,1.5fr) minmax(90px,.8fr); gap:var(--gap)}
+    #ecn-one-answer .center {display:grid; justify-items:center; gap:calc(var(--gap)*.5); text-align:center}
+    #ecn-one-answer .big {width:100%; max-width:154px}
+    #ecn-one-answer h3 {margin:0 0 calc(var(--gap)*.5)}
+    #ecn-one-answer h2 {margin:0}
+    #ecn-one-answer .when-no,
+    #ecn-one-answer:has(#ecn-answer-no:checked) .when-yes {display:none}
+    #ecn-one-answer:has(#ecn-answer-no:checked) .when-no {display:block}
+    @media (max-width:445px) {
+      #ecn-one-answer .panel {grid-template-columns:repeat(2,minmax(0,1fr))}
+      #ecn-one-answer .center {grid-row:2; grid-column:1/-1}
+      #ecn-one-answer .examples {gap:calc(var(--gap)*.35)}
+    }
+  </style>
+  <div>
+    <h3>Six examples with the same answers in both lessons</h3>
+    <div class="examples">
+      <div class="capt text-small">
+        <svg viewBox="0 0 11 11" role="img" aria-label="Square below and right of the ring">
+          <rect x="4" y="4" width="2" height="2"/>
+          <path fill-rule="evenodd" d="M0 0h3v3H0z M1 1h1v1H1z"/>
+        </svg>
+        No
+      </div>
+      <div class="capt text-small">
+        <svg viewBox="0 0 11 11" role="img" aria-label="Square below the ring">
+          <rect x="4" y="4" width="2" height="2"/>
+          <path fill-rule="evenodd" d="M4 0h3v3H4z M5 1h1v1H5z"/>
+        </svg>
+        No
+      </div>
+      <div class="capt text-small">
+        <svg viewBox="0 0 11 11" role="img" aria-label="Square right of the ring">
+          <rect x="4" y="4" width="2" height="2"/>
+          <path fill-rule="evenodd" d="M0 4h3v3H0z M1 5h1v1H1z"/>
+        </svg>
+        No
+      </div>
+      <div class="capt text-small">
+        <svg viewBox="0 0 11 11" role="img" aria-label="Square above and left of the ring">
+          <rect x="4" y="4" width="2" height="2"/>
+          <path fill-rule="evenodd" d="M8 8h3v3H8z M9 9h1v1H9z"/>
+        </svg>
+        Yes
+      </div>
+      <div class="capt text-small">
+        <svg viewBox="0 0 11 11" role="img" aria-label="Square only">
+          <rect x="0" y="0" width="2" height="2"/>
+        </svg>
+        No
+      </div>
+      <div class="capt text-small">
+        <svg viewBox="0 0 11 11" role="img" aria-label="Ring only">
+          <path fill-rule="evenodd" d="M4 4h3v3H4z M5 5h1v1H5z"/>
+        </svg>
+        No
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="capt">
+      <span id="ecn-seventh-label">Seventh answer</span>
+      <svg class="big" data-picture="lesson" viewBox="0 0 11 11" role="img" aria-label="Square left of and below the ring">
+        <rect x="4" y="4" width="2" height="2"/>
+        <path fill-rule="evenodd" d="M8 0h3v3H8z M9 1h1v1H9z"/>
+      </svg>
+      <div class="viz-row" role="radiogroup" aria-labelledby="ecn-seventh-label">
+        <label class="form-check"><input class="form-check-input" id="ecn-answer-yes" type="radio" name="ecn-seventh-answer" data-answer="yes" value="yes" checked><span class="form-check-label">Yes</span></label>
+        <label class="form-check"><input class="form-check-input" id="ecn-answer-no" type="radio" name="ecn-seventh-answer" data-answer="no" value="no"><span class="form-check-label">No</span></label>
+      </div>
+    </div>
+    <div class="center" aria-live="polite" aria-atomic="true">
+      <span class="text-small text-muted">Selected comparison</span>
+      <h2 data-relation><span class="when-yes">Left of</span><span class="when-no">Above</span></h2>
+      <span data-question>
+        <span class="when-yes">Is the solid square left of the ring?</span>
+        <span class="when-no">Is the solid square above the ring?</span>
+      </span>
+    </div>
+    <div class="capt">
+      <span>New layout</span>
+      <svg class="big" data-picture="probe" viewBox="0 0 11 11" role="img" aria-label="Square above and right of the ring">
+        <rect x="8" y="0" width="2" height="2"/>
+        <path fill-rule="evenodd" d="M0 8h3v3H0z M1 9h1v1H1z"/>
+      </svg>
+      <span data-prediction aria-live="polite" aria-atomic="true"><span class="when-yes">ASECN says no</span><span class="when-no">ASECN says yes</span></span>
+    </div>
+  </div>
+  <div class="text-small text-muted">Recorded ASECN runs · 11 × 11 pixels · 64 additional layouts correct in each run</div>
+</div>
+
+<p>Both searches began with the same 12 acquired procedures and the same seven pictures. Only the last teaching answer changed. Each score uses the corresponding question on the same 64 further layouts.</p>
+<p class="text-small">This toggle replays two runs. See the <a href="one-answer.json">two executable expressions</a> or run <code>npm run demo:answer</code> to train both again.</p>
+</main></body></html>

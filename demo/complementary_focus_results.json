@@ -1,0 +1,1001 @@
+{
+  "kind": "ecn-v0.1.0-complementary-focus-development-prototype",
+  "generatedAt": "2026-12-13T04:35:40.319Z",
+  "disclaimer": "Exposed development material (beach/can photo pair + synthetic rendered two-plane pair). Demonstrates active focus-plane selection, provenance-preserving cross-frame evidence combination, and conditional refusal when correspondence is uncertain or a surface is occluded — NOT blind visual generalization, learned pixel recognition, physical camera control, or a total-compute claim.",
+  "scaffoldingDisclosure": "Region pixel sharpness (Laplacian energy) is computed strictly from opaque PNG pixels. Region bounding boxes, near/far plane tags, semantic detail tokens unlocked when sharp, occlusion flags, and cross-frame continuity/correspondence statuses are explicitly supplied perception-backend scaffolding.",
+  "sharpThreshold": 40,
+  "realPhotoVerification": {
+    "photo1Sha256": "425a46ddd0cf80670bd22c3ca16140932adaa2683896421046a08c5780f7c70e",
+    "photo2Sha256": "2109fa36bcf2da55e25531ccfffa63bd2f744f5130b2dfcc907069b117099722",
+    "originalsPreservedUnmodified": true
+  },
+  "learnedFocusRules": [
+    {
+      "id": "FOCUS-POLICY_R1",
+      "origin": "schematic-proposer",
+      "signature": "need_detail(v:?0) ∧ region_blurred(v:?0) ∧ plane_of(v:?0,k:near) ⇒ choose_focus(k:focus_near,v:?0)"
+    },
+    {
+      "id": "FOCUS-POLICY_R2",
+      "origin": "schematic-proposer",
+      "signature": "need_detail(v:?0) ∧ region_blurred(v:?0) ∧ plane_of(v:?0,k:far) ⇒ choose_focus(k:focus_far,v:?0)"
+    }
+  ],
+  "occludedRuleRejectedOnPixels": true,
+  "cases": [
+    {
+      "caseId": "real1_can_label_helps",
+      "title": "Case 1 (Real Pair) — Blurred Foreground Can Resolved by Requesting Near Focus",
+      "sourceKind": "exposed-real-photos",
+      "purpose": "Starts with Photo 1 (background sharp, foreground can blurred); ECN recognizes the blur gap, selects focus_near via learned rule, fetches Photo 2, and updates its answer.",
+      "episode": {
+        "caseId": "real1_can_label_helps",
+        "questionText": "What label is readable on the foreground can?",
+        "initialFrameId": "photo1_bg_sharp",
+        "initialCategory": "UNCERTAIN-BLURRED",
+        "initialExtraction": {
+          "frameId": "photo1_bg_sharp",
+          "focusAction": "focus_far",
+          "readings": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_bg_sea",
+              "plane": "far",
+              "box": {
+                "x0": 0.04,
+                "y0": 0.54,
+                "x1": 0.42,
+                "y1": 0.7
+              },
+              "pixelWidth": 162,
+              "pixelHeight": 104,
+              "laplacianEnergy": 475.35,
+              "sharpThreshold": 40,
+              "status": "sharp"
+            },
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_fg_can",
+              "plane": "near",
+              "box": {
+                "x0": 0.56,
+                "y0": 0.28,
+                "x1": 0.78,
+                "y1": 0.72
+              },
+              "pixelWidth": 95,
+              "pixelHeight": 282,
+              "laplacianEnergy": 2.65,
+              "sharpThreshold": 40,
+              "status": "blurred"
+            },
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_fg_can_rear",
+              "plane": "near",
+              "box": {
+                "x0": 0.56,
+                "y0": 0.28,
+                "x1": 0.78,
+                "y1": 0.72
+              },
+              "pixelWidth": 95,
+              "pixelHeight": 282,
+              "laplacianEnergy": 2.65,
+              "sharpThreshold": 40,
+              "status": "blurred"
+            }
+          ],
+          "sharpFacts": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_bg_sea",
+              "detailToken": "bg_sea_boats_waves_visible",
+              "humanDetail": "Sea waves and distant boats sharply resolved",
+              "laplacianEnergy": 475.35,
+              "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+            }
+          ],
+          "blurredRegionIds": [
+            "region_fg_can"
+          ],
+          "occludedRegionIds": [
+            "region_fg_can_rear"
+          ]
+        },
+        "fetchSteps": [
+          {
+            "stepIndex": 1,
+            "focusAction": "focus_near",
+            "targetRegionId": "region_fg_can",
+            "fetchedFrameId": "photo2_can_sharp",
+            "selectedBy": "learned-ecn-rule",
+            "learnedRuleIds": [
+              "FOCUS-POLICY_R1"
+            ],
+            "targetSharpnessAfter": 223.68,
+            "targetStatusAfter": "sharp",
+            "newlyUnlockedFacts": [
+              "region_fg_can=fg_can_budweiser_lager_beer [photo2_can_sharp]"
+            ],
+            "preservedEarlierFrameFacts": [
+              "region_bg_sea=bg_sea_boats_waves_visible [photo1_bg_sharp]"
+            ]
+          }
+        ],
+        "additionalFramesFetched": 1,
+        "learnedRuleSelectedFirst": true,
+        "learnedRuleIdsUsed": [
+          "FOCUS-POLICY_R1"
+        ],
+        "finalCategory": "RESOLVED-ECN-ACTIVE-FOCUS",
+        "finalEvidenceEcnStatus": "SOLVED-composed",
+        "finalEvidenceRuleIds": [
+          "FOCUS-EVIDENCE_R1",
+          "FOCUS-EVIDENCE_R3"
+        ],
+        "retainedFactsWithProvenance": [
+          {
+            "regionId": "region_bg_sea",
+            "detailToken": "bg_sea_boats_waves_visible",
+            "humanDetail": "Sea waves and distant boats sharply resolved",
+            "sourceFrameId": "photo1_bg_sharp",
+            "laplacianEnergy": 475.35,
+            "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+          },
+          {
+            "regionId": "region_fg_can",
+            "detailToken": "fg_can_budweiser_lager_beer",
+            "humanDetail": "Foreground drink can readable as Budweiser Lager Beer",
+            "sourceFrameId": "photo2_can_sharp",
+            "laplacianEnergy": 223.68,
+            "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+          }
+        ],
+        "continuityAndCorrespondence": {
+          "sceneContinuity": "confirmed",
+          "correspondence": "confirmed",
+          "disclosureNote": "Disclosed assumption for this test case: frames treated as a static scene with confirmed foreground-can correspondence."
+        },
+        "summary": "Resolved region_fg_can=fg_can_budweiser_lager_beer from sharp frame photo2_can_sharp (Laplacian=223.68)."
+      },
+      "evaluatorSharpnessReference": {
+        "result": {
+          "targetRegionId": "region_fg_can",
+          "framesInspected": 2,
+          "readingsByFrame": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "focusAction": "focus_far",
+              "laplacianEnergy": 2.65,
+              "status": "blurred"
+            },
+            {
+              "frameId": "photo2_can_sharp",
+              "focusAction": "focus_near",
+              "laplacianEnergy": 223.68,
+              "status": "sharp"
+            }
+          ],
+          "selectedFrameId": "photo2_can_sharp",
+          "selectedFocusAction": "focus_near",
+          "note": "Simple sharpness reference inspects all available frames to pick maximum Laplacian energy; it does not predict focus choice before fetching or gate cross-frame evidence on continuity/correspondence."
+        }
+      },
+      "evaluatorCheck": {
+        "expectedInitialCategory": "UNCERTAIN-BLURRED",
+        "expectedFinalCategory": "RESOLVED-ECN-ACTIVE-FOCUS",
+        "matchedInitial": true,
+        "matchedFinal": true,
+        "humanExplanation": "Photo 1 has blurred foreground can (Laplacian < 40); Photo 2 sharpens it (> 40) and unlocks the readable label."
+      }
+    },
+    {
+      "caseId": "real2_cross_frame_combined_confirmed",
+      "title": "Case 2 (Real Pair) — Cross-Frame Evidence Combination (Continuity & Correspondence Confirmed)",
+      "sourceKind": "exposed-real-photos",
+      "purpose": "Starts with Photo 1 (sea sharp, can blurred) and asks a joint question spanning both planes; Photo 2 blurs the sea, yet ECN preserves Photo 1 sea evidence and combines it with Photo 2 can evidence.",
+      "episode": {
+        "caseId": "real2_cross_frame_combined_confirmed",
+        "questionText": "What is visible in the distant sea and what label is readable on the foreground can?",
+        "initialFrameId": "photo1_bg_sharp",
+        "initialCategory": "UNCERTAIN-PARTIAL-EVIDENCE",
+        "initialExtraction": {
+          "frameId": "photo1_bg_sharp",
+          "focusAction": "focus_far",
+          "readings": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_bg_sea",
+              "plane": "far",
+              "box": {
+                "x0": 0.04,
+                "y0": 0.54,
+                "x1": 0.42,
+                "y1": 0.7
+              },
+              "pixelWidth": 162,
+              "pixelHeight": 104,
+              "laplacianEnergy": 475.35,
+              "sharpThreshold": 40,
+              "status": "sharp"
+            },
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_fg_can",
+              "plane": "near",
+              "box": {
+                "x0": 0.56,
+                "y0": 0.28,
+                "x1": 0.78,
+                "y1": 0.72
+              },
+              "pixelWidth": 95,
+              "pixelHeight": 282,
+              "laplacianEnergy": 2.65,
+              "sharpThreshold": 40,
+              "status": "blurred"
+            },
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_fg_can_rear",
+              "plane": "near",
+              "box": {
+                "x0": 0.56,
+                "y0": 0.28,
+                "x1": 0.78,
+                "y1": 0.72
+              },
+              "pixelWidth": 95,
+              "pixelHeight": 282,
+              "laplacianEnergy": 2.65,
+              "sharpThreshold": 40,
+              "status": "blurred"
+            }
+          ],
+          "sharpFacts": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_bg_sea",
+              "detailToken": "bg_sea_boats_waves_visible",
+              "humanDetail": "Sea waves and distant boats sharply resolved",
+              "laplacianEnergy": 475.35,
+              "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+            }
+          ],
+          "blurredRegionIds": [
+            "region_fg_can"
+          ],
+          "occludedRegionIds": [
+            "region_fg_can_rear"
+          ]
+        },
+        "fetchSteps": [
+          {
+            "stepIndex": 1,
+            "focusAction": "focus_near",
+            "targetRegionId": "region_fg_can",
+            "fetchedFrameId": "photo2_can_sharp",
+            "selectedBy": "learned-ecn-rule",
+            "learnedRuleIds": [
+              "FOCUS-POLICY_R1"
+            ],
+            "targetSharpnessAfter": 223.68,
+            "targetStatusAfter": "sharp",
+            "newlyUnlockedFacts": [
+              "region_fg_can=fg_can_budweiser_lager_beer [photo2_can_sharp]"
+            ],
+            "preservedEarlierFrameFacts": [
+              "region_bg_sea=bg_sea_boats_waves_visible [photo1_bg_sharp]"
+            ]
+          }
+        ],
+        "additionalFramesFetched": 1,
+        "learnedRuleSelectedFirst": true,
+        "learnedRuleIdsUsed": [
+          "FOCUS-POLICY_R1"
+        ],
+        "finalCategory": "RESOLVED-COMBINED-TWO-FRAMES",
+        "finalEvidenceEcnStatus": "SOLVED-climbed",
+        "finalEvidenceRuleIds": [
+          "FOCUS-EVIDENCE_R1",
+          "FOCUS-EVIDENCE_R4"
+        ],
+        "retainedFactsWithProvenance": [
+          {
+            "regionId": "region_bg_sea",
+            "detailToken": "bg_sea_boats_waves_visible",
+            "humanDetail": "Sea waves and distant boats sharply resolved",
+            "sourceFrameId": "photo1_bg_sharp",
+            "laplacianEnergy": 475.35,
+            "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+          },
+          {
+            "regionId": "region_fg_can",
+            "detailToken": "fg_can_budweiser_lager_beer",
+            "humanDetail": "Foreground drink can readable as Budweiser Lager Beer",
+            "sourceFrameId": "photo2_can_sharp",
+            "laplacianEnergy": 223.68,
+            "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+          }
+        ],
+        "continuityAndCorrespondence": {
+          "sceneContinuity": "confirmed",
+          "correspondence": "confirmed",
+          "disclosureNote": "Disclosed assumption for this test case: frames treated as a static scene with confirmed foreground-can correspondence."
+        },
+        "summary": "Combined sharp evidence across two frames under confirmed continuity & correspondence: region_bg_sea=bg_sea_boats_waves_visible [photo1_bg_sharp] + region_fg_can=fg_can_budweiser_lager_beer [photo2_can_sharp]."
+      },
+      "evaluatorSharpnessReference": {
+        "result": {
+          "targetRegionId": "region_fg_can",
+          "framesInspected": 2,
+          "readingsByFrame": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "focusAction": "focus_far",
+              "laplacianEnergy": 2.65,
+              "status": "blurred"
+            },
+            {
+              "frameId": "photo2_can_sharp",
+              "focusAction": "focus_near",
+              "laplacianEnergy": 223.68,
+              "status": "sharp"
+            }
+          ],
+          "selectedFrameId": "photo2_can_sharp",
+          "selectedFocusAction": "focus_near",
+          "note": "Simple sharpness reference inspects all available frames to pick maximum Laplacian energy; it does not predict focus choice before fetching or gate cross-frame evidence on continuity/correspondence."
+        }
+      },
+      "evaluatorCheck": {
+        "expectedInitialCategory": "UNCERTAIN-PARTIAL-EVIDENCE",
+        "expectedFinalCategory": "RESOLVED-COMBINED-TWO-FRAMES",
+        "matchedInitial": true,
+        "matchedFinal": true,
+        "humanExplanation": "Retains sharp sea detail from Photo 1 despite bokeh in Photo 2, and combines with Photo 2 can detail under confirmed continuity & correspondence."
+      }
+    },
+    {
+      "caseId": "real3_cross_frame_uncertain_correspondence",
+      "title": "Case 3 (Real Pair) — Conditional Preservation: Uncertain Correspondence Blocks Combination",
+      "sourceKind": "exposed-real-photos",
+      "purpose": "Exact same photographs and joint question as Case 2, except cross-frame correspondence is marked uncertain; ECN retains each frame fact separately and refuses to assert a combined conclusion.",
+      "episode": {
+        "caseId": "real3_cross_frame_uncertain_correspondence",
+        "questionText": "What is visible in the distant sea and what label is readable on the foreground can?",
+        "initialFrameId": "photo1_bg_sharp",
+        "initialCategory": "UNCERTAIN-PARTIAL-EVIDENCE",
+        "initialExtraction": {
+          "frameId": "photo1_bg_sharp",
+          "focusAction": "focus_far",
+          "readings": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_bg_sea",
+              "plane": "far",
+              "box": {
+                "x0": 0.04,
+                "y0": 0.54,
+                "x1": 0.42,
+                "y1": 0.7
+              },
+              "pixelWidth": 162,
+              "pixelHeight": 104,
+              "laplacianEnergy": 475.35,
+              "sharpThreshold": 40,
+              "status": "sharp"
+            },
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_fg_can",
+              "plane": "near",
+              "box": {
+                "x0": 0.56,
+                "y0": 0.28,
+                "x1": 0.78,
+                "y1": 0.72
+              },
+              "pixelWidth": 95,
+              "pixelHeight": 282,
+              "laplacianEnergy": 2.65,
+              "sharpThreshold": 40,
+              "status": "blurred"
+            },
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_fg_can_rear",
+              "plane": "near",
+              "box": {
+                "x0": 0.56,
+                "y0": 0.28,
+                "x1": 0.78,
+                "y1": 0.72
+              },
+              "pixelWidth": 95,
+              "pixelHeight": 282,
+              "laplacianEnergy": 2.65,
+              "sharpThreshold": 40,
+              "status": "blurred"
+            }
+          ],
+          "sharpFacts": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_bg_sea",
+              "detailToken": "bg_sea_boats_waves_visible",
+              "humanDetail": "Sea waves and distant boats sharply resolved",
+              "laplacianEnergy": 475.35,
+              "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+            }
+          ],
+          "blurredRegionIds": [
+            "region_fg_can"
+          ],
+          "occludedRegionIds": [
+            "region_fg_can_rear"
+          ]
+        },
+        "fetchSteps": [
+          {
+            "stepIndex": 1,
+            "focusAction": "focus_near",
+            "targetRegionId": "region_fg_can",
+            "fetchedFrameId": "photo2_can_sharp",
+            "selectedBy": "learned-ecn-rule",
+            "learnedRuleIds": [
+              "FOCUS-POLICY_R1"
+            ],
+            "targetSharpnessAfter": 223.68,
+            "targetStatusAfter": "sharp",
+            "newlyUnlockedFacts": [
+              "region_fg_can=fg_can_budweiser_lager_beer [photo2_can_sharp]"
+            ],
+            "preservedEarlierFrameFacts": [
+              "region_bg_sea=bg_sea_boats_waves_visible [photo1_bg_sharp]"
+            ]
+          }
+        ],
+        "additionalFramesFetched": 1,
+        "learnedRuleSelectedFirst": true,
+        "learnedRuleIdsUsed": [
+          "FOCUS-POLICY_R1"
+        ],
+        "finalCategory": "UNCERTAIN-CORRESPONDENCE-UNRESOLVED",
+        "finalEvidenceEcnStatus": "UNSOLVED",
+        "finalEvidenceRuleIds": [],
+        "retainedFactsWithProvenance": [
+          {
+            "regionId": "region_bg_sea",
+            "detailToken": "bg_sea_boats_waves_visible",
+            "humanDetail": "Sea waves and distant boats sharply resolved",
+            "sourceFrameId": "photo1_bg_sharp",
+            "laplacianEnergy": 475.35,
+            "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+          },
+          {
+            "regionId": "region_fg_can",
+            "detailToken": "fg_can_budweiser_lager_beer",
+            "humanDetail": "Foreground drink can readable as Budweiser Lager Beer",
+            "sourceFrameId": "photo2_can_sharp",
+            "laplacianEnergy": 223.68,
+            "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+          }
+        ],
+        "continuityAndCorrespondence": {
+          "sceneContinuity": "confirmed",
+          "correspondence": "uncertain",
+          "disclosureNote": "Framing shifted between shots and no capture log proves cross-frame correspondence; combination must be withheld."
+        },
+        "summary": "Both regions were observed sharply in separate frames, but ECN refuses to combine them because sceneContinuity=confirmed and correspondence=uncertain."
+      },
+      "evaluatorSharpnessReference": {
+        "result": {
+          "targetRegionId": "region_fg_can",
+          "framesInspected": 2,
+          "readingsByFrame": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "focusAction": "focus_far",
+              "laplacianEnergy": 2.65,
+              "status": "blurred"
+            },
+            {
+              "frameId": "photo2_can_sharp",
+              "focusAction": "focus_near",
+              "laplacianEnergy": 223.68,
+              "status": "sharp"
+            }
+          ],
+          "selectedFrameId": "photo2_can_sharp",
+          "selectedFocusAction": "focus_near",
+          "note": "Simple sharpness reference inspects all available frames to pick maximum Laplacian energy; it does not predict focus choice before fetching or gate cross-frame evidence on continuity/correspondence."
+        }
+      },
+      "evaluatorCheck": {
+        "expectedInitialCategory": "UNCERTAIN-PARTIAL-EVIDENCE",
+        "expectedFinalCategory": "UNCERTAIN-CORRESPONDENCE-UNRESOLVED",
+        "matchedInitial": true,
+        "matchedFinal": true,
+        "humanExplanation": "Without confirmed correspondence, ef03_cross_frame_combine cannot fire; ECN withholds joint combination while preserving individual frame provenance."
+      }
+    },
+    {
+      "caseId": "real4_reverse_sea_detail_helps",
+      "title": "Case 4 (Real Pair) — Reverse Direction: Blurred Distant Sea Resolved by Requesting Far Focus",
+      "sourceKind": "exposed-real-photos",
+      "purpose": "Starts with Photo 2 (can sharp, sea/sun defocused bokeh) and asks about the distant sea; ECN selects focus_far via FOCUS-POLICY_R2 and fetches Photo 1.",
+      "episode": {
+        "caseId": "real4_reverse_sea_detail_helps",
+        "questionText": "What is visible in the distant sea?",
+        "initialFrameId": "photo2_can_sharp",
+        "initialCategory": "UNCERTAIN-BLURRED",
+        "initialExtraction": {
+          "frameId": "photo2_can_sharp",
+          "focusAction": "focus_near",
+          "readings": [
+            {
+              "frameId": "photo2_can_sharp",
+              "regionId": "region_bg_sea",
+              "plane": "far",
+              "box": {
+                "x0": 0.04,
+                "y0": 0.54,
+                "x1": 0.42,
+                "y1": 0.7
+              },
+              "pixelWidth": 162,
+              "pixelHeight": 104,
+              "laplacianEnergy": 1.48,
+              "sharpThreshold": 40,
+              "status": "blurred"
+            },
+            {
+              "frameId": "photo2_can_sharp",
+              "regionId": "region_fg_can",
+              "plane": "near",
+              "box": {
+                "x0": 0.56,
+                "y0": 0.28,
+                "x1": 0.78,
+                "y1": 0.72
+              },
+              "pixelWidth": 95,
+              "pixelHeight": 282,
+              "laplacianEnergy": 223.68,
+              "sharpThreshold": 40,
+              "status": "sharp"
+            },
+            {
+              "frameId": "photo2_can_sharp",
+              "regionId": "region_fg_can_rear",
+              "plane": "near",
+              "box": {
+                "x0": 0.56,
+                "y0": 0.28,
+                "x1": 0.78,
+                "y1": 0.72
+              },
+              "pixelWidth": 95,
+              "pixelHeight": 282,
+              "laplacianEnergy": 223.68,
+              "sharpThreshold": 40,
+              "status": "sharp"
+            }
+          ],
+          "sharpFacts": [
+            {
+              "frameId": "photo2_can_sharp",
+              "regionId": "region_fg_can",
+              "detailToken": "fg_can_budweiser_lager_beer",
+              "humanDetail": "Foreground drink can readable as Budweiser Lager Beer",
+              "laplacianEnergy": 223.68,
+              "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+            }
+          ],
+          "blurredRegionIds": [
+            "region_bg_sea"
+          ],
+          "occludedRegionIds": [
+            "region_fg_can_rear"
+          ]
+        },
+        "fetchSteps": [
+          {
+            "stepIndex": 1,
+            "focusAction": "focus_far",
+            "targetRegionId": "region_bg_sea",
+            "fetchedFrameId": "photo1_bg_sharp",
+            "selectedBy": "learned-ecn-rule",
+            "learnedRuleIds": [
+              "FOCUS-POLICY_R2"
+            ],
+            "targetSharpnessAfter": 475.35,
+            "targetStatusAfter": "sharp",
+            "newlyUnlockedFacts": [
+              "region_bg_sea=bg_sea_boats_waves_visible [photo1_bg_sharp]"
+            ],
+            "preservedEarlierFrameFacts": [
+              "region_fg_can=fg_can_budweiser_lager_beer [photo2_can_sharp]"
+            ]
+          }
+        ],
+        "additionalFramesFetched": 1,
+        "learnedRuleSelectedFirst": true,
+        "learnedRuleIdsUsed": [
+          "FOCUS-POLICY_R2"
+        ],
+        "finalCategory": "RESOLVED-ECN-ACTIVE-FOCUS",
+        "finalEvidenceEcnStatus": "SOLVED-composed",
+        "finalEvidenceRuleIds": [
+          "FOCUS-EVIDENCE_R1",
+          "FOCUS-EVIDENCE_R3"
+        ],
+        "retainedFactsWithProvenance": [
+          {
+            "regionId": "region_fg_can",
+            "detailToken": "fg_can_budweiser_lager_beer",
+            "humanDetail": "Foreground drink can readable as Budweiser Lager Beer",
+            "sourceFrameId": "photo2_can_sharp",
+            "laplacianEnergy": 223.68,
+            "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+          },
+          {
+            "regionId": "region_bg_sea",
+            "detailToken": "bg_sea_boats_waves_visible",
+            "humanDetail": "Sea waves and distant boats sharply resolved",
+            "sourceFrameId": "photo1_bg_sharp",
+            "laplacianEnergy": 475.35,
+            "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+          }
+        ],
+        "continuityAndCorrespondence": {
+          "sceneContinuity": "confirmed",
+          "correspondence": "confirmed",
+          "disclosureNote": "Disclosed assumption for this test case: frames treated as a static scene with confirmed foreground-can correspondence."
+        },
+        "summary": "Resolved region_bg_sea=bg_sea_boats_waves_visible from sharp frame photo1_bg_sharp (Laplacian=475.35)."
+      },
+      "evaluatorSharpnessReference": {
+        "result": {
+          "targetRegionId": "region_bg_sea",
+          "framesInspected": 2,
+          "readingsByFrame": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "focusAction": "focus_far",
+              "laplacianEnergy": 475.35,
+              "status": "sharp"
+            },
+            {
+              "frameId": "photo2_can_sharp",
+              "focusAction": "focus_near",
+              "laplacianEnergy": 1.48,
+              "status": "blurred"
+            }
+          ],
+          "selectedFrameId": "photo1_bg_sharp",
+          "selectedFocusAction": "focus_far",
+          "note": "Simple sharpness reference inspects all available frames to pick maximum Laplacian energy; it does not predict focus choice before fetching or gate cross-frame evidence on continuity/correspondence."
+        }
+      },
+      "evaluatorCheck": {
+        "expectedInitialCategory": "UNCERTAIN-BLURRED",
+        "expectedFinalCategory": "RESOLVED-ECN-ACTIVE-FOCUS",
+        "matchedInitial": true,
+        "matchedFinal": true,
+        "humanExplanation": "Photo 2 has blurred sea bokeh (< 40); Photo 1 sharpens the distant sea/boats (> 40)."
+      }
+    },
+    {
+      "caseId": "real5_occluded_rear_does_not_help",
+      "title": "Case 5 (Real Pair) — Extra Focus Observation Does Not Help (Physically Occluded Surface)",
+      "sourceKind": "exposed-real-photos",
+      "purpose": "Asks about the hidden rear face of the foreground can; refocusing between Photo 1 and Photo 2 cannot reveal an occluded surface, so ECN stays OPEN with 0 wasted fetches.",
+      "episode": {
+        "caseId": "real5_occluded_rear_does_not_help",
+        "questionText": "What is printed on the hidden rear face of the foreground can?",
+        "initialFrameId": "photo1_bg_sharp",
+        "initialCategory": "OPEN-UNOBSERVABLE-OCCLUDED",
+        "initialExtraction": {
+          "frameId": "photo1_bg_sharp",
+          "focusAction": "focus_far",
+          "readings": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_bg_sea",
+              "plane": "far",
+              "box": {
+                "x0": 0.04,
+                "y0": 0.54,
+                "x1": 0.42,
+                "y1": 0.7
+              },
+              "pixelWidth": 162,
+              "pixelHeight": 104,
+              "laplacianEnergy": 475.35,
+              "sharpThreshold": 40,
+              "status": "sharp"
+            },
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_fg_can",
+              "plane": "near",
+              "box": {
+                "x0": 0.56,
+                "y0": 0.28,
+                "x1": 0.78,
+                "y1": 0.72
+              },
+              "pixelWidth": 95,
+              "pixelHeight": 282,
+              "laplacianEnergy": 2.65,
+              "sharpThreshold": 40,
+              "status": "blurred"
+            },
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_fg_can_rear",
+              "plane": "near",
+              "box": {
+                "x0": 0.56,
+                "y0": 0.28,
+                "x1": 0.78,
+                "y1": 0.72
+              },
+              "pixelWidth": 95,
+              "pixelHeight": 282,
+              "laplacianEnergy": 2.65,
+              "sharpThreshold": 40,
+              "status": "blurred"
+            }
+          ],
+          "sharpFacts": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "regionId": "region_bg_sea",
+              "detailToken": "bg_sea_boats_waves_visible",
+              "humanDetail": "Sea waves and distant boats sharply resolved",
+              "laplacianEnergy": 475.35,
+              "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+            }
+          ],
+          "blurredRegionIds": [
+            "region_fg_can"
+          ],
+          "occludedRegionIds": [
+            "region_fg_can_rear"
+          ]
+        },
+        "fetchSteps": [],
+        "additionalFramesFetched": 0,
+        "learnedRuleSelectedFirst": false,
+        "learnedRuleIdsUsed": [],
+        "finalCategory": "OPEN-UNOBSERVABLE-OCCLUDED",
+        "finalEvidenceEcnStatus": "UNSOLVED",
+        "finalEvidenceRuleIds": [],
+        "retainedFactsWithProvenance": [
+          {
+            "regionId": "region_bg_sea",
+            "detailToken": "bg_sea_boats_waves_visible",
+            "humanDetail": "Sea waves and distant boats sharply resolved",
+            "sourceFrameId": "photo1_bg_sharp",
+            "laplacianEnergy": 475.35,
+            "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+          }
+        ],
+        "continuityAndCorrespondence": {
+          "sceneContinuity": "confirmed",
+          "correspondence": "confirmed",
+          "disclosureNote": "Disclosed assumption for this test case: frames treated as a static scene with confirmed foreground-can correspondence."
+        },
+        "summary": "Target region region_fg_can_rear is physically occluded from this camera viewpoint; changing focus plane cannot reveal it."
+      },
+      "evaluatorSharpnessReference": {
+        "result": {
+          "targetRegionId": "region_fg_can_rear",
+          "framesInspected": 2,
+          "readingsByFrame": [
+            {
+              "frameId": "photo1_bg_sharp",
+              "focusAction": "focus_far",
+              "laplacianEnergy": 2.65,
+              "status": "blurred"
+            },
+            {
+              "frameId": "photo2_can_sharp",
+              "focusAction": "focus_near",
+              "laplacianEnergy": 223.68,
+              "status": "sharp"
+            }
+          ],
+          "selectedFrameId": "photo2_can_sharp",
+          "selectedFocusAction": "focus_near",
+          "note": "Simple sharpness reference inspects all available frames to pick maximum Laplacian energy; it does not predict focus choice before fetching or gate cross-frame evidence on continuity/correspondence."
+        }
+      },
+      "evaluatorCheck": {
+        "expectedInitialCategory": "OPEN-UNOBSERVABLE-OCCLUDED",
+        "expectedFinalCategory": "OPEN-UNOBSERVABLE-OCCLUDED",
+        "matchedInitial": true,
+        "matchedFinal": true,
+        "humanExplanation": "Refocusing reveals visible blurred detail but cannot reveal a physically occluded rear surface; 0 extra frames fetched."
+      }
+    },
+    {
+      "caseId": "synth6_rendered_two_plane_combined",
+      "title": "Case 6 (Synthetic Control) — Deterministic Rendered Two-Plane Active Focus & Combination",
+      "sourceKind": "synthetic-rendered-pngs",
+      "purpose": "Purely rendered two-plane PNG pair with real multi-pass box blur; confirms active focus selection and cross-frame combination independently of the real photographs.",
+      "episode": {
+        "caseId": "synth6_rendered_two_plane_combined",
+        "questionText": "What patterns are visible on both the far panel and the near panel?",
+        "initialFrameId": "synth_frame_far",
+        "initialCategory": "UNCERTAIN-PARTIAL-EVIDENCE",
+        "initialExtraction": {
+          "frameId": "synth_frame_far",
+          "focusAction": "focus_far",
+          "readings": [
+            {
+              "frameId": "synth_frame_far",
+              "regionId": "synth_far_panel",
+              "plane": "far",
+              "box": {
+                "x0": 0.1,
+                "y0": 0.28,
+                "x1": 0.4,
+                "y1": 0.72
+              },
+              "pixelWidth": 73,
+              "pixelHeight": 72,
+              "laplacianEnergy": 53720.77,
+              "sharpThreshold": 40,
+              "status": "sharp"
+            },
+            {
+              "frameId": "synth_frame_far",
+              "regionId": "synth_near_panel",
+              "plane": "near",
+              "box": {
+                "x0": 0.6,
+                "y0": 0.22,
+                "x1": 0.88,
+                "y1": 0.78
+              },
+              "pixelWidth": 68,
+              "pixelHeight": 90,
+              "laplacianEnergy": 0.91,
+              "sharpThreshold": 40,
+              "status": "blurred"
+            }
+          ],
+          "sharpFacts": [
+            {
+              "frameId": "synth_frame_far",
+              "regionId": "synth_far_panel",
+              "detailToken": "synth_far_panel_pattern_verified",
+              "humanDetail": "Far plane pattern clearly resolved",
+              "laplacianEnergy": 53720.77,
+              "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+            }
+          ],
+          "blurredRegionIds": [
+            "synth_near_panel"
+          ],
+          "occludedRegionIds": []
+        },
+        "fetchSteps": [
+          {
+            "stepIndex": 1,
+            "focusAction": "focus_near",
+            "targetRegionId": "synth_near_panel",
+            "fetchedFrameId": "synth_frame_near",
+            "selectedBy": "learned-ecn-rule",
+            "learnedRuleIds": [
+              "FOCUS-POLICY_R1"
+            ],
+            "targetSharpnessAfter": 31846.19,
+            "targetStatusAfter": "sharp",
+            "newlyUnlockedFacts": [
+              "synth_near_panel=synth_near_panel_label_verified [synth_frame_near]"
+            ],
+            "preservedEarlierFrameFacts": [
+              "synth_far_panel=synth_far_panel_pattern_verified [synth_frame_far]"
+            ]
+          }
+        ],
+        "additionalFramesFetched": 1,
+        "learnedRuleSelectedFirst": true,
+        "learnedRuleIdsUsed": [
+          "FOCUS-POLICY_R1"
+        ],
+        "finalCategory": "RESOLVED-COMBINED-TWO-FRAMES",
+        "finalEvidenceEcnStatus": "SOLVED-climbed",
+        "finalEvidenceRuleIds": [
+          "FOCUS-EVIDENCE_R1",
+          "FOCUS-EVIDENCE_R4"
+        ],
+        "retainedFactsWithProvenance": [
+          {
+            "regionId": "synth_far_panel",
+            "detailToken": "synth_far_panel_pattern_verified",
+            "humanDetail": "Far plane pattern clearly resolved",
+            "sourceFrameId": "synth_frame_far",
+            "laplacianEnergy": 53720.77,
+            "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+          },
+          {
+            "regionId": "synth_near_panel",
+            "detailToken": "synth_near_panel_label_verified",
+            "humanDetail": "Near plane label clearly resolved",
+            "sourceFrameId": "synth_frame_near",
+            "laplacianEnergy": 31846.19,
+            "sourceDisclosure": "supplied-scaffolding-gated-by-pixel-sharpness"
+          }
+        ],
+        "continuityAndCorrespondence": {
+          "sceneContinuity": "confirmed",
+          "correspondence": "confirmed",
+          "disclosureNote": "Synthetic rendered calibration pair from identical static scene."
+        },
+        "summary": "Combined sharp evidence across two frames under confirmed continuity & correspondence: synth_far_panel=synth_far_panel_pattern_verified [synth_frame_far] + synth_near_panel=synth_near_panel_label_verified [synth_frame_near]."
+      },
+      "evaluatorSharpnessReference": {
+        "result": {
+          "targetRegionId": "synth_near_panel",
+          "framesInspected": 2,
+          "readingsByFrame": [
+            {
+              "frameId": "synth_frame_far",
+              "focusAction": "focus_far",
+              "laplacianEnergy": 0.91,
+              "status": "blurred"
+            },
+            {
+              "frameId": "synth_frame_near",
+              "focusAction": "focus_near",
+              "laplacianEnergy": 31846.19,
+              "status": "sharp"
+            }
+          ],
+          "selectedFrameId": "synth_frame_near",
+          "selectedFocusAction": "focus_near",
+          "note": "Simple sharpness reference inspects all available frames to pick maximum Laplacian energy; it does not predict focus choice before fetching or gate cross-frame evidence on continuity/correspondence."
+        }
+      },
+      "evaluatorCheck": {
+        "expectedInitialCategory": "UNCERTAIN-PARTIAL-EVIDENCE",
+        "expectedFinalCategory": "RESOLVED-COMBINED-TWO-FRAMES",
+        "matchedInitial": true,
+        "matchedFinal": true,
+        "humanExplanation": "Synthetic far-sharp frame + learned focus_near fetch combine both panels cleanly."
+      }
+    }
+  ],
+  "singleRuleAblation": {
+    "ablatedRuleId": "FOCUS-POLICY_R1",
+    "practicedSelectedByRule": {
+      "real1_can_label_helps": true,
+      "real2_cross_frame_combined_confirmed": true,
+      "real4_reverse_sea_detail_helps": true,
+      "synth6_rendered_two_plane_combined": true
+    },
+    "ablatedSelectedByRule": {
+      "real1_can_label_helps": false,
+      "real2_cross_frame_combined_confirmed": false,
+      "real4_reverse_sea_detail_helps": true,
+      "synth6_rendered_two_plane_combined": false
+    },
+    "restoredSelectedByRule": {
+      "real1_can_label_helps": true,
+      "real2_cross_frame_combined_confirmed": true,
+      "real4_reverse_sea_detail_helps": true,
+      "synth6_rendered_two_plane_combined": true
+    },
+    "nearCasesDroppedRuleOnAblation": true,
+    "farCasePreservedOnAblation": true,
+    "restoredMatchesPracticed": true
+  },
+  "allEvaluatorChecksMatched": true
+}

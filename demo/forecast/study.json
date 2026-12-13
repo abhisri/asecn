@@ -1,0 +1,5877 @@
+{
+  "groups": [
+    [
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ]
+    ],
+    [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    [
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ]
+    ],
+    [
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ]
+  ],
+  "full": {
+    "trainingExamples": [
+      {
+        "id": "0000",
+        "observation": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "0001",
+        "observation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "0010",
+        "observation": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "0011",
+        "observation": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "0100",
+        "observation": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "0101",
+        "observation": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "0110",
+        "observation": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "0111",
+        "observation": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "1000",
+        "observation": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "1001",
+        "observation": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "1010",
+        "observation": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "1011",
+        "observation": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "1100",
+        "observation": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "1101",
+        "observation": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "1110",
+        "observation": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "1111",
+        "observation": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "query": null,
+        "expected": true
+      }
+    ],
+    "fit": {
+      "lessonId": "association",
+      "status": "ACQUIRED",
+      "procedure": {
+        "id": "PAIRWISE_1",
+        "name": "cooccur",
+        "domainId": "cooccurrence",
+        "primitiveFloorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "returnType": "bool",
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        },
+        "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+        "astSize": 11,
+        "dependencyIds": [],
+        "status": "empirical-pass",
+        "validationScope": {
+          "kind": "finite-empirical-examples",
+          "lessonId": "association",
+          "passedExamples": 16,
+          "totalExamples": 16,
+          "notes": "Empirically verified on 16/16 finite teaching examples; not a universal proof."
+        },
+        "lifecycleState": "active",
+        "acquisitionMeta": {
+          "method": "synthesized",
+          "candidatesEvaluated": 378,
+          "candidateExecutionsUsed": 6048,
+          "preprocessingExecutionsUsed": 0,
+          "executionsUsed": 6048,
+          "elapsedMs": 9,
+          "failureCluesUsed": [],
+          "alternativeValidCount": 3,
+          "alternativePrettyBodies": [
+            "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "eq_bool(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+            "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))"
+          ]
+        },
+        "observedFailures": []
+      },
+      "alternatives": [
+        {
+          "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+          "astSize": 11,
+          "dependencies": [],
+          "totalSteps": 176
+        },
+        {
+          "prettyBody": "eq_bool(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+          "astSize": 11,
+          "dependencies": [],
+          "totalSteps": 176
+        },
+        {
+          "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+          "astSize": 11,
+          "dependencies": [],
+          "totalSteps": 176
+        }
+      ],
+      "candidatesEvaluated": 378,
+      "candidateExecutionsUsed": 6048,
+      "preprocessingExecutionsUsed": 0,
+      "executionsUsed": 6048,
+      "deduplicatedSubexprs": 0,
+      "elapsedMs": 9,
+      "failureCluesUsed": [],
+      "diagnosis": "Synthesized PAIRWISE_1 (16/16 training examples, astSize=11, deps=[], alternatives=3, execs=6048+0=6048).",
+      "topFailedCandidates": [
+        {
+          "prettyBody": "and(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+          "avgScore": 0.75,
+          "passedCount": 12,
+          "failureTags": [],
+          "worstFailureSummary": ""
+        },
+        {
+          "prettyBody": "and(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+          "avgScore": 0.75,
+          "passedCount": 12,
+          "failureTags": [],
+          "worstFailureSummary": ""
+        },
+        {
+          "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+          "avgScore": 0.75,
+          "passedCount": 12,
+          "failureTags": [],
+          "worstFailureSummary": ""
+        },
+        {
+          "prettyBody": "or(lt(field0(p), field1(p)), eq(field2(p), field3(p)))",
+          "avgScore": 0.625,
+          "passedCount": 10,
+          "failureTags": [],
+          "worstFailureSummary": ""
+        }
+      ]
+    },
+    "model": {
+      "domainId": "cooccurrence",
+      "floorVersion": "two-bits-1",
+      "params": [
+        {
+          "name": "p",
+          "type": "pair"
+        }
+      ],
+      "body": {
+        "kind": "prim",
+        "op": "eq_bool",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "eq",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "field0",
+                "args": [
+                  {
+                    "kind": "param",
+                    "name": "p",
+                    "type": "pair"
+                  }
+                ],
+                "type": "num"
+              },
+              {
+                "kind": "prim",
+                "op": "field1",
+                "args": [
+                  {
+                    "kind": "param",
+                    "name": "p",
+                    "type": "pair"
+                  }
+                ],
+                "type": "num"
+              }
+            ],
+            "type": "bool"
+          },
+          {
+            "kind": "prim",
+            "op": "eq",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "field2",
+                "args": [
+                  {
+                    "kind": "param",
+                    "name": "p",
+                    "type": "pair"
+                  }
+                ],
+                "type": "num"
+              },
+              {
+                "kind": "prim",
+                "op": "field3",
+                "args": [
+                  {
+                    "kind": "param",
+                    "name": "p",
+                    "type": "pair"
+                  }
+                ],
+                "type": "num"
+              }
+            ],
+            "type": "bool"
+          }
+        ],
+        "type": "bool"
+      }
+    }
+  },
+  "folds": [
+    {
+      "id": "00/00",
+      "trainingExamples": [
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "ACQUIRED",
+        "procedure": {
+          "id": "PAIRWISE_1",
+          "name": "cooccur",
+          "domainId": "cooccurrence",
+          "primitiveFloorVersion": "two-bits-1",
+          "params": [
+            {
+              "name": "p",
+              "type": "pair"
+            }
+          ],
+          "returnType": "bool",
+          "body": {
+            "kind": "prim",
+            "op": "eq_bool",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field0",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field3",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field1",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field2",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+          "astSize": 11,
+          "dependencyIds": [],
+          "status": "empirical-pass",
+          "validationScope": {
+            "kind": "finite-empirical-examples",
+            "lessonId": "association",
+            "passedExamples": 15,
+            "totalExamples": 15,
+            "notes": "Empirically verified on 15/15 finite teaching examples; not a universal proof."
+          },
+          "lifecycleState": "active",
+          "acquisitionMeta": {
+            "method": "synthesized",
+            "candidatesEvaluated": 378,
+            "candidateExecutionsUsed": 5670,
+            "preprocessingExecutionsUsed": 0,
+            "executionsUsed": 5670,
+            "elapsedMs": 5,
+            "failureCluesUsed": [],
+            "alternativeValidCount": 1,
+            "alternativePrettyBodies": [
+              "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))"
+            ]
+          },
+          "observedFailures": []
+        },
+        "alternatives": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 165
+          }
+        ],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 5670,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 5670,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 5,
+        "failureCluesUsed": [],
+        "diagnosis": "Synthesized PAIRWISE_1 (15/15 training examples, astSize=11, deps=[], alternatives=1, execs=5670+0=5670).",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.7333,
+            "passedCount": 11,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(lt(field0(p), field1(p)), lt(field2(p), field3(p)))",
+            "avgScore": 0.6,
+            "passedCount": 9,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(lt(field0(p), field1(p)), gt(field2(p), field3(p)))",
+            "avgScore": 0.6,
+            "passedCount": 9,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(gt(field0(p), field1(p)), lt(field2(p), field3(p)))",
+            "avgScore": 0.6,
+            "passedCount": 9,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      },
+      "model": {
+        "domainId": "cooccurrence",
+        "floorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "id": "00/01",
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "ACQUIRED",
+        "procedure": {
+          "id": "PAIRWISE_1",
+          "name": "cooccur",
+          "domainId": "cooccurrence",
+          "primitiveFloorVersion": "two-bits-1",
+          "params": [
+            {
+              "name": "p",
+              "type": "pair"
+            }
+          ],
+          "returnType": "bool",
+          "body": {
+            "kind": "prim",
+            "op": "eq_bool",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field0",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field1",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field2",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field3",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+          "astSize": 11,
+          "dependencyIds": [],
+          "status": "empirical-pass",
+          "validationScope": {
+            "kind": "finite-empirical-examples",
+            "lessonId": "association",
+            "passedExamples": 14,
+            "totalExamples": 14,
+            "notes": "Empirically verified on 14/14 finite teaching examples; not a universal proof."
+          },
+          "lifecycleState": "active",
+          "acquisitionMeta": {
+            "method": "synthesized",
+            "candidatesEvaluated": 378,
+            "candidateExecutionsUsed": 5292,
+            "preprocessingExecutionsUsed": 0,
+            "executionsUsed": 5292,
+            "elapsedMs": 5,
+            "failureCluesUsed": [],
+            "alternativeValidCount": 2,
+            "alternativePrettyBodies": [
+              "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+              "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))"
+            ]
+          },
+          "observedFailures": []
+        },
+        "alternatives": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          },
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          }
+        ],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 5292,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 5292,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 5,
+        "failureCluesUsed": [],
+        "diagnosis": "Synthesized PAIRWISE_1 (14/14 training examples, astSize=11, deps=[], alternatives=2, execs=5292+0=5292).",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "or(eq(field0(p), field2(p)), lt(field1(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "or(eq(field0(p), field2(p)), gt(field1(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      },
+      "model": {
+        "domainId": "cooccurrence",
+        "floorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "id": "00/10",
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "ACQUIRED",
+        "procedure": {
+          "id": "PAIRWISE_1",
+          "name": "cooccur",
+          "domainId": "cooccurrence",
+          "primitiveFloorVersion": "two-bits-1",
+          "params": [
+            {
+              "name": "p",
+              "type": "pair"
+            }
+          ],
+          "returnType": "bool",
+          "body": {
+            "kind": "prim",
+            "op": "eq_bool",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field0",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field1",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field2",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field3",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+          "astSize": 11,
+          "dependencyIds": [],
+          "status": "empirical-pass",
+          "validationScope": {
+            "kind": "finite-empirical-examples",
+            "lessonId": "association",
+            "passedExamples": 14,
+            "totalExamples": 14,
+            "notes": "Empirically verified on 14/14 finite teaching examples; not a universal proof."
+          },
+          "lifecycleState": "active",
+          "acquisitionMeta": {
+            "method": "synthesized",
+            "candidatesEvaluated": 378,
+            "candidateExecutionsUsed": 5292,
+            "preprocessingExecutionsUsed": 0,
+            "executionsUsed": 5292,
+            "elapsedMs": 4,
+            "failureCluesUsed": [],
+            "alternativeValidCount": 3,
+            "alternativePrettyBodies": [
+              "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+              "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+              "eq_bool(eq(field1(p), field3(p)), eq(field0(p), field2(p)))"
+            ]
+          },
+          "observedFailures": []
+        },
+        "alternatives": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          },
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          },
+          {
+            "prettyBody": "eq_bool(eq(field1(p), field3(p)), eq(field0(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          }
+        ],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 5292,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 5292,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 4,
+        "failureCluesUsed": [],
+        "diagnosis": "Synthesized PAIRWISE_1 (14/14 training examples, astSize=11, deps=[], alternatives=3, execs=5292+0=5292).",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(eq(field1(p), field3(p)), eq(field0(p), field2(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "or(eq(field1(p), field3(p)), lt(field0(p), field2(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      },
+      "model": {
+        "domainId": "cooccurrence",
+        "floorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "id": "00/11",
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "ACQUIRED",
+        "procedure": {
+          "id": "PAIRWISE_1",
+          "name": "cooccur",
+          "domainId": "cooccurrence",
+          "primitiveFloorVersion": "two-bits-1",
+          "params": [
+            {
+              "name": "p",
+              "type": "pair"
+            }
+          ],
+          "returnType": "bool",
+          "body": {
+            "kind": "prim",
+            "op": "eq_bool",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field0",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field2",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field1",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field3",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "prettyBody": "eq_bool(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+          "astSize": 11,
+          "dependencyIds": [],
+          "status": "empirical-pass",
+          "validationScope": {
+            "kind": "finite-empirical-examples",
+            "lessonId": "association",
+            "passedExamples": 14,
+            "totalExamples": 14,
+            "notes": "Empirically verified on 14/14 finite teaching examples; not a universal proof."
+          },
+          "lifecycleState": "active",
+          "acquisitionMeta": {
+            "method": "synthesized",
+            "candidatesEvaluated": 378,
+            "candidateExecutionsUsed": 5292,
+            "preprocessingExecutionsUsed": 0,
+            "executionsUsed": 5292,
+            "elapsedMs": 4,
+            "failureCluesUsed": [],
+            "alternativeValidCount": 2,
+            "alternativePrettyBodies": [
+              "eq_bool(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+              "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))"
+            ]
+          },
+          "observedFailures": []
+        },
+        "alternatives": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          },
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          }
+        ],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 5292,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 5292,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 4,
+        "failureCluesUsed": [],
+        "diagnosis": "Synthesized PAIRWISE_1 (14/14 training examples, astSize=11, deps=[], alternatives=2, execs=5292+0=5292).",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+            "avgScore": 0.8571,
+            "passedCount": 12,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.8571,
+            "passedCount": 12,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "eq_bool(lt(field0(p), field2(p)), gt(field1(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "eq_bool(gt(field0(p), field2(p)), lt(field1(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      },
+      "model": {
+        "domainId": "cooccurrence",
+        "floorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "id": "01/01",
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "ACQUIRED",
+        "procedure": {
+          "id": "PAIRWISE_1",
+          "name": "cooccur",
+          "domainId": "cooccurrence",
+          "primitiveFloorVersion": "two-bits-1",
+          "params": [
+            {
+              "name": "p",
+              "type": "pair"
+            }
+          ],
+          "returnType": "bool",
+          "body": {
+            "kind": "prim",
+            "op": "eq_bool",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field0",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field1",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field2",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field3",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+          "astSize": 11,
+          "dependencyIds": [],
+          "status": "empirical-pass",
+          "validationScope": {
+            "kind": "finite-empirical-examples",
+            "lessonId": "association",
+            "passedExamples": 15,
+            "totalExamples": 15,
+            "notes": "Empirically verified on 15/15 finite teaching examples; not a universal proof."
+          },
+          "lifecycleState": "active",
+          "acquisitionMeta": {
+            "method": "synthesized",
+            "candidatesEvaluated": 378,
+            "candidateExecutionsUsed": 5670,
+            "preprocessingExecutionsUsed": 0,
+            "executionsUsed": 5670,
+            "elapsedMs": 4,
+            "failureCluesUsed": [],
+            "alternativeValidCount": 2,
+            "alternativePrettyBodies": [
+              "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+              "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))"
+            ]
+          },
+          "observedFailures": []
+        },
+        "alternatives": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 165
+          },
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 165
+          }
+        ],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 5670,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 5670,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 4,
+        "failureCluesUsed": [],
+        "diagnosis": "Synthesized PAIRWISE_1 (15/15 training examples, astSize=11, deps=[], alternatives=2, execs=5670+0=5670).",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.8,
+            "passedCount": 12,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.8,
+            "passedCount": 12,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "or(eq(field0(p), field1(p)), gt(field2(p), field3(p)))",
+            "avgScore": 0.6667,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "or(gt(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.6667,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      },
+      "model": {
+        "domainId": "cooccurrence",
+        "floorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "id": "01/10",
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "ACQUIRED",
+        "procedure": {
+          "id": "PAIRWISE_1",
+          "name": "cooccur",
+          "domainId": "cooccurrence",
+          "primitiveFloorVersion": "two-bits-1",
+          "params": [
+            {
+              "name": "p",
+              "type": "pair"
+            }
+          ],
+          "returnType": "bool",
+          "body": {
+            "kind": "prim",
+            "op": "eq_bool",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field0",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field1",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field2",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field3",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+          "astSize": 11,
+          "dependencyIds": [],
+          "status": "empirical-pass",
+          "validationScope": {
+            "kind": "finite-empirical-examples",
+            "lessonId": "association",
+            "passedExamples": 14,
+            "totalExamples": 14,
+            "notes": "Empirically verified on 14/14 finite teaching examples; not a universal proof."
+          },
+          "lifecycleState": "active",
+          "acquisitionMeta": {
+            "method": "synthesized",
+            "candidatesEvaluated": 378,
+            "candidateExecutionsUsed": 5292,
+            "preprocessingExecutionsUsed": 0,
+            "executionsUsed": 5292,
+            "elapsedMs": 4,
+            "failureCluesUsed": [],
+            "alternativeValidCount": 2,
+            "alternativePrettyBodies": [
+              "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+              "eq_bool(eq(field0(p), field2(p)), eq(field1(p), field3(p)))"
+            ]
+          },
+          "observedFailures": []
+        },
+        "alternatives": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          },
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          }
+        ],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 5292,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 5292,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 4,
+        "failureCluesUsed": [],
+        "diagnosis": "Synthesized PAIRWISE_1 (14/14 training examples, astSize=11, deps=[], alternatives=2, execs=5292+0=5292).",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.8571,
+            "passedCount": 12,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+            "avgScore": 0.8571,
+            "passedCount": 12,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "eq_bool(lt(field0(p), field1(p)), lt(field2(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "eq_bool(gt(field0(p), field1(p)), gt(field2(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      },
+      "model": {
+        "domainId": "cooccurrence",
+        "floorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "id": "01/11",
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "ACQUIRED",
+        "procedure": {
+          "id": "PAIRWISE_1",
+          "name": "cooccur",
+          "domainId": "cooccurrence",
+          "primitiveFloorVersion": "two-bits-1",
+          "params": [
+            {
+              "name": "p",
+              "type": "pair"
+            }
+          ],
+          "returnType": "bool",
+          "body": {
+            "kind": "prim",
+            "op": "eq_bool",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field0",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field1",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field2",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field3",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+          "astSize": 11,
+          "dependencyIds": [],
+          "status": "empirical-pass",
+          "validationScope": {
+            "kind": "finite-empirical-examples",
+            "lessonId": "association",
+            "passedExamples": 14,
+            "totalExamples": 14,
+            "notes": "Empirically verified on 14/14 finite teaching examples; not a universal proof."
+          },
+          "lifecycleState": "active",
+          "acquisitionMeta": {
+            "method": "synthesized",
+            "candidatesEvaluated": 378,
+            "candidateExecutionsUsed": 5292,
+            "preprocessingExecutionsUsed": 0,
+            "executionsUsed": 5292,
+            "elapsedMs": 4,
+            "failureCluesUsed": [],
+            "alternativeValidCount": 3,
+            "alternativePrettyBodies": [
+              "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+              "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+              "eq_bool(eq(field1(p), field3(p)), eq(field0(p), field2(p)))"
+            ]
+          },
+          "observedFailures": []
+        },
+        "alternatives": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          },
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          },
+          {
+            "prettyBody": "eq_bool(eq(field1(p), field3(p)), eq(field0(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          }
+        ],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 5292,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 5292,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 4,
+        "failureCluesUsed": [],
+        "diagnosis": "Synthesized PAIRWISE_1 (14/14 training examples, astSize=11, deps=[], alternatives=3, execs=5292+0=5292).",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(eq(field1(p), field3(p)), eq(field0(p), field2(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "or(eq(field1(p), field3(p)), lt(field0(p), field2(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      },
+      "model": {
+        "domainId": "cooccurrence",
+        "floorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "id": "10/10",
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "ACQUIRED",
+        "procedure": {
+          "id": "PAIRWISE_1",
+          "name": "cooccur",
+          "domainId": "cooccurrence",
+          "primitiveFloorVersion": "two-bits-1",
+          "params": [
+            {
+              "name": "p",
+              "type": "pair"
+            }
+          ],
+          "returnType": "bool",
+          "body": {
+            "kind": "prim",
+            "op": "eq_bool",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field0",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field1",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field2",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field3",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+          "astSize": 11,
+          "dependencyIds": [],
+          "status": "empirical-pass",
+          "validationScope": {
+            "kind": "finite-empirical-examples",
+            "lessonId": "association",
+            "passedExamples": 15,
+            "totalExamples": 15,
+            "notes": "Empirically verified on 15/15 finite teaching examples; not a universal proof."
+          },
+          "lifecycleState": "active",
+          "acquisitionMeta": {
+            "method": "synthesized",
+            "candidatesEvaluated": 378,
+            "candidateExecutionsUsed": 5670,
+            "preprocessingExecutionsUsed": 0,
+            "executionsUsed": 5670,
+            "elapsedMs": 5,
+            "failureCluesUsed": [],
+            "alternativeValidCount": 2,
+            "alternativePrettyBodies": [
+              "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+              "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))"
+            ]
+          },
+          "observedFailures": []
+        },
+        "alternatives": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 165
+          },
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 165
+          }
+        ],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 5670,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 5670,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 5,
+        "failureCluesUsed": [],
+        "diagnosis": "Synthesized PAIRWISE_1 (15/15 training examples, astSize=11, deps=[], alternatives=2, execs=5670+0=5670).",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.8,
+            "passedCount": 12,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.8,
+            "passedCount": 12,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "or(eq(field0(p), field1(p)), lt(field2(p), field3(p)))",
+            "avgScore": 0.6667,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "or(lt(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.6667,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      },
+      "model": {
+        "domainId": "cooccurrence",
+        "floorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "id": "10/11",
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "ACQUIRED",
+        "procedure": {
+          "id": "PAIRWISE_1",
+          "name": "cooccur",
+          "domainId": "cooccurrence",
+          "primitiveFloorVersion": "two-bits-1",
+          "params": [
+            {
+              "name": "p",
+              "type": "pair"
+            }
+          ],
+          "returnType": "bool",
+          "body": {
+            "kind": "prim",
+            "op": "eq_bool",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field0",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field1",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field2",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field3",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+          "astSize": 11,
+          "dependencyIds": [],
+          "status": "empirical-pass",
+          "validationScope": {
+            "kind": "finite-empirical-examples",
+            "lessonId": "association",
+            "passedExamples": 14,
+            "totalExamples": 14,
+            "notes": "Empirically verified on 14/14 finite teaching examples; not a universal proof."
+          },
+          "lifecycleState": "active",
+          "acquisitionMeta": {
+            "method": "synthesized",
+            "candidatesEvaluated": 378,
+            "candidateExecutionsUsed": 5292,
+            "preprocessingExecutionsUsed": 0,
+            "executionsUsed": 5292,
+            "elapsedMs": 4,
+            "failureCluesUsed": [],
+            "alternativeValidCount": 2,
+            "alternativePrettyBodies": [
+              "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+              "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))"
+            ]
+          },
+          "observedFailures": []
+        },
+        "alternatives": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          },
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 154
+          }
+        ],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 5292,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 5292,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 4,
+        "failureCluesUsed": [],
+        "diagnosis": "Synthesized PAIRWISE_1 (14/14 training examples, astSize=11, deps=[], alternatives=2, execs=5292+0=5292).",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "or(eq(field0(p), field2(p)), lt(field1(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "or(eq(field0(p), field2(p)), gt(field1(p), field3(p)))",
+            "avgScore": 0.7143,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      },
+      "model": {
+        "domainId": "cooccurrence",
+        "floorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "id": "11/11",
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "ACQUIRED",
+        "procedure": {
+          "id": "PAIRWISE_1",
+          "name": "cooccur",
+          "domainId": "cooccurrence",
+          "primitiveFloorVersion": "two-bits-1",
+          "params": [
+            {
+              "name": "p",
+              "type": "pair"
+            }
+          ],
+          "returnType": "bool",
+          "body": {
+            "kind": "prim",
+            "op": "eq_bool",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field0",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field3",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field1",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field2",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+          "astSize": 11,
+          "dependencyIds": [],
+          "status": "empirical-pass",
+          "validationScope": {
+            "kind": "finite-empirical-examples",
+            "lessonId": "association",
+            "passedExamples": 15,
+            "totalExamples": 15,
+            "notes": "Empirically verified on 15/15 finite teaching examples; not a universal proof."
+          },
+          "lifecycleState": "active",
+          "acquisitionMeta": {
+            "method": "synthesized",
+            "candidatesEvaluated": 378,
+            "candidateExecutionsUsed": 5670,
+            "preprocessingExecutionsUsed": 0,
+            "executionsUsed": 5670,
+            "elapsedMs": 5,
+            "failureCluesUsed": [],
+            "alternativeValidCount": 1,
+            "alternativePrettyBodies": [
+              "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))"
+            ]
+          },
+          "observedFailures": []
+        },
+        "alternatives": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 165
+          }
+        ],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 5670,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 5670,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 5,
+        "failureCluesUsed": [],
+        "diagnosis": "Synthesized PAIRWISE_1 (15/15 training examples, astSize=11, deps=[], alternatives=1, execs=5670+0=5670).",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.7333,
+            "passedCount": 11,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(lt(field0(p), field1(p)), lt(field2(p), field3(p)))",
+            "avgScore": 0.6,
+            "passedCount": 9,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(lt(field0(p), field1(p)), gt(field2(p), field3(p)))",
+            "avgScore": 0.6,
+            "passedCount": 9,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(gt(field0(p), field1(p)), lt(field2(p), field3(p)))",
+            "avgScore": 0.6,
+            "passedCount": 9,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      },
+      "model": {
+        "domainId": "cooccurrence",
+        "floorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        }
+      }
+    }
+  ],
+  "prefixes": [
+    {
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "NO_VALID_CANDIDATE",
+        "alternatives": [],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 6048,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 6048,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 5,
+        "failureCluesUsed": [],
+        "diagnosis": "NO_VALID_CANDIDATE after 378 candidates, 6048 executions (6048 candidate + 0 preprocessing, 5ms). Closest failing candidate scored 0.875 (14/16): and(lt(field0(p), field1(p)), lt(field2(p), field3(p))) []",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(lt(field0(p), field1(p)), lt(field2(p), field3(p)))",
+            "avgScore": 0.875,
+            "passedCount": 14,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(lt(field0(p), field1(p)), gt(field2(p), field3(p)))",
+            "avgScore": 0.875,
+            "passedCount": 14,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(lt(field2(p), field3(p)), gt(field0(p), field1(p)))",
+            "avgScore": 0.875,
+            "passedCount": 14,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(lt(field0(p), field2(p)), gt(field1(p), field3(p)))",
+            "avgScore": 0.875,
+            "passedCount": 14,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      }
+    },
+    {
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "NO_VALID_CANDIDATE",
+        "alternatives": [],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 6048,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 6048,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 5,
+        "failureCluesUsed": [],
+        "diagnosis": "NO_VALID_CANDIDATE after 378 candidates, 6048 executions (6048 candidate + 0 preprocessing, 5ms). Closest failing candidate scored 0.9375 (15/16): eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p))) []",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.9375,
+            "passedCount": 15,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.9375,
+            "passedCount": 15,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.8125,
+            "passedCount": 13,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.8125,
+            "passedCount": 13,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      }
+    },
+    {
+      "trainingExamples": [
+        {
+          "id": "0000",
+          "observation": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0001",
+          "observation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0010",
+          "observation": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0011",
+          "observation": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0100",
+          "observation": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "0101",
+          "observation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0110",
+          "observation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "0111",
+          "observation": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1000",
+          "observation": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1001",
+          "observation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1010",
+          "observation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1011",
+          "observation": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1100",
+          "observation": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "query": null,
+          "expected": true
+        },
+        {
+          "id": "1101",
+          "observation": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1110",
+          "observation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "query": null,
+          "expected": false
+        },
+        {
+          "id": "1111",
+          "observation": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "query": null,
+          "expected": true
+        }
+      ],
+      "fit": {
+        "lessonId": "association",
+        "status": "ACQUIRED",
+        "procedure": {
+          "id": "PAIRWISE_1",
+          "name": "cooccur",
+          "domainId": "cooccurrence",
+          "primitiveFloorVersion": "two-bits-1",
+          "params": [
+            {
+              "name": "p",
+              "type": "pair"
+            }
+          ],
+          "returnType": "bool",
+          "body": {
+            "kind": "prim",
+            "op": "eq_bool",
+            "args": [
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field0",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field1",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              },
+              {
+                "kind": "prim",
+                "op": "eq",
+                "args": [
+                  {
+                    "kind": "prim",
+                    "op": "field2",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  },
+                  {
+                    "kind": "prim",
+                    "op": "field3",
+                    "args": [
+                      {
+                        "kind": "param",
+                        "name": "p",
+                        "type": "pair"
+                      }
+                    ],
+                    "type": "num"
+                  }
+                ],
+                "type": "bool"
+              }
+            ],
+            "type": "bool"
+          },
+          "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+          "astSize": 11,
+          "dependencyIds": [],
+          "status": "empirical-pass",
+          "validationScope": {
+            "kind": "finite-empirical-examples",
+            "lessonId": "association",
+            "passedExamples": 16,
+            "totalExamples": 16,
+            "notes": "Empirically verified on 16/16 finite teaching examples; not a universal proof."
+          },
+          "lifecycleState": "active",
+          "acquisitionMeta": {
+            "method": "synthesized",
+            "candidatesEvaluated": 378,
+            "candidateExecutionsUsed": 6048,
+            "preprocessingExecutionsUsed": 0,
+            "executionsUsed": 6048,
+            "elapsedMs": 4,
+            "failureCluesUsed": [],
+            "alternativeValidCount": 3,
+            "alternativePrettyBodies": [
+              "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+              "eq_bool(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+              "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))"
+            ]
+          },
+          "observedFailures": []
+        },
+        "alternatives": [
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 176
+          },
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 176
+          },
+          {
+            "prettyBody": "eq_bool(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "astSize": 11,
+            "dependencies": [],
+            "totalSteps": 176
+          }
+        ],
+        "candidatesEvaluated": 378,
+        "candidateExecutionsUsed": 6048,
+        "preprocessingExecutionsUsed": 0,
+        "executionsUsed": 6048,
+        "deduplicatedSubexprs": 0,
+        "elapsedMs": 4,
+        "failureCluesUsed": [],
+        "diagnosis": "Synthesized PAIRWISE_1 (16/16 training examples, astSize=11, deps=[], alternatives=3, execs=6048+0=6048).",
+        "topFailedCandidates": [
+          {
+            "prettyBody": "and(eq(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.75,
+            "passedCount": 12,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field2(p)), eq(field1(p), field3(p)))",
+            "avgScore": 0.75,
+            "passedCount": 12,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "and(eq(field0(p), field3(p)), eq(field1(p), field2(p)))",
+            "avgScore": 0.75,
+            "passedCount": 12,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          },
+          {
+            "prettyBody": "or(lt(field0(p), field1(p)), eq(field2(p), field3(p)))",
+            "avgScore": 0.625,
+            "passedCount": 10,
+            "failureTags": [],
+            "worstFailureSummary": ""
+          }
+        ]
+      },
+      "model": {
+        "domainId": "cooccurrence",
+        "floorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "body": {
+          "kind": "prim",
+          "op": "eq_bool",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field0",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field1",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            {
+              "kind": "prim",
+              "op": "eq",
+              "args": [
+                {
+                  "kind": "prim",
+                  "op": "field2",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                },
+                {
+                  "kind": "prim",
+                  "op": "field3",
+                  "args": [
+                    {
+                      "kind": "param",
+                      "name": "p",
+                      "type": "pair"
+                    }
+                  ],
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            }
+          ],
+          "type": "bool"
+        }
+      }
+    }
+  ],
+  "changed": [
+    [
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        true
+      ]
+    ],
+    [
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    [
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        true
+      ]
+    ],
+    [
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ]
+  ],
+  "control": {
+    "trainingExamples": [
+      {
+        "id": "0000",
+        "observation": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "0001",
+        "observation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "0010",
+        "observation": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "0011",
+        "observation": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "0100",
+        "observation": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "0101",
+        "observation": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "0110",
+        "observation": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "0111",
+        "observation": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "1000",
+        "observation": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "1001",
+        "observation": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "1010",
+        "observation": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "1011",
+        "observation": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "1100",
+        "observation": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "1101",
+        "observation": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "query": null,
+        "expected": true
+      },
+      {
+        "id": "1110",
+        "observation": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "query": null,
+        "expected": false
+      },
+      {
+        "id": "1111",
+        "observation": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "query": null,
+        "expected": true
+      }
+    ],
+    "fit": {
+      "lessonId": "association",
+      "status": "ACQUIRED",
+      "procedure": {
+        "id": "PAIRWISE_1",
+        "name": "cooccur",
+        "domainId": "cooccurrence",
+        "primitiveFloorVersion": "two-bits-1",
+        "params": [
+          {
+            "name": "p",
+            "type": "pair"
+          }
+        ],
+        "returnType": "bool",
+        "body": {
+          "kind": "prim",
+          "op": "eq",
+          "args": [
+            {
+              "kind": "prim",
+              "op": "field1",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "p",
+                  "type": "pair"
+                }
+              ],
+              "type": "num"
+            },
+            {
+              "kind": "prim",
+              "op": "field3",
+              "args": [
+                {
+                  "kind": "param",
+                  "name": "p",
+                  "type": "pair"
+                }
+              ],
+              "type": "num"
+            }
+          ],
+          "type": "bool"
+        },
+        "prettyBody": "eq(field1(p), field3(p))",
+        "astSize": 5,
+        "dependencyIds": [],
+        "status": "empirical-pass",
+        "validationScope": {
+          "kind": "finite-empirical-examples",
+          "lessonId": "association",
+          "passedExamples": 16,
+          "totalExamples": 16,
+          "notes": "Empirically verified on 16/16 finite teaching examples; not a universal proof."
+        },
+        "lifecycleState": "active",
+        "acquisitionMeta": {
+          "method": "synthesized",
+          "candidatesEvaluated": 18,
+          "candidateExecutionsUsed": 288,
+          "preprocessingExecutionsUsed": 0,
+          "executionsUsed": 288,
+          "elapsedMs": 0,
+          "failureCluesUsed": [],
+          "alternativeValidCount": 1,
+          "alternativePrettyBodies": [
+            "eq(field1(p), field3(p))"
+          ]
+        },
+        "observedFailures": []
+      },
+      "alternatives": [
+        {
+          "prettyBody": "eq(field1(p), field3(p))",
+          "astSize": 5,
+          "dependencies": [],
+          "totalSteps": 80
+        }
+      ],
+      "candidatesEvaluated": 18,
+      "candidateExecutionsUsed": 288,
+      "preprocessingExecutionsUsed": 0,
+      "executionsUsed": 288,
+      "deduplicatedSubexprs": 0,
+      "elapsedMs": 0,
+      "failureCluesUsed": [],
+      "diagnosis": "Synthesized PAIRWISE_1 (16/16 training examples, astSize=5, deps=[], alternatives=1, execs=288+0=288).",
+      "topFailedCandidates": [
+        {
+          "prettyBody": "eq(field0(p), field1(p))",
+          "avgScore": 0.5,
+          "passedCount": 8,
+          "failureTags": [],
+          "worstFailureSummary": ""
+        },
+        {
+          "prettyBody": "lt(field0(p), field1(p))",
+          "avgScore": 0.5,
+          "passedCount": 8,
+          "failureTags": [],
+          "worstFailureSummary": ""
+        },
+        {
+          "prettyBody": "gt(field0(p), field1(p))",
+          "avgScore": 0.5,
+          "passedCount": 8,
+          "failureTags": [],
+          "worstFailureSummary": ""
+        },
+        {
+          "prettyBody": "eq(field0(p), field2(p))",
+          "avgScore": 0.5,
+          "passedCount": 8,
+          "failureTags": [],
+          "worstFailureSummary": ""
+        }
+      ]
+    },
+    "model": {
+      "domainId": "cooccurrence",
+      "floorVersion": "two-bits-1",
+      "params": [
+        {
+          "name": "p",
+          "type": "pair"
+        }
+      ],
+      "body": {
+        "kind": "prim",
+        "op": "eq",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "field1",
+            "args": [
+              {
+                "kind": "param",
+                "name": "p",
+                "type": "pair"
+              }
+            ],
+            "type": "num"
+          },
+          {
+            "kind": "prim",
+            "op": "field3",
+            "args": [
+              {
+                "kind": "param",
+                "name": "p",
+                "type": "pair"
+              }
+            ],
+            "type": "num"
+          }
+        ],
+        "type": "bool"
+      }
+    }
+  }
+}

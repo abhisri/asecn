@@ -1,0 +1,253 @@
+{
+  "model": {
+    "domainId": "question-value",
+    "floorVersion": "counts-1",
+    "params": [
+      {
+        "name": "vote",
+        "type": "counts"
+      }
+    ],
+    "body": {
+      "kind": "prim",
+      "op": "le",
+      "args": [
+        {
+          "kind": "prim",
+          "op": "variantFor",
+          "args": [
+            {
+              "kind": "param",
+              "name": "vote",
+              "type": "counts"
+            }
+          ],
+          "type": "num"
+        },
+        {
+          "kind": "prim",
+          "op": "variantAgainst",
+          "args": [
+            {
+              "kind": "param",
+              "name": "vote",
+              "type": "counts"
+            }
+          ],
+          "type": "num"
+        }
+      ],
+      "type": "bool"
+    }
+  },
+  "trainingExamples": [
+    {
+      "id": "0-0",
+      "observation": {
+        "peerFor": 2,
+        "peerAgainst": 1,
+        "variantFor": 6,
+        "variantAgainst": 14,
+        "batchFor": 55,
+        "batchAgainst": 28
+      },
+      "query": null,
+      "expected": true
+    },
+    {
+      "id": "0-1",
+      "observation": {
+        "peerFor": 2,
+        "peerAgainst": 1,
+        "variantFor": 6,
+        "variantAgainst": 14,
+        "batchFor": 55,
+        "batchAgainst": 28
+      },
+      "query": null,
+      "expected": true
+    },
+    {
+      "id": "0-2",
+      "observation": {
+        "peerFor": 0,
+        "peerAgainst": 3,
+        "variantFor": 14,
+        "variantAgainst": 6,
+        "batchFor": 29,
+        "batchAgainst": 54
+      },
+      "query": null,
+      "expected": false
+    },
+    {
+      "id": "0-3",
+      "observation": {
+        "peerFor": 2,
+        "peerAgainst": 1,
+        "variantFor": 6,
+        "variantAgainst": 14,
+        "batchFor": 55,
+        "batchAgainst": 28
+      },
+      "query": null,
+      "expected": true
+    },
+    {
+      "id": "1-0",
+      "observation": {
+        "peerFor": 1,
+        "peerAgainst": 2,
+        "variantFor": 6,
+        "variantAgainst": 14,
+        "batchFor": 54,
+        "batchAgainst": 28
+      },
+      "query": null,
+      "expected": true
+    },
+    {
+      "id": "1-1",
+      "observation": {
+        "peerFor": 1,
+        "peerAgainst": 2,
+        "variantFor": 6,
+        "variantAgainst": 14,
+        "batchFor": 54,
+        "batchAgainst": 28
+      },
+      "query": null,
+      "expected": true
+    },
+    {
+      "id": "1-2",
+      "observation": {
+        "peerFor": 1,
+        "peerAgainst": 2,
+        "variantFor": 14,
+        "variantAgainst": 6,
+        "batchFor": 29,
+        "batchAgainst": 53
+      },
+      "query": null,
+      "expected": false
+    },
+    {
+      "id": "1-3",
+      "observation": {
+        "peerFor": 1,
+        "peerAgainst": 2,
+        "variantFor": 20,
+        "variantAgainst": 0,
+        "batchFor": 53,
+        "batchAgainst": 29
+      },
+      "query": null,
+      "expected": false
+    },
+    {
+      "id": "2-0",
+      "observation": {
+        "peerFor": 1,
+        "peerAgainst": 2,
+        "variantFor": 20,
+        "variantAgainst": 0,
+        "batchFor": 52,
+        "batchAgainst": 29
+      },
+      "query": null,
+      "expected": false
+    },
+    {
+      "id": "2-1",
+      "observation": {
+        "peerFor": 1,
+        "peerAgainst": 2,
+        "variantFor": 5,
+        "variantAgainst": 15,
+        "batchFor": 52,
+        "batchAgainst": 29
+      },
+      "query": null,
+      "expected": true
+    },
+    {
+      "id": "2-2",
+      "observation": {
+        "peerFor": 1,
+        "peerAgainst": 2,
+        "variantFor": 16,
+        "variantAgainst": 4,
+        "batchFor": 39,
+        "batchAgainst": 42
+      },
+      "query": null,
+      "expected": false
+    },
+    {
+      "id": "2-3",
+      "observation": {
+        "peerFor": 1,
+        "peerAgainst": 2,
+        "variantFor": 4,
+        "variantAgainst": 16,
+        "batchFor": 43,
+        "batchAgainst": 38
+      },
+      "query": null,
+      "expected": true
+    },
+    {
+      "id": "3-0",
+      "observation": {
+        "peerFor": 0,
+        "peerAgainst": 3,
+        "variantFor": 5,
+        "variantAgainst": 14,
+        "batchFor": 51,
+        "batchAgainst": 29
+      },
+      "query": null,
+      "expected": true
+    },
+    {
+      "id": "3-1",
+      "observation": {
+        "peerFor": 2,
+        "peerAgainst": 1,
+        "variantFor": 15,
+        "variantAgainst": 4,
+        "batchFor": 41,
+        "batchAgainst": 39
+      },
+      "query": null,
+      "expected": false
+    },
+    {
+      "id": "3-2",
+      "observation": {
+        "peerFor": 2,
+        "peerAgainst": 1,
+        "variantFor": 19,
+        "variantAgainst": 0,
+        "batchFor": 40,
+        "batchAgainst": 40
+      },
+      "query": null,
+      "expected": false
+    },
+    {
+      "id": "3-3",
+      "observation": {
+        "peerFor": 2,
+        "peerAgainst": 1,
+        "variantFor": 19,
+        "variantAgainst": 0,
+        "batchFor": 40,
+        "batchAgainst": 40
+      },
+      "query": null,
+      "expected": false
+    }
+  ]
+}

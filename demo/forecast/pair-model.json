@@ -1,0 +1,79 @@
+{
+  "domainId": "cooccurrence",
+  "floorVersion": "two-bits-1",
+  "params": [
+    {
+      "name": "p",
+      "type": "pair"
+    }
+  ],
+  "body": {
+    "kind": "prim",
+    "op": "eq_bool",
+    "args": [
+      {
+        "kind": "prim",
+        "op": "eq",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "field0",
+            "args": [
+              {
+                "kind": "param",
+                "name": "p",
+                "type": "pair"
+              }
+            ],
+            "type": "num"
+          },
+          {
+            "kind": "prim",
+            "op": "field1",
+            "args": [
+              {
+                "kind": "param",
+                "name": "p",
+                "type": "pair"
+              }
+            ],
+            "type": "num"
+          }
+        ],
+        "type": "bool"
+      },
+      {
+        "kind": "prim",
+        "op": "eq",
+        "args": [
+          {
+            "kind": "prim",
+            "op": "field2",
+            "args": [
+              {
+                "kind": "param",
+                "name": "p",
+                "type": "pair"
+              }
+            ],
+            "type": "num"
+          },
+          {
+            "kind": "prim",
+            "op": "field3",
+            "args": [
+              {
+                "kind": "param",
+                "name": "p",
+                "type": "pair"
+              }
+            ],
+            "type": "num"
+          }
+        ],
+        "type": "bool"
+      }
+    ],
+    "type": "bool"
+  }
+}

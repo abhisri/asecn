@@ -1,0 +1,388 @@
+{
+  "author": "additive-pool-author",
+  "groups": [
+    {
+      "id": "g1",
+      "description": "Single-equation balances with nested sums and differences, including repeated terms."
+    },
+    {
+      "id": "g2",
+      "description": "Open chains of two to four linked equations with relations between their endpoint expressions."
+    },
+    {
+      "id": "g3",
+      "description": "Branching arrangements with shared inputs, paired outputs, and occasional joined branches."
+    },
+    {
+      "id": "g4",
+      "description": "Closed three- and four-equation arrangements with cyclically shared variables."
+    },
+    {
+      "id": "g5",
+      "description": "Matched balances with complementary signs, symmetric pairings, or repeated variable blocks."
+    },
+    {
+      "id": "g6",
+      "description": "Overlapping subtotal equations with several distinct patterns of shared components."
+    }
+  ],
+  "problems": [
+    {
+      "name": "n01",
+      "family": "g1",
+      "premises": [
+        "a + (b - c) = d"
+      ],
+      "goal": "a + b = c + d"
+    },
+    {
+      "name": "n02",
+      "family": "g1",
+      "premises": [
+        "a - (b - c) = d + e"
+      ],
+      "goal": "(a + c) - d = b + e"
+    },
+    {
+      "name": "n03",
+      "family": "g1",
+      "premises": [
+        "a - (b + c) = d - (e + f)"
+      ],
+      "goal": "(a + e) - (b + d) = c - f"
+    },
+    {
+      "name": "n04",
+      "family": "g1",
+      "premises": [
+        "a - (b - (c - d)) = b - e"
+      ],
+      "goal": "(a + c) + e = (b + b) + d"
+    },
+    {
+      "name": "n05",
+      "family": "g1",
+      "premises": [
+        "((a + b) - (c - d)) + (a + b) = e"
+      ],
+      "goal": "(a + a) + (b + b) = (c + e) - d"
+    },
+    {
+      "name": "n06",
+      "family": "g1",
+      "premises": [
+        "((a - b) - (c - d)) + (b - e) = f - (g - h)"
+      ],
+      "goal": "(a + d) - (c + e) = (f + h) - g"
+    },
+    {
+      "name": "n07",
+      "family": "g2",
+      "premises": [
+        "a + b = c",
+        "c + d = e"
+      ],
+      "goal": "a + (b + d) = e"
+    },
+    {
+      "name": "n08",
+      "family": "g2",
+      "premises": [
+        "a - b = c",
+        "d - c = e"
+      ],
+      "goal": "d + b = a + e"
+    },
+    {
+      "name": "n09",
+      "family": "g2",
+      "premises": [
+        "a + (b - c) = d",
+        "d - e = f",
+        "f + g = h"
+      ],
+      "goal": "(a + b) + g = (c + e) + h"
+    },
+    {
+      "name": "n10",
+      "family": "g2",
+      "premises": [
+        "a = b - c",
+        "d = a + e",
+        "f = d - b"
+      ],
+      "goal": "f + c = e"
+    },
+    {
+      "name": "n11",
+      "family": "g2",
+      "premises": [
+        "a + b = c",
+        "d = c + e",
+        "f - d = g",
+        "h = f - b"
+      ],
+      "goal": "h = (a + e) + g"
+    },
+    {
+      "name": "n12",
+      "family": "g2",
+      "premises": [
+        "a - (b + c) = d",
+        "e - d = f",
+        "f + c = g",
+        "h - g = b"
+      ],
+      "goal": "a + h = e + ((b + c) + (b + c))"
+    },
+    {
+      "name": "n13",
+      "family": "g3",
+      "premises": [
+        "a + b = c",
+        "a + d = e"
+      ],
+      "goal": "c + d = e + b"
+    },
+    {
+      "name": "n14",
+      "family": "g3",
+      "premises": [
+        "a - b = c",
+        "d - a = e",
+        "c + e = f"
+      ],
+      "goal": "f + b = d"
+    },
+    {
+      "name": "n15",
+      "family": "g3",
+      "premises": [
+        "a + b = c",
+        "a - b = d",
+        "c + e = f",
+        "d + e = g"
+      ],
+      "goal": "f - g = b + b"
+    },
+    {
+      "name": "n16",
+      "family": "g3",
+      "premises": [
+        "a + b = c",
+        "c + d = e",
+        "c - d = f"
+      ],
+      "goal": "e + f = (a + a) + (b + b)"
+    },
+    {
+      "name": "n17",
+      "family": "g3",
+      "premises": [
+        "a - b = c",
+        "c + d = e",
+        "b + d = f",
+        "e + f = g"
+      ],
+      "goal": "g = a + (d + d)"
+    },
+    {
+      "name": "n18",
+      "family": "g3",
+      "premises": [
+        "a + b = c",
+        "c + a = d",
+        "c - b = e"
+      ],
+      "goal": "d - e = c"
+    },
+    {
+      "name": "n19",
+      "family": "g4",
+      "premises": [
+        "a + b = c",
+        "c + d = e",
+        "e - f = a"
+      ],
+      "goal": "b + d = f"
+    },
+    {
+      "name": "n20",
+      "family": "g4",
+      "premises": [
+        "a - b = c",
+        "c - d = e",
+        "e + f = g",
+        "g + h = a"
+      ],
+      "goal": "f + h = b + d"
+    },
+    {
+      "name": "n21",
+      "family": "g4",
+      "premises": [
+        "a + (b - c) = d",
+        "d + (e - f) = g",
+        "g + (h - b) = a"
+      ],
+      "goal": "e + h = c + f"
+    },
+    {
+      "name": "n22",
+      "family": "g4",
+      "premises": [
+        "a + b = c",
+        "c + b = d",
+        "d + e = f",
+        "f - g = a"
+      ],
+      "goal": "(b + b) + e = g"
+    },
+    {
+      "name": "n23",
+      "family": "g4",
+      "premises": [
+        "a + b = c",
+        "c + d = e",
+        "e + a = f"
+      ],
+      "goal": "f - (b + d) = a + a"
+    },
+    {
+      "name": "n24",
+      "family": "g4",
+      "premises": [
+        "a + b = c",
+        "b + d = e",
+        "d + f = g",
+        "f + a = h"
+      ],
+      "goal": "c + g = e + h"
+    },
+    {
+      "name": "n25",
+      "family": "g5",
+      "premises": [
+        "a + b = c + d",
+        "a - b = c - d"
+      ],
+      "goal": "a = c"
+    },
+    {
+      "name": "n26",
+      "family": "g5",
+      "premises": [
+        "a + b = c + c",
+        "a - b = d + d"
+      ],
+      "goal": "a = c + d"
+    },
+    {
+      "name": "n27",
+      "family": "g5",
+      "premises": [
+        "a + a + b = c + c + d",
+        "a + b + b = c + d + d"
+      ],
+      "goal": "a = c"
+    },
+    {
+      "name": "n28",
+      "family": "g5",
+      "premises": [
+        "a + b = c + d",
+        "a + c = b + d",
+        "b + c = a + d"
+      ],
+      "goal": "a + b + c = d + d + d"
+    },
+    {
+      "name": "n29",
+      "family": "g5",
+      "premises": [
+        "a + b = c + d",
+        "a - b = c - d",
+        "c + e = f + g",
+        "c - e = f - g"
+      ],
+      "goal": "a = f"
+    },
+    {
+      "name": "n30",
+      "family": "g5",
+      "premises": [
+        "(a - b) + (c - d) = e - f",
+        "(a - b) - (c - d) = f - e"
+      ],
+      "goal": "c + f = d + e"
+    },
+    {
+      "name": "n31",
+      "family": "g6",
+      "premises": [
+        "a + b + c = d",
+        "a + b + e = f",
+        "c + e = g"
+      ],
+      "goal": "(d + f) - g = (a + b) + (a + b)"
+    },
+    {
+      "name": "n32",
+      "family": "g6",
+      "premises": [
+        "a + b + c = d",
+        "a + b = e",
+        "b + c = f"
+      ],
+      "goal": "d + b = e + f"
+    },
+    {
+      "name": "n33",
+      "family": "g6",
+      "premises": [
+        "a + b + c = d",
+        "a + e = f",
+        "b + e = g",
+        "c - e = h"
+      ],
+      "goal": "f + g + h = d + e"
+    },
+    {
+      "name": "n34",
+      "family": "g6",
+      "premises": [
+        "a + b + c = e",
+        "a + b + d = f",
+        "a + c + d = g",
+        "b + c + d = h"
+      ],
+      "goal": "(e + f) - (g + h) = (a + b) - (c + d)"
+    },
+    {
+      "name": "n35",
+      "family": "g6",
+      "premises": [
+        "a + b + c + d = e",
+        "a + c + f = g",
+        "b + d - f = h"
+      ],
+      "goal": "e = g + h"
+    },
+    {
+      "name": "n36",
+      "family": "g6",
+      "premises": [
+        "a + b + c = f",
+        "b + (c - d) = g",
+        "(c + d) - e = h",
+        "a + (d - e) = i"
+      ],
+      "goal": "(f + h) - (g + i) = c + d"
+    }
+  ],
+  "attestation": {
+    "outsideReads": [],
+    "toolsUsed": [],
+    "priorLearnerContext": false
+  }
+}

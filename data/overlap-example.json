@@ -1,0 +1,4 @@
+{
+  "practice": [{ "name": "p07", "premises": ["a + b = c"], "goal": "a = c - b" }],
+  "heldOut": [{ "name": "h11", "premises": ["x + y = z"], "goal": "x = z - y" }]
+}

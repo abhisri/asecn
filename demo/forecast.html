@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASECN · Before spending a question</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f31;--green:#00675b;--rust:#97431c;--line:#d2d8d3;--pale:#e4efe9}
+body{margin:0;background:#f8f6f0;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:995px;margin:auto;padding:0 32px 36px}
+header,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header{padding:22px 0;border-bottom:1px solid var(--line);font-size:14px}
+a{color:var(--green);text-underline-offset:4px}
+header a{font-weight:650;text-decoration:none}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(36px,5vw,57px)/1.06 Georgia,serif;letter-spacing:-.04em}
+h1{max-width:760px;margin:12px 0 14px}
+h2{font-size:32px;margin:8px 0 12px}
+small{display:block;letter-spacing:.12em;text-transform:uppercase;font-weight:700;font-size:12px}
+.intro{margin:30px 0 24px}
+.intro small{color:var(--green)}
+.intro p{max-width:69ch;font-size:18px}
+nav{justify-content:flex-start;gap:7px;margin-bottom:14px}
+button{font:600 14px system-ui,sans-serif;color:var(--ink);cursor:pointer;border:1px solid #bbc6bf;border-radius:30px;padding:10px 15px;background:white}
+nav button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:hover{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #bd612c;outline-offset:3px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}
+section,aside{background:white;border:1px solid var(--line);border-radius:14px;padding:24px}
+table{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}
+th{font-size:13px;color:#4c6060;font-weight:600;padding-bottom:8px}
+tbody th{text-align:left;color:var(--ink);font-size:15px;padding:0}
+th:first-child{width:26%;text-align:left}
+td{padding:8px 2px}
+tbody tr{border-top:1px solid #e1e6e2}
+td button{width:85%;padding:10px 0;border-radius:7px;font-size:15px}
+td button[aria-pressed=true]{background:var(--pale);color:var(--green);border-color:transparent}
+td button.loss[aria-pressed=true]{background:#fae4d9;color:var(--rust)}
+section p{font-size:14px;margin-top:10px;color:#465d5b}
+aside{background:var(--pale);color:var(--green);border-color:transparent}
+aside.warn{background:#f8e6d9;color:#873d1c}
+aside p{color:var(--ink);margin-bottom:14px}
+#outcome{border-top:1px solid #182e3033;padding-top:14px;font-size:15px;margin:0}
+details{border-block:1px solid var(--line);margin:22px 0;padding:16px 0}
+summary{cursor:pointer;font-weight:650}
+details p{max-width:82ch;margin-top:12px}
+code{overflow-wrap:anywhere}
+footer{font-size:14px;color:#425c5a}
+@media(max-width:700px){main{padding:0 16px 24px}.grid{grid-template-columns:1fr}.intro{margin:20px 0}.intro p{font-size:16px}section,aside{padding:16px}nav button{font-size:13px;padding:9px 12px}td button{width:95%}header{font-size:12px}h2{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html#questions">← ASECN experiments</a><span>Universal Core · v0.1.0</span></header>
+<div class="intro">
+  <small>Experiment 10 &nbsp; / &nbsp; Four questions available</small>
+  <h1>Can four identical votes be half right?</h1>
+  <p>Four programs vote on the same yes or no question. A predictor guesses which programs will be wrong. Can those predictions all hold for a single answer?</p>
+</div>
+<nav aria-label="Recorded questions">
+  <button id="lists">Point lists</button>
+  <button id="columns">Image columns</button>
+</nav>
+<div class="grid">
+<section>
+  <table aria-label="Votes and predicted outcomes">
+    <thead><tr><th>Program</th><th>Vote</th><th>Predicted result</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p>Select any vote or prediction to change it. Choose a recorded question above to restore its original values.</p>
+</section>
+<aside id="verdict" aria-live="polite">
+  <small id="mode"></small>
+  <h2 id="headline"></h2>
+  <p id="why"></p>
+  <p id="outcome"></p>
+</aside>
+</div>
+<details>
+  <summary>How did ASECN learn the check?</summary>
+  <p>Four earlier questions gave four votes each. We grouped the votes by question and recorded whether each was wrong. The lesson treated pairs seen together as compatible and missing pairs as incompatible. This assumption can fail when observations are scarce.</p>
+  <p>ASECN tried 378 expressions. The selected program checks whether both votes and their predicted outcomes imply the same answer. This page runs the <a href="forecast/pair-model.json">saved expression</a> on pairs, stopping at the first conflict.</p>
+  <p>The experimenter supplied the grouping, how to compare pairs and what to do after a warning. Across 31 test configurations, a complete lookup table made the same choices. Accuracy on new tasks remains an open question.</p>
+</details>
+<footer>These starting examples come from the <a href="forecast/report.json">recorded attempts</a>. Editing them runs the check locally. It does not retrain the learner or request an answer.</footer>
+</main>
+<script id="examples" type="application/json">{"lists":{"proposal":8,"votes":[true,true,true,true],"forecast":[true,false,true,false],"action":"replace","comparisons":1,"steps":11},"columns":{"proposal":12,"votes":[false,false,false,false],"forecast":[true,true,true,true],"action":"trust","comparisons":12,"steps":132}}</script>
+<script id="model" type="application/json">{"domainId":"cooccurrence","floorVersion":"two-bits-1","params":[{"name":"p","type":"pair"}],"body":{"kind":"prim","op":"eq_bool","args":[{"kind":"prim","op":"eq","args":[{"kind":"prim","op":"field0","args":[{"kind":"param","name":"p","type":"pair"}],"type":"num"},{"kind":"prim","op":"field1","args":[{"kind":"param","name":"p","type":"pair"}],"type":"num"}],"type":"bool"},{"kind":"prim","op":"eq","args":[{"kind":"prim","op":"field2","args":[{"kind":"param","name":"p","type":"pair"}],"type":"num"},{"kind":"prim","op":"field3","args":[{"kind":"param","name":"p","type":"pair"}],"type":"num"}],"type":"bool"}],"type":"bool"}}</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const examples = JSON.parse(el('examples').textContent);
+const body = JSON.parse(el('model').textContent).body;
+// Evaluate only the operations present in the saved expression, offline.
+function run(node, fields) {
+  if (node.kind === 'param') return fields;
+  const args = node.args.map(arg => run(arg, fields));
+  if (/^field[0-3]$/.test(node.op)) return args[0][Number(node.op.slice(-1))];
+  if (node.op === 'eq' || node.op === 'eq_bool') return args[0] === args[1];
+  throw Error('Unsupported operation');
+}
+const rows = [];
+let source;
+function render() {
+  const original = examples[source];
+  const recorded = rows.every(([vote,loss],i) => vote === original.votes[i] && loss === original.forecast[i]);
+  for (const key of Object.keys(examples)) el(key).setAttribute('aria-pressed', String(recorded && key === source));
+  let conflict;
+  for (const [i,row] of rows.entries()) {
+    row.forEach((v,k) => {
+      const button = el('field-' + i + '-' + k);
+      button.textContent = k ? (v ? 'Wrong' : 'Right') : (v ? 'Yes' : 'No');
+      button.setAttribute('aria-pressed', String(v));
+      button.setAttribute('aria-label', 'Program ' + (i+1) + (k ? ' forecast ' : ' vote ') + button.textContent);
+    });
+    for (const [j,other] of rows.entries()) {
+      if (i !== j && !conflict && !run(body, [...row, ...other].map(Number))) conflict = [i+1,j+1];
+    }
+  }
+  el('verdict').classList.toggle('warn', Boolean(conflict));
+  el('mode').textContent = recorded ? 'Recorded proposal' : 'Your variation';
+  el('headline').textContent = conflict ? 'Impossible forecast' : 'Possible forecast';
+  el('why').textContent = conflict
+    ? 'Programs ' + conflict.join(' and ') + ' would need opposite answers for both predictions to hold.'
+    : 'All four predictions can hold together. The actual answer could still prove them wrong.';
+  el('outcome').textContent = recorded
+    ? (source === 'lists'
+       ? 'ASECN set the forecast aside. It asked about adding a point to both lists instead. Two questions sufficed, the same as ordinary disagreement.'
+       : 'ASECN kept the question. The answer was yes. All four programs were wrong together, just as predicted.')
+    : 'Only the compatibility check runs on your edits. No answer has been supplied.';
+}
+function choose(key) {
+  source = key;
+  rows.splice(0, rows.length, ...examples[key].votes.map((v,i) => [v, examples[key].forecast[i]]));
+  render();
+}
+for (let i=0; i<4; i++) {
+  const tr = el('rows').insertRow();
+  const th = document.createElement('th');
+  th.scope = 'row';
+  th.textContent = 'P' + (i+1);
+  tr.append(th);
+  for (let k=0; k<2; k++) {
+    const b = document.createElement('button');
+    b.id = 'field-' + i + '-' + k;
+    if (k) b.className = 'loss';
+    b.onclick = () => { rows[i][k] = !rows[i][k]; render(); };
+    tr.insertCell().append(b);
+  }
+}
+for (const key of Object.keys(examples)) el(key).onclick = () => choose(key);
+choose('lists');
+</script>
+</body>
+</html>

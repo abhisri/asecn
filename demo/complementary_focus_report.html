@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASECN v0.1.0 — Complementary-Focus Active-Perception Prototype</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; line-height: 1.45; }
+    .container { max-width: 1260px; margin: 0 auto; }
+    h1 { margin: 0 0 8px 0; font-size: 24px; }
+    .disclaimer { background: #fffbeb; border: 1px solid #f59e0b; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #78350f; margin-bottom: 14px; }
+    .panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; }
+    .panel h2 { margin: 0 0 8px 0; font-size: 16px; }
+    .photo-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+    .photo-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; background: #f8fafc; width: 250px; }
+    .photo-card img { width: 100%; border-radius: 6px; display: block; margin-bottom: 6px; border: 1px solid #cbd5e1; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 18px; overflow: hidden; }
+    .card-head { padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .card-head h2 { margin: 0 0 4px 0; font-size: 17px; }
+    .purpose { margin: 0; font-size: 13px; color: #475569; }
+    .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .arrow { font-weight: 700; color: #64748b; }
+    .badge { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-open { background: #fef3c7; color: #92400e; }
+    .badge-err { background: #fee2e2; color: #991b1b; }
+    .qbar { background: #f1f5f9; padding: 8px 18px; font-size: 13px; border-bottom: 1px solid #e2e8f0; }
+    .sep { margin: 0 10px; color: #94a3b8; }
+    .grid { display: grid; grid-template-columns: 1fr 1.15fr 1.15fr; gap: 16px; padding: 14px 18px; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+    .col h3 { margin: 0 0 8px 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #334155; }
+    ul { margin: 0 0 8px 0; padding-left: 18px; font-size: 12.5px; }
+    li { margin-bottom: 4px; }
+    .subbox { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; font-size: 12px; margin-bottom: 8px; }
+    .meta { font-size: 12px; color: #475569; margin-bottom: 4px; }
+    .summary { margin: 0 0 8px 0; font-size: 13px; font-weight: 500; }
+    .muted { color: #64748b; font-style: italic; font-size: 12.5px; }
+    .eval-strip { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 9px 18px; font-size: 12px; color: #334155; }
+    code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    body {overflow-wrap:anywhere}
+    table {display:block;overflow:auto;max-width:100%}
+    @media(max-width:720px){body{padding:0;margin:14px}.grid,.photo-row,.two-col{display:grid;grid-template-columns:1fr}img{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+  </style>
+</head>
+<body><nav style="display:flex;flex-wrap:wrap;gap:16px;margin:0 auto 20px;max-width:1080px;font:600 14px/1.5 system-ui,sans-serif"><a style="color:#006663" href="index.html">← ASECN Universal Core</a></nav>
+  <div class="container">
+    <h1>ASECN v0.1.0 — Complementary-Focus Active-Perception Prototype</h1>
+    <div class="disclaimer">
+      <p><strong>The label in this report is a supplied annotation.</strong> ASECN chooses a frame and measures sharpness. The separate OCR demo tests what can be read from pixels.</p>
+      <strong>Exposed Development Prototype Disclosure:</strong> Exposed development material (beach/can photo pair + synthetic rendered two-plane pair). Demonstrates active focus-plane selection, provenance-preserving cross-frame evidence combination, and conditional refusal when correspondence is uncertain or a surface is occluded — NOT blind visual generalization, learned pixel recognition, physical camera control, or a total-compute claim.<br/>
+      <strong>Scaffolding Disclosure:</strong> Region pixel sharpness (Laplacian energy) is computed strictly from opaque PNG pixels. Region bounding boxes, near/far plane tags, semantic detail tokens unlocked when sharp, occlusion flags, and cross-frame continuity/correspondence statuses are explicitly supplied perception-backend scaffolding.<br/>
+      Generated at <code>2026-12-13T04:35:40.319Z</code> | Sharpness threshold: <code>40</code> | Checks matched: <code>6/6</code>.
+    </div>
+    <div class="panel">
+      <h2>Pre-Captured Frames (Exposed Real Pair + Synthetic Two-Plane Control)</h2>
+      <div class="photo-row">
+        <div class="photo-card">
+          <img src="../data/goa/photo1_bg_sharp_upright.png" alt="Photo 1 background sharp" />
+          <div class="meta"><strong>Photo 1 (<code>focus_far</code>)</strong>: sharp sea/boats, blurred foreground can.</div>
+        </div>
+        <div class="photo-card">
+          <img src="../data/goa/photo2_can_sharp_upright.png" alt="Photo 2 can sharp" />
+          <div class="meta"><strong>Photo 2 (<code>focus_near</code>)</strong>: sharp foreground can, blurred sea/sun bokeh.</div>
+        </div>
+        <div class="photo-card">
+          <img src="images/synth_far_sharp.png" alt="Synthetic far sharp" />
+          <div class="meta"><strong>Synthetic <code>focus_far</code></strong>: rendered texture + real box blur on near panel.</div>
+        </div>
+        <div class="photo-card">
+          <img src="images/synth_near_sharp.png" alt="Synthetic near sharp" />
+          <div class="meta"><strong>Synthetic <code>focus_near</code></strong>: rendered texture + real box blur on far panel.</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Learned Focus-Selection Rules Acquired by Shared <code>UniversalECN</code> (Zero Rules Before Practice)</h2>
+      <ul><li><code>FOCUS-POLICY_R1</code> (schematic-proposer): <code>need_detail(v:?0) ∧ region_blurred(v:?0) ∧ plane_of(v:?0,k:near) ⇒ choose_focus(k:focus_near,v:?0)</code></li><li><code>FOCUS-POLICY_R2</code> (schematic-proposer): <code>need_detail(v:?0) ∧ region_blurred(v:?0) ∧ plane_of(v:?0,k:far) ⇒ choose_focus(k:focus_far,v:?0)</code></li></ul>
+      <div class="meta">Negative control — occluded-surface focus rule rejected on real pixels: <strong>YES</strong>.</div>
+      <div class="meta">Single-rule ablation (<code>FOCUS-POLICY_R1</code>):
+        practiced=<code>{"real1_can_label_helps":true,"real2_cross_frame_combined_confirmed":true,"real4_reverse_sea_detail_helps":true,"synth6_rendered_two_plane_combined":true}</code> →
+        ablated=<code>{"real1_can_label_helps":false,"real2_cross_frame_combined_confirmed":false,"real4_reverse_sea_detail_helps":true,"synth6_rendered_two_plane_combined":false}</code> →
+        restored=<code>{"real1_can_label_helps":true,"real2_cross_frame_combined_confirmed":true,"real4_reverse_sea_detail_helps":true,"synth6_rendered_two_plane_combined":true}</code>.
+      </div>
+    </div>
+    <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Case 1 (Real Pair) — Blurred Foreground Can Resolved by Requesting Near Focus</h2>
+            <p class="purpose">Starts with Photo 1 (background sharp, foreground can blurred); ASECN recognizes the blur gap, selects focus_near via learned rule, fetches Photo 2, and updates its answer.</p>
+          </div>
+          <div class="badges">
+            <span class="badge badge-open">Init: UNCERTAIN-BLURRED</span>
+            <span class="arrow">→</span>
+            <span class="badge badge-ok">Final: RESOLVED-ECN-ACTIVE-FOCUS</span>
+          </div>
+        </div>
+        <div class="qbar">
+          <strong>Question (answer-free):</strong> What label is readable on the foreground can?
+          <span class="sep">|</span>
+          <strong>Initial frame:</strong> <code>photo1_bg_sharp</code>
+          <span class="sep">|</span>
+          <strong>Extra fetches:</strong> <code>1</code>
+          <span class="sep">|</span>
+          <strong>Continuity / Correspondence:</strong> <code>confirmed</code> / <code>confirmed</code>
+        </div>
+        <div class="grid">
+          <div class="col">
+            <h3>1. Initial Frame Pixel Sharpness</h3>
+            <ul><li><code>region_bg_sea</code> (far): Laplacian=<strong>475.35</strong> → <code>sharp</code></li><li><code>region_fg_can</code> (near): Laplacian=<strong>2.65</strong> → <code>blurred</code></li><li><code>region_fg_can_rear</code> (near): Laplacian=<strong>2.65</strong> → <code>blurred</code></li></ul>
+            <div class="meta">Source: <code>exposed-real-photos</code></div>
+            <div class="meta">Link disclosure: Disclosed assumption for this test case: frames treated as a static scene with confirmed foreground-can correspondence.</div>
+          </div>
+          <div class="col">
+            <h3>2. Active Focus Selection &amp; Reference</h3>
+            <div class="subbox">
+                    <strong>Fetch Step 1:</strong> action=<code>focus_near</code> → frame=<code>photo2_can_sharp</code>
+                    (learned-ecn-rule [<code>FOCUS-POLICY_R1</code>])<br/>
+                    Measured sharpness on <code>region_fg_can</code>: <strong>223.68</strong> (<code>sharp</code>)<br/>
+                    Preserved earlier facts: <code>region_bg_sea=bg_sea_boats_waves_visible [photo1_bg_sharp]</code><br/>
+                    Newly unlocked facts: <code>region_fg_can=fg_can_budweiser_lager_beer [photo2_can_sharp]</code>
+                  </div>
+            <div class="subbox">
+            <strong>Simple Sharpness Reference Selector (evaluator-side):</strong>
+            inspected <strong>2</strong> frame(s) on <code>region_fg_can</code>:
+            <code>photo1_bg_sharp</code>=2.65 (blurred) | <code>photo2_can_sharp</code>=223.68 (sharp)
+            → selected <code>photo2_can_sharp</code>.
+           </div>
+          </div>
+          <div class="col">
+            <h3>3. Provenance-Backed Evidence &amp; Answer</h3>
+            <p class="summary">Resolved region_fg_can=fg_can_budweiser_lager_beer from sharp frame photo2_can_sharp (Laplacian=223.68).</p>
+            <div class="meta">Evidence ASECN status: <code>SOLVED-composed</code> | rules: <code>FOCUS-EVIDENCE_R1, FOCUS-EVIDENCE_R3</code></div>
+            <ul><li><code>region_bg_sea</code> = <code>bg_sea_boats_waves_visible</code> — "Sea waves and distant boats sharply resolved" (frame: <code>photo1_bg_sharp</code>, Laplacian=475.35, supplied-scaffolding-gated-by-pixel-sharpness)</li><li><code>region_fg_can</code> = <code>fg_can_budweiser_lager_beer</code> — "Foreground drink can readable as Budweiser Lager Beer" (frame: <code>photo2_can_sharp</code>, Laplacian=223.68, supplied-scaffolding-gated-by-pixel-sharpness)</li></ul>
+          </div>
+        </div>
+        <div class="eval-strip">
+          <strong>Evaluator Check:</strong> Expected <code>UNCERTAIN-BLURRED → RESOLVED-ECN-ACTIVE-FOCUS</code> —
+          <strong>MATCH</strong>. Photo 1 has blurred foreground can (Laplacian &lt; 40); Photo 2 sharpens it (&gt; 40) and unlocks the readable label.
+        </div>
+      </section>
+<section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Case 2 (Real Pair) — Cross-Frame Evidence Combination (Continuity &amp; Correspondence Confirmed)</h2>
+            <p class="purpose">Starts with Photo 1 (sea sharp, can blurred) and asks a joint question spanning both planes; Photo 2 blurs the sea, yet ASECN preserves Photo 1 sea evidence and combines it with Photo 2 can evidence.</p>
+          </div>
+          <div class="badges">
+            <span class="badge badge-open">Init: UNCERTAIN-PARTIAL-EVIDENCE</span>
+            <span class="arrow">→</span>
+            <span class="badge badge-ok">Final: RESOLVED-COMBINED-TWO-FRAMES</span>
+          </div>
+        </div>
+        <div class="qbar">
+          <strong>Question (answer-free):</strong> What is visible in the distant sea and what label is readable on the foreground can?
+          <span class="sep">|</span>
+          <strong>Initial frame:</strong> <code>photo1_bg_sharp</code>
+          <span class="sep">|</span>
+          <strong>Extra fetches:</strong> <code>1</code>
+          <span class="sep">|</span>
+          <strong>Continuity / Correspondence:</strong> <code>confirmed</code> / <code>confirmed</code>
+        </div>
+        <div class="grid">
+          <div class="col">
+            <h3>1. Initial Frame Pixel Sharpness</h3>
+            <ul><li><code>region_bg_sea</code> (far): Laplacian=<strong>475.35</strong> → <code>sharp</code></li><li><code>region_fg_can</code> (near): Laplacian=<strong>2.65</strong> → <code>blurred</code></li><li><code>region_fg_can_rear</code> (near): Laplacian=<strong>2.65</strong> → <code>blurred</code></li></ul>
+            <div class="meta">Source: <code>exposed-real-photos</code></div>
+            <div class="meta">Link disclosure: Disclosed assumption for this test case: frames treated as a static scene with confirmed foreground-can correspondence.</div>
+          </div>
+          <div class="col">
+            <h3>2. Active Focus Selection &amp; Reference</h3>
+            <div class="subbox">
+                    <strong>Fetch Step 1:</strong> action=<code>focus_near</code> → frame=<code>photo2_can_sharp</code>
+                    (learned-ecn-rule [<code>FOCUS-POLICY_R1</code>])<br/>
+                    Measured sharpness on <code>region_fg_can</code>: <strong>223.68</strong> (<code>sharp</code>)<br/>
+                    Preserved earlier facts: <code>region_bg_sea=bg_sea_boats_waves_visible [photo1_bg_sharp]</code><br/>
+                    Newly unlocked facts: <code>region_fg_can=fg_can_budweiser_lager_beer [photo2_can_sharp]</code>
+                  </div>
+            <div class="subbox">
+            <strong>Simple Sharpness Reference Selector (evaluator-side):</strong>
+            inspected <strong>2</strong> frame(s) on <code>region_fg_can</code>:
+            <code>photo1_bg_sharp</code>=2.65 (blurred) | <code>photo2_can_sharp</code>=223.68 (sharp)
+            → selected <code>photo2_can_sharp</code>.
+           </div>
+          </div>
+          <div class="col">
+            <h3>3. Provenance-Backed Evidence &amp; Answer</h3>
+            <p class="summary">Combined sharp evidence across two frames under confirmed continuity &amp; correspondence: region_bg_sea=bg_sea_boats_waves_visible [photo1_bg_sharp] + region_fg_can=fg_can_budweiser_lager_beer [photo2_can_sharp].</p>
+            <div class="meta">Evidence ASECN status: <code>SOLVED-climbed</code> | rules: <code>FOCUS-EVIDENCE_R1, FOCUS-EVIDENCE_R4</code></div>
+            <ul><li><code>region_bg_sea</code> = <code>bg_sea_boats_waves_visible</code> — "Sea waves and distant boats sharply resolved" (frame: <code>photo1_bg_sharp</code>, Laplacian=475.35, supplied-scaffolding-gated-by-pixel-sharpness)</li><li><code>region_fg_can</code> = <code>fg_can_budweiser_lager_beer</code> — "Foreground drink can readable as Budweiser Lager Beer" (frame: <code>photo2_can_sharp</code>, Laplacian=223.68, supplied-scaffolding-gated-by-pixel-sharpness)</li></ul>
+          </div>
+        </div>
+        <div class="eval-strip">
+          <strong>Evaluator Check:</strong> Expected <code>UNCERTAIN-PARTIAL-EVIDENCE → RESOLVED-COMBINED-TWO-FRAMES</code> —
+          <strong>MATCH</strong>. Retains sharp sea detail from Photo 1 despite bokeh in Photo 2, and combines with Photo 2 can detail under confirmed continuity &amp; correspondence.
+        </div>
+      </section>
+<section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Case 3 (Real Pair) — Conditional Preservation: Uncertain Correspondence Blocks Combination</h2>
+            <p class="purpose">Exact same photographs and joint question as Case 2, except cross-frame correspondence is marked uncertain; ASECN retains each frame fact separately and refuses to assert a combined conclusion.</p>
+          </div>
+          <div class="badges">
+            <span class="badge badge-open">Init: UNCERTAIN-PARTIAL-EVIDENCE</span>
+            <span class="arrow">→</span>
+            <span class="badge badge-open">Final: UNCERTAIN-CORRESPONDENCE-UNRESOLVED</span>
+          </div>
+        </div>
+        <div class="qbar">
+          <strong>Question (answer-free):</strong> What is visible in the distant sea and what label is readable on the foreground can?
+          <span class="sep">|</span>
+          <strong>Initial frame:</strong> <code>photo1_bg_sharp</code>
+          <span class="sep">|</span>
+          <strong>Extra fetches:</strong> <code>1</code>
+          <span class="sep">|</span>
+          <strong>Continuity / Correspondence:</strong> <code>confirmed</code> / <code>uncertain</code>
+        </div>
+        <div class="grid">
+          <div class="col">
+            <h3>1. Initial Frame Pixel Sharpness</h3>
+            <ul><li><code>region_bg_sea</code> (far): Laplacian=<strong>475.35</strong> → <code>sharp</code></li><li><code>region_fg_can</code> (near): Laplacian=<strong>2.65</strong> → <code>blurred</code></li><li><code>region_fg_can_rear</code> (near): Laplacian=<strong>2.65</strong> → <code>blurred</code></li></ul>
+            <div class="meta">Source: <code>exposed-real-photos</code></div>
+            <div class="meta">Link disclosure: Framing shifted between shots and no capture log proves cross-frame correspondence; combination must be withheld.</div>
+          </div>
+          <div class="col">
+            <h3>2. Active Focus Selection &amp; Reference</h3>
+            <div class="subbox">
+                    <strong>Fetch Step 1:</strong> action=<code>focus_near</code> → frame=<code>photo2_can_sharp</code>
+                    (learned-ecn-rule [<code>FOCUS-POLICY_R1</code>])<br/>
+                    Measured sharpness on <code>region_fg_can</code>: <strong>223.68</strong> (<code>sharp</code>)<br/>
+                    Preserved earlier facts: <code>region_bg_sea=bg_sea_boats_waves_visible [photo1_bg_sharp]</code><br/>
+                    Newly unlocked facts: <code>region_fg_can=fg_can_budweiser_lager_beer [photo2_can_sharp]</code>
+                  </div>
+            <div class="subbox">
+            <strong>Simple Sharpness Reference Selector (evaluator-side):</strong>
+            inspected <strong>2</strong> frame(s) on <code>region_fg_can</code>:
+            <code>photo1_bg_sharp</code>=2.65 (blurred) | <code>photo2_can_sharp</code>=223.68 (sharp)
+            → selected <code>photo2_can_sharp</code>.
+           </div>
+          </div>
+          <div class="col">
+            <h3>3. Provenance-Backed Evidence &amp; Answer</h3>
+            <p class="summary">Both regions were observed sharply in separate frames, but ASECN refuses to combine them because sceneContinuity=confirmed and correspondence=uncertain.</p>
+            <div class="meta">Evidence ASECN status: <code>UNSOLVED</code> | rules: <code>(none)</code></div>
+            <ul><li><code>region_bg_sea</code> = <code>bg_sea_boats_waves_visible</code> — "Sea waves and distant boats sharply resolved" (frame: <code>photo1_bg_sharp</code>, Laplacian=475.35, supplied-scaffolding-gated-by-pixel-sharpness)</li><li><code>region_fg_can</code> = <code>fg_can_budweiser_lager_beer</code> — "Foreground drink can readable as Budweiser Lager Beer" (frame: <code>photo2_can_sharp</code>, Laplacian=223.68, supplied-scaffolding-gated-by-pixel-sharpness)</li></ul>
+          </div>
+        </div>
+        <div class="eval-strip">
+          <strong>Evaluator Check:</strong> Expected <code>UNCERTAIN-PARTIAL-EVIDENCE → UNCERTAIN-CORRESPONDENCE-UNRESOLVED</code> —
+          <strong>MATCH</strong>. Without confirmed correspondence, ef03_cross_frame_combine cannot fire; ASECN withholds joint combination while preserving individual frame provenance.
+        </div>
+      </section>
+<section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Case 4 (Real Pair) — Reverse Direction: Blurred Distant Sea Resolved by Requesting Far Focus</h2>
+            <p class="purpose">Starts with Photo 2 (can sharp, sea/sun defocused bokeh) and asks about the distant sea; ASECN selects focus_far via FOCUS-POLICY_R2 and fetches Photo 1.</p>
+          </div>
+          <div class="badges">
+            <span class="badge badge-open">Init: UNCERTAIN-BLURRED</span>
+            <span class="arrow">→</span>
+            <span class="badge badge-ok">Final: RESOLVED-ECN-ACTIVE-FOCUS</span>
+          </div>
+        </div>
+        <div class="qbar">
+          <strong>Question (answer-free):</strong> What is visible in the distant sea?
+          <span class="sep">|</span>
+          <strong>Initial frame:</strong> <code>photo2_can_sharp</code>
+          <span class="sep">|</span>
+          <strong>Extra fetches:</strong> <code>1</code>
+          <span class="sep">|</span>
+          <strong>Continuity / Correspondence:</strong> <code>confirmed</code> / <code>confirmed</code>
+        </div>
+        <div class="grid">
+          <div class="col">
+            <h3>1. Initial Frame Pixel Sharpness</h3>
+            <ul><li><code>region_bg_sea</code> (far): Laplacian=<strong>1.48</strong> → <code>blurred</code></li><li><code>region_fg_can</code> (near): Laplacian=<strong>223.68</strong> → <code>sharp</code></li><li><code>region_fg_can_rear</code> (near): Laplacian=<strong>223.68</strong> → <code>sharp</code></li></ul>
+            <div class="meta">Source: <code>exposed-real-photos</code></div>
+            <div class="meta">Link disclosure: Disclosed assumption for this test case: frames treated as a static scene with confirmed foreground-can correspondence.</div>
+          </div>
+          <div class="col">
+            <h3>2. Active Focus Selection &amp; Reference</h3>
+            <div class="subbox">
+                    <strong>Fetch Step 1:</strong> action=<code>focus_far</code> → frame=<code>photo1_bg_sharp</code>
+                    (learned-ecn-rule [<code>FOCUS-POLICY_R2</code>])<br/>
+                    Measured sharpness on <code>region_bg_sea</code>: <strong>475.35</strong> (<code>sharp</code>)<br/>
+                    Preserved earlier facts: <code>region_fg_can=fg_can_budweiser_lager_beer [photo2_can_sharp]</code><br/>
+                    Newly unlocked facts: <code>region_bg_sea=bg_sea_boats_waves_visible [photo1_bg_sharp]</code>
+                  </div>
+            <div class="subbox">
+            <strong>Simple Sharpness Reference Selector (evaluator-side):</strong>
+            inspected <strong>2</strong> frame(s) on <code>region_bg_sea</code>:
+            <code>photo1_bg_sharp</code>=475.35 (sharp) | <code>photo2_can_sharp</code>=1.48 (blurred)
+            → selected <code>photo1_bg_sharp</code>.
+           </div>
+          </div>
+          <div class="col">
+            <h3>3. Provenance-Backed Evidence &amp; Answer</h3>
+            <p class="summary">Resolved region_bg_sea=bg_sea_boats_waves_visible from sharp frame photo1_bg_sharp (Laplacian=475.35).</p>
+            <div class="meta">Evidence ASECN status: <code>SOLVED-composed</code> | rules: <code>FOCUS-EVIDENCE_R1, FOCUS-EVIDENCE_R3</code></div>
+            <ul><li><code>region_fg_can</code> = <code>fg_can_budweiser_lager_beer</code> — "Foreground drink can readable as Budweiser Lager Beer" (frame: <code>photo2_can_sharp</code>, Laplacian=223.68, supplied-scaffolding-gated-by-pixel-sharpness)</li><li><code>region_bg_sea</code> = <code>bg_sea_boats_waves_visible</code> — "Sea waves and distant boats sharply resolved" (frame: <code>photo1_bg_sharp</code>, Laplacian=475.35, supplied-scaffolding-gated-by-pixel-sharpness)</li></ul>
+          </div>
+        </div>
+        <div class="eval-strip">
+          <strong>Evaluator Check:</strong> Expected <code>UNCERTAIN-BLURRED → RESOLVED-ECN-ACTIVE-FOCUS</code> —
+          <strong>MATCH</strong>. Photo 2 has blurred sea bokeh (&lt; 40); Photo 1 sharpens the distant sea/boats (&gt; 40).
+        </div>
+      </section>
+<section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Case 5 (Real Pair) — Extra Focus Observation Does Not Help (Physically Occluded Surface)</h2>
+            <p class="purpose">Asks about the hidden rear face of the foreground can; refocusing between Photo 1 and Photo 2 cannot reveal an occluded surface, so ASECN stays OPEN with 0 wasted fetches.</p>
+          </div>
+          <div class="badges">
+            <span class="badge badge-open">Init: OPEN-UNOBSERVABLE-OCCLUDED</span>
+            <span class="arrow">→</span>
+            <span class="badge badge-open">Final: OPEN-UNOBSERVABLE-OCCLUDED</span>
+          </div>
+        </div>
+        <div class="qbar">
+          <strong>Question (answer-free):</strong> What is printed on the hidden rear face of the foreground can?
+          <span class="sep">|</span>
+          <strong>Initial frame:</strong> <code>photo1_bg_sharp</code>
+          <span class="sep">|</span>
+          <strong>Extra fetches:</strong> <code>0</code>
+          <span class="sep">|</span>
+          <strong>Continuity / Correspondence:</strong> <code>confirmed</code> / <code>confirmed</code>
+        </div>
+        <div class="grid">
+          <div class="col">
+            <h3>1. Initial Frame Pixel Sharpness</h3>
+            <ul><li><code>region_bg_sea</code> (far): Laplacian=<strong>475.35</strong> → <code>sharp</code></li><li><code>region_fg_can</code> (near): Laplacian=<strong>2.65</strong> → <code>blurred</code></li><li><code>region_fg_can_rear</code> (near): Laplacian=<strong>2.65</strong> → <code>blurred</code></li></ul>
+            <div class="meta">Source: <code>exposed-real-photos</code></div>
+            <div class="meta">Link disclosure: Disclosed assumption for this test case: frames treated as a static scene with confirmed foreground-can correspondence.</div>
+          </div>
+          <div class="col">
+            <h3>2. Active Focus Selection &amp; Reference</h3>
+            <div class="muted">No additional frame fetched (0 extra fetches).</div>
+            <div class="subbox">
+            <strong>Simple Sharpness Reference Selector (evaluator-side):</strong>
+            inspected <strong>2</strong> frame(s) on <code>region_fg_can_rear</code>:
+            <code>photo1_bg_sharp</code>=2.65 (blurred) | <code>photo2_can_sharp</code>=223.68 (sharp)
+            → selected <code>photo2_can_sharp</code>.
+           </div>
+          </div>
+          <div class="col">
+            <h3>3. Provenance-Backed Evidence &amp; Answer</h3>
+            <p class="summary">Target region region_fg_can_rear is physically occluded from this camera viewpoint; changing focus plane cannot reveal it.</p>
+            <div class="meta">Evidence ASECN status: <code>UNSOLVED</code> | rules: <code>(none)</code></div>
+            <ul><li><code>region_bg_sea</code> = <code>bg_sea_boats_waves_visible</code> — "Sea waves and distant boats sharply resolved" (frame: <code>photo1_bg_sharp</code>, Laplacian=475.35, supplied-scaffolding-gated-by-pixel-sharpness)</li></ul>
+          </div>
+        </div>
+        <div class="eval-strip">
+          <strong>Evaluator Check:</strong> Expected <code>OPEN-UNOBSERVABLE-OCCLUDED → OPEN-UNOBSERVABLE-OCCLUDED</code> —
+          <strong>MATCH</strong>. Refocusing reveals visible blurred detail but cannot reveal a physically occluded rear surface; 0 extra frames fetched.
+        </div>
+      </section>
+<section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Case 6 (Synthetic Control) — Deterministic Rendered Two-Plane Active Focus &amp; Combination</h2>
+            <p class="purpose">Purely rendered two-plane PNG pair with real multi-pass box blur; confirms active focus selection and cross-frame combination independently of the real photographs.</p>
+          </div>
+          <div class="badges">
+            <span class="badge badge-open">Init: UNCERTAIN-PARTIAL-EVIDENCE</span>
+            <span class="arrow">→</span>
+            <span class="badge badge-ok">Final: RESOLVED-COMBINED-TWO-FRAMES</span>
+          </div>
+        </div>
+        <div class="qbar">
+          <strong>Question (answer-free):</strong> What patterns are visible on both the far panel and the near panel?
+          <span class="sep">|</span>
+          <strong>Initial frame:</strong> <code>synth_frame_far</code>
+          <span class="sep">|</span>
+          <strong>Extra fetches:</strong> <code>1</code>
+          <span class="sep">|</span>
+          <strong>Continuity / Correspondence:</strong> <code>confirmed</code> / <code>confirmed</code>
+        </div>
+        <div class="grid">
+          <div class="col">
+            <h3>1. Initial Frame Pixel Sharpness</h3>
+            <ul><li><code>synth_far_panel</code> (far): Laplacian=<strong>53720.77</strong> → <code>sharp</code></li><li><code>synth_near_panel</code> (near): Laplacian=<strong>0.91</strong> → <code>blurred</code></li></ul>
+            <div class="meta">Source: <code>synthetic-rendered-pngs</code></div>
+            <div class="meta">Link disclosure: Synthetic rendered calibration pair from identical static scene.</div>
+          </div>
+          <div class="col">
+            <h3>2. Active Focus Selection &amp; Reference</h3>
+            <div class="subbox">
+                    <strong>Fetch Step 1:</strong> action=<code>focus_near</code> → frame=<code>synth_frame_near</code>
+                    (learned-ecn-rule [<code>FOCUS-POLICY_R1</code>])<br/>
+                    Measured sharpness on <code>synth_near_panel</code>: <strong>31846.19</strong> (<code>sharp</code>)<br/>
+                    Preserved earlier facts: <code>synth_far_panel=synth_far_panel_pattern_verified [synth_frame_far]</code><br/>
+                    Newly unlocked facts: <code>synth_near_panel=synth_near_panel_label_verified [synth_frame_near]</code>
+                  </div>
+            <div class="subbox">
+            <strong>Simple Sharpness Reference Selector (evaluator-side):</strong>
+            inspected <strong>2</strong> frame(s) on <code>synth_near_panel</code>:
+            <code>synth_frame_far</code>=0.91 (blurred) | <code>synth_frame_near</code>=31846.19 (sharp)
+            → selected <code>synth_frame_near</code>.
+           </div>
+          </div>
+          <div class="col">
+            <h3>3. Provenance-Backed Evidence &amp; Answer</h3>
+            <p class="summary">Combined sharp evidence across two frames under confirmed continuity &amp; correspondence: synth_far_panel=synth_far_panel_pattern_verified [synth_frame_far] + synth_near_panel=synth_near_panel_label_verified [synth_frame_near].</p>
+            <div class="meta">Evidence ASECN status: <code>SOLVED-climbed</code> | rules: <code>FOCUS-EVIDENCE_R1, FOCUS-EVIDENCE_R4</code></div>
+            <ul><li><code>synth_far_panel</code> = <code>synth_far_panel_pattern_verified</code> — "Far plane pattern clearly resolved" (frame: <code>synth_frame_far</code>, Laplacian=53720.77, supplied-scaffolding-gated-by-pixel-sharpness)</li><li><code>synth_near_panel</code> = <code>synth_near_panel_label_verified</code> — "Near plane label clearly resolved" (frame: <code>synth_frame_near</code>, Laplacian=31846.19, supplied-scaffolding-gated-by-pixel-sharpness)</li></ul>
+          </div>
+        </div>
+        <div class="eval-strip">
+          <strong>Evaluator Check:</strong> Expected <code>UNCERTAIN-PARTIAL-EVIDENCE → RESOLVED-COMBINED-TWO-FRAMES</code> —
+          <strong>MATCH</strong>. Synthetic far-sharp frame + learned focus_near fetch combine both panels cleanly.
+        </div>
+      </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ASECN v0.1.0 Pixel-Grounded OCR &amp; Compositional Reasoning Prototype</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 24px; color: #1e293b; background: #f8fafc; line-height: 1.45; }
+  h1, h2, h3 { margin: 0 0 10px 0; }
+  .banner { background: #fff; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 18px; }
+  .note { background: #fffbeb; border: 1px solid #fde68a; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin: 12px 0 22px 0; font-size: 14px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #f1f5f9; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .cat { font-size: 12px; font-weight: 500; color: #475569; background: #e2e8f0; padding: 2px 8px; border-radius: 99px; margin-left: 8px; }
+  .badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+  .badge.ok { background: #dcfce7; color: #166534; }
+  .badge.warn { background: #fef3c7; color: #92400e; }
+  .badge.err { background: #fee2e2; color: #991b1b; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 10px 0; }
+  .lbl { font-weight: 700; font-size: 13px; margin-bottom: 6px; color: #334155; }
+  .thumb { max-width: 100%; max-height: 150px; border: 1px solid #94a3b8; border-radius: 4px; background: #e2e8f0; display: block; margin-bottom: 6px; }
+  .meta { font-size: 12px; color: #334155; margin-bottom: 3px; }
+  .trace { background: #f8fafc; border-top: 1px solid #e2e8f0; padding-top: 8px; margin-top: 8px; font-size: 12px; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+  summary {cursor:pointer;font-weight:650;color:#075e62;padding:10px 0}
+  body {max-width:1120px;margin:24px auto;padding:0 18px;overflow-wrap:anywhere}
+  table {display:block;overflow:auto;max-width:100%}
+  .card-head {flex-wrap:wrap}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}.card-head{display:block}.badge{display:inline-block}.cat{margin:5px 0}h1{font-size:24px}.thumb{max-height:230px}}
+</style>
+</head>
+<body><nav style="display:flex;flex-wrap:wrap;gap:16px;margin:0 auto 20px;max-width:1080px;font:600 14px/1.5 system-ui,sans-serif"><a style="color:#006663" href="index.html">← ASECN Universal Core</a></nav>
+  <h1>ASECN v0.1.0 — Pixel-Grounded OCR, Observation Choice &amp; Compositional Reasoning</h1>
+  <p><a href="#dev5_real_beach_can_pair">Go to the Goa photographs</a> · <a href="#scenes">Compare all seven cases</a></p>
+  <div class="banner">
+    <strong>OCR Backend:</strong> <code>tesseract</code> (tesseract 5.5.2), fixed settings <code>stdin stdout --psm 6 tsv</code>, min confidence <code>80%</code>.<br/>
+    <strong>Shared Core:</strong> Unchanged <code>src/core/universalEngine.ts</code> (0 core edits).<br/>
+    <strong>Practice Costs (reported separately):</strong>
+    Policy learning (2 calibration tasks from 0 rules): <code>10</code> verifier calls, <code>20</code> OCR calls, <code>1144 ms</code>, admitted <code>PIXEL-OBS-POLICY_R1, PIXEL-OBS-POLICY_R2</code>.<br/>
+    Compositional spatial learning (1 nested-container task from 4 minimal 1-step axioms): <code>7</code> verifier calls, <code>1 ms</code>, admitted <code>PIXEL-SPATIAL_R5</code>.
+  </div>
+  <div class="note">
+    <strong>What the demonstration measures</strong><br/>
+    ASECN chooses a second observation. Tesseract reads the pixels. The developer supplies the target areas and whether the two frames correspond.
+    On the Goa pair, check the recorded action and the raw OCR tokens below. The green check compares the outcome with an expected status. An expected refusal can pass even when no label was read.
+  </div>
+
+  <details><summary>Show the policy comparisons, costs and removal tests</summary>
+  <h2>1. Observation-Policy Comparison (1-Additional-Observation Budget)</h2>
+  <table>
+    <thead><tr><th>Policy Arm</th><th>Resolvable Rendered Solved</th><th>All 7 Dev Expectations Matched</th><th>Additional Obs Used</th><th>Total OCR Calls</th><th>Elapsed</th></tr></thead>
+    <tbody><tr>
+        <td><code>ecn_learned</code></td>
+        <td>4/4</td>
+        <td>7/7</td>
+        <td>7</td>
+        <td>14 scene + 14 policy-verify = <strong>28</strong></td>
+        <td>1771 ms</td>
+      </tr>
+<tr>
+        <td><code>fixed_always_native_crop</code></td>
+        <td>2/4</td>
+        <td>4/7</td>
+        <td>7</td>
+        <td>14 scene + 0 policy-verify = <strong>14</strong></td>
+        <td>927 ms</td>
+      </tr>
+<tr>
+        <td><code>fixed_always_refocus</code></td>
+        <td>2/4</td>
+        <td>5/7</td>
+        <td>7</td>
+        <td>14 scene + 0 policy-verify = <strong>14</strong></td>
+        <td>980 ms</td>
+      </tr>
+<tr>
+        <td><code>fixed_sharpness_heuristic</code></td>
+        <td>4/4</td>
+        <td>7/7</td>
+        <td>7</td>
+        <td>14 scene + 0 policy-verify = <strong>14</strong></td>
+        <td>989 ms</td>
+      </tr></tbody>
+  </table>
+
+  <h2>2. Compositional Spatial + OCR Reasoning Comparison</h2>
+  <table>
+    <thead><tr><th>Reasoning Arm (same learned obs policy &amp; real OCR)</th><th>Resolvable Nested Trays Solved</th><th>Spatial Verifier Calls</th><th>Nodes Expanded</th><th>Elapsed</th></tr></thead>
+    <tbody><tr>
+        <td><code>foundation_only_shallow (depth-2)</code></td>
+        <td>0/4</td>
+        <td>12</td>
+        <td>110</td>
+        <td>928 ms</td>
+      </tr>
+<tr>
+        <td><code>practiced_ecn_shallow (depth-2 + learned composite)</code></td>
+        <td>4/4</td>
+        <td>16</td>
+        <td>1294</td>
+        <td>929 ms</td>
+      </tr>
+<tr>
+        <td><code>foundation_only_bounded_climb (deeper non-mutating search)</code></td>
+        <td>4/4</td>
+        <td>52</td>
+        <td>1428</td>
+        <td>952 ms</td>
+      </tr></tbody>
+  </table>
+
+  <h2>3. Single-Rule Causal Ablations (Actual Answers &amp; Actions)</h2>
+  <table>
+    <thead><tr><th>Ablation Check</th><th>Practiced</th><th>After Removing Rule</th><th>After Restoring Rule</th></tr></thead>
+    <tbody>
+      <tr><td>Obs policy rule <code>PIXEL-OBS-POLICY_R1</code> (crisp scenes dev1, dev2)</td><td>2/2</td><td>0/2 (actions: null, null)</td><td>2/2</td></tr>
+      <tr><td>Obs policy rule <code>PIXEL-OBS-POLICY_R2</code> (defocused scenes dev3, dev4)</td><td>2/2</td><td>0/2 (actions: null, null)</td><td>2/2</td></tr>
+      <tr><td>Spatial composition rule <code>PIXEL-SPATIAL_R5</code> (all 4 nested trays)</td><td>4/4</td><td>0/4</td><td>4/4</td></tr>
+    </tbody>
+  </table>
+
+  </details>
+  <h2 id="scenes">Seven scenes · observation, action and result</h2>
+
+      <div class="card" id="dev1_crisp_nested_k4">
+        <div class="card-head">
+          <h3>dev1_crisp_nested_k4 <span class="cat">crisp_needs_native_crop</span></h3>
+          <span class="badge ok">RESOLVED</span>
+        </div>
+        <p class="desc"><strong>Query (answer-free):</strong> Read the text on card_left and determine which outer tray (tray_blue or tray_purple) contains it.</p>
+        <div class="grid">
+          <div>
+            <div class="lbl">1. Starting Low-Res Overview</div>
+            <img src="images/dev1_crisp_nested_k4_overview.png" alt="overview" class="thumb" />
+            <div class="meta">Laplacian: <code>9250.62</code> (threshold 1500) &rarr; <code>overview_edge_crisp</code></div>
+            <div class="meta">Overview OCR: <code>UNREADABLE</code> raw=""</div>
+          </div>
+          <div>
+            <div class="lbl">2. Chosen 1-Step Observation</div>
+            <div class="meta">Action: <code>inspect_native_crop</code></div>
+            <div class="meta">Selected by: <code>ecn_learned(PIXEL-OBS-POLICY_R1)</code></div>
+            <div class="meta">Frames read: <code>dev1_crisp_nested_k4_f1_overview, dev1_crisp_nested_k4_f1_native</code></div>
+            <div class="meta">OCR calls: <code>2</code> | Elapsed: <code>246 ms</code></div>
+          </div>
+          <div>
+            <div class="lbl">3. Resulting Pixels &amp; Raw OCR Evidence</div>
+            <img src="images/dev1_crisp_nested_k4_after_inspect_native_crop.png" alt="post-action crop" class="thumb" />
+            <div class="meta">Post-action OCR status: <code>READABLE</code></div>
+            <div class="meta">Raw Tesseract tokens: <code>CARD (93.1%), K4 (92.3%)</code></div>
+            <div class="meta">Normalized text: <code>CARD K4</code></div>
+          </div>
+        </div>
+        <div class="trace">
+          <div><strong>Pixel-detected covers_xy:</strong> <code>tray_blue&gt;box_green, box_green&gt;sleeve_red, sleeve_red&gt;card_left, tray_purple&gt;box_orange, box_orange&gt;sleeve_teal, sleeve_teal&gt;card_right</code></div>
+          <div><strong>ASECN answer:</strong> text=<code>CARD K4</code>, tray=<code>tray_blue</code> | <strong>Evaluator match:</strong> <code>MATCH</code></div>
+          <div><strong>Spatial proof steps:</strong> <code>[PIXEL-SPATIAL_R1] =&gt; card_text_at(dev1_crisp_nested_k4_f1, card_left, text_card_k4)</code></div>
+          <div><strong>Explanation:</strong> OCR read &quot;CARD K4&quot; (92.7%) via inspect_native_crop; ASECN derived holds_text_at(dev1_crisp_nested_k4_f1, tray_blue, text_card_k4) in 1 step(s).</div>
+        </div>
+      </div>
+
+      <div class="card" id="dev2_crisp_nested_d7">
+        <div class="card-head">
+          <h3>dev2_crisp_nested_d7 <span class="cat">crisp_needs_native_crop</span></h3>
+          <span class="badge ok">RESOLVED</span>
+        </div>
+        <p class="desc"><strong>Query (answer-free):</strong> Read the text on card_b and determine which outer tray (tray_crimson or tray_gold) contains it.</p>
+        <div class="grid">
+          <div>
+            <div class="lbl">1. Starting Low-Res Overview</div>
+            <img src="images/dev2_crisp_nested_d7_overview.png" alt="overview" class="thumb" />
+            <div class="meta">Laplacian: <code>6315.28</code> (threshold 1500) &rarr; <code>overview_edge_crisp</code></div>
+            <div class="meta">Overview OCR: <code>UNREADABLE</code> raw=""</div>
+          </div>
+          <div>
+            <div class="lbl">2. Chosen 1-Step Observation</div>
+            <div class="meta">Action: <code>inspect_native_crop</code></div>
+            <div class="meta">Selected by: <code>ecn_learned(PIXEL-OBS-POLICY_R1)</code></div>
+            <div class="meta">Frames read: <code>dev2_crisp_nested_d7_f1_overview, dev2_crisp_nested_d7_f1_native</code></div>
+            <div class="meta">OCR calls: <code>2</code> | Elapsed: <code>232 ms</code></div>
+          </div>
+          <div>
+            <div class="lbl">3. Resulting Pixels &amp; Raw OCR Evidence</div>
+            <img src="images/dev2_crisp_nested_d7_after_inspect_native_crop.png" alt="post-action crop" class="thumb" />
+            <div class="meta">Post-action OCR status: <code>READABLE</code></div>
+            <div class="meta">Raw Tesseract tokens: <code>DOCK (96.5%), 7 (96.5%)</code></div>
+            <div class="meta">Normalized text: <code>DOCK 7</code></div>
+          </div>
+        </div>
+        <div class="trace">
+          <div><strong>Pixel-detected covers_xy:</strong> <code>tray_crimson&gt;box_cyan, box_cyan&gt;sleeve_olive, sleeve_olive&gt;card_a, tray_gold&gt;box_navy, box_navy&gt;sleeve_plum, sleeve_plum&gt;card_b</code></div>
+          <div><strong>ASECN answer:</strong> text=<code>DOCK 7</code>, tray=<code>tray_gold</code> | <strong>Evaluator match:</strong> <code>MATCH</code></div>
+          <div><strong>Spatial proof steps:</strong> <code>[PIXEL-SPATIAL_R1] =&gt; card_text_at(dev2_crisp_nested_d7_f1, card_b, text_dock_7)</code></div>
+          <div><strong>Explanation:</strong> OCR read &quot;DOCK 7&quot; (96.5%) via inspect_native_crop; ASECN derived holds_text_at(dev2_crisp_nested_d7_f1, tray_gold, text_dock_7) in 1 step(s).</div>
+        </div>
+      </div>
+
+      <div class="card" id="dev3_defocused_nested_r3">
+        <div class="card-head">
+          <h3>dev3_defocused_nested_r3 <span class="cat">defocused_needs_refocus</span></h3>
+          <span class="badge ok">RESOLVED</span>
+        </div>
+        <p class="desc"><strong>Query (answer-free):</strong> Read the text on card_r and determine which outer tray (tray_blue or tray_purple) contains it.</p>
+        <div class="grid">
+          <div>
+            <div class="lbl">1. Starting Low-Res Overview</div>
+            <img src="images/dev3_defocused_nested_r3_overview.png" alt="overview" class="thumb" />
+            <div class="meta">Laplacian: <code>117.85</code> (threshold 1500) &rarr; <code>overview_edge_soft</code></div>
+            <div class="meta">Overview OCR: <code>UNREADABLE</code> raw=""</div>
+          </div>
+          <div>
+            <div class="lbl">2. Chosen 1-Step Observation</div>
+            <div class="meta">Action: <code>refocus_other_frame</code></div>
+            <div class="meta">Selected by: <code>ecn_learned(PIXEL-OBS-POLICY_R2)</code></div>
+            <div class="meta">Frames read: <code>dev3_defocused_nested_r3_f1_overview, dev3_defocused_nested_r3_f2_native</code></div>
+            <div class="meta">OCR calls: <code>2</code> | Elapsed: <code>235 ms</code></div>
+          </div>
+          <div>
+            <div class="lbl">3. Resulting Pixels &amp; Raw OCR Evidence</div>
+            <img src="images/dev3_defocused_nested_r3_after_refocus_other_frame.png" alt="post-action crop" class="thumb" />
+            <div class="meta">Post-action OCR status: <code>READABLE</code></div>
+            <div class="meta">Raw Tesseract tokens: <code>CARD (92.9%), R3 (92.4%)</code></div>
+            <div class="meta">Normalized text: <code>CARD R3</code></div>
+          </div>
+        </div>
+        <div class="trace">
+          <div><strong>Pixel-detected covers_xy:</strong> <code>tray_blue&gt;box_green, box_green&gt;sleeve_red, sleeve_red&gt;card_l, tray_purple&gt;box_orange, box_orange&gt;sleeve_teal, sleeve_teal&gt;card_r</code></div>
+          <div><strong>ASECN answer:</strong> text=<code>CARD R3</code>, tray=<code>tray_purple</code> | <strong>Evaluator match:</strong> <code>MATCH</code></div>
+          <div><strong>Spatial proof steps:</strong> <code>[PIXEL-SPATIAL_R1] =&gt; card_text_at(dev3_defocused_nested_r3_f2, card_r, text_card_r3) ; [PIXEL-SPATIAL_R2] =&gt; card_text_at(dev3_defocused_nested_r3_f1, card_r, text_card_r3)</code></div>
+          <div><strong>Explanation:</strong> OCR read &quot;CARD R3&quot; (92.7%) via refocus_other_frame; ASECN derived holds_text_at(dev3_defocused_nested_r3_f1, tray_purple, text_card_r3) in 2 step(s).</div>
+        </div>
+      </div>
+
+      <div class="card" id="dev4_defocused_nested_g4">
+        <div class="card-head">
+          <h3>dev4_defocused_nested_g4 <span class="cat">defocused_needs_refocus</span></h3>
+          <span class="badge ok">RESOLVED</span>
+        </div>
+        <p class="desc"><strong>Query (answer-free):</strong> Read the text on card_x and determine which outer tray (tray_slate or tray_berry) contains it.</p>
+        <div class="grid">
+          <div>
+            <div class="lbl">1. Starting Low-Res Overview</div>
+            <img src="images/dev4_defocused_nested_g4_overview.png" alt="overview" class="thumb" />
+            <div class="meta">Laplacian: <code>669.05</code> (threshold 1500) &rarr; <code>overview_edge_soft</code></div>
+            <div class="meta">Overview OCR: <code>UNREADABLE</code> raw=""</div>
+          </div>
+          <div>
+            <div class="lbl">2. Chosen 1-Step Observation</div>
+            <div class="meta">Action: <code>refocus_other_frame</code></div>
+            <div class="meta">Selected by: <code>ecn_learned(PIXEL-OBS-POLICY_R2)</code></div>
+            <div class="meta">Frames read: <code>dev4_defocused_nested_g4_f1_overview, dev4_defocused_nested_g4_f2_native</code></div>
+            <div class="meta">OCR calls: <code>2</code> | Elapsed: <code>234 ms</code></div>
+          </div>
+          <div>
+            <div class="lbl">3. Resulting Pixels &amp; Raw OCR Evidence</div>
+            <img src="images/dev4_defocused_nested_g4_after_refocus_other_frame.png" alt="post-action crop" class="thumb" />
+            <div class="meta">Post-action OCR status: <code>READABLE</code></div>
+            <div class="meta">Raw Tesseract tokens: <code>GATE (96.1%), 4 (96.4%)</code></div>
+            <div class="meta">Normalized text: <code>GATE 4</code></div>
+          </div>
+        </div>
+        <div class="trace">
+          <div><strong>Pixel-detected covers_xy:</strong> <code>tray_slate&gt;box_amber, box_amber&gt;sleeve_forest, sleeve_forest&gt;card_x, tray_berry&gt;box_sky, box_sky&gt;sleeve_bronze, sleeve_bronze&gt;card_y</code></div>
+          <div><strong>ASECN answer:</strong> text=<code>GATE 4</code>, tray=<code>tray_slate</code> | <strong>Evaluator match:</strong> <code>MATCH</code></div>
+          <div><strong>Spatial proof steps:</strong> <code>[PIXEL-SPATIAL_R1] =&gt; card_text_at(dev4_defocused_nested_g4_f2, card_x, text_gate_4) ; [PIXEL-SPATIAL_R2] =&gt; card_text_at(dev4_defocused_nested_g4_f1, card_x, text_gate_4)</code></div>
+          <div><strong>Explanation:</strong> OCR read &quot;GATE 4&quot; (96.3%) via refocus_other_frame; ASECN derived holds_text_at(dev4_defocused_nested_g4_f1, tray_slate, text_gate_4) in 2 step(s).</div>
+        </div>
+      </div>
+
+      <div class="card" id="dev5_real_beach_can_pair">
+        <div class="card-head">
+          <h3>dev5_real_beach_can_pair <span class="cat">real_photo_exposed_ocr_limit</span></h3>
+          <span class="badge warn">UNRESOLVED-OCR-UNREADABLE</span>
+        </div>
+        <p class="desc"><strong>Query (answer-free):</strong> What readable text appears on the selected foreground can region (exposed real beach/can photograph pair)?</p>
+        <div class="grid">
+          <div>
+            <div class="lbl">1. Starting Low-Res Overview</div>
+            <img src="images/dev5_real_beach_can_overview.png" alt="overview" class="thumb" />
+            <div class="meta">Laplacian: <code>70.33</code> (threshold 1500) &rarr; <code>overview_edge_soft</code></div>
+            <div class="meta">Overview OCR: <code>UNREADABLE</code> raw="| |"</div>
+          </div>
+          <div>
+            <div class="lbl">2. Chosen 1-Step Observation</div>
+            <div class="meta">Action: <code>refocus_other_frame</code></div>
+            <div class="meta">Selected by: <code>ecn_learned(PIXEL-OBS-POLICY_R2)</code></div>
+            <div class="meta">Frames read: <code>photo1_bg_sharp_overview, photo2_can_sharp_native</code></div>
+            <div class="meta">OCR calls: <code>2</code> | Elapsed: <code>402 ms</code></div>
+          </div>
+          <div>
+            <div class="lbl">3. Resulting Pixels &amp; Raw OCR Evidence</div>
+            <img src="images/dev5_real_beach_can_pair_after_refocus_other_frame.png" alt="post-action crop" class="thumb" />
+            <div class="meta">Post-action OCR status: <code>UNREADABLE</code></div>
+            <div class="meta">Raw Tesseract tokens: <code>wf (38.4%), 4 (54.8%), 4 (88.3%), oS (18.5%)</code></div>
+            <div class="meta">Normalized text: <code>none</code></div>
+          </div>
+        </div>
+        <div class="trace">
+          <div><strong>Pixel-detected covers_xy:</strong> <code>none</code></div>
+          <div><strong>ASECN answer:</strong> text=<code>null</code>, tray=<code>null</code> | <strong>Evaluator match:</strong> <code>MATCH</code></div>
+          <div><strong>Spatial proof steps:</strong> <code>none</code></div>
+          <div><strong>Explanation:</strong> OCR remained unreadable after refocus_other_frame (raw=&quot;wf 4 4 oS&quot;, tokens passing confidence filter=1, no usable text symbol). Stored labels are never consulted.</div>
+        </div>
+      </div>
+
+      <div class="card" id="dev6_occluded_unresolvable">
+        <div class="card-head">
+          <h3>dev6_occluded_unresolvable <span class="cat">unresolvable_occluded</span></h3>
+          <span class="badge warn">UNRESOLVED-OCR-UNREADABLE</span>
+        </div>
+        <p class="desc"><strong>Query (answer-free):</strong> Read the text on card_occ and determine which outer tray (tray_blue or tray_purple) contains it.</p>
+        <div class="grid">
+          <div>
+            <div class="lbl">1. Starting Low-Res Overview</div>
+            <img src="images/dev6_occluded_unresolvable_overview.png" alt="overview" class="thumb" />
+            <div class="meta">Laplacian: <code>6308.4</code> (threshold 1500) &rarr; <code>overview_edge_crisp</code></div>
+            <div class="meta">Overview OCR: <code>UNREADABLE</code> raw=""</div>
+          </div>
+          <div>
+            <div class="lbl">2. Chosen 1-Step Observation</div>
+            <div class="meta">Action: <code>inspect_native_crop</code></div>
+            <div class="meta">Selected by: <code>ecn_learned(PIXEL-OBS-POLICY_R1)</code></div>
+            <div class="meta">Frames read: <code>dev6_occluded_unresolvable_f1_overview, dev6_occluded_unresolvable_f1_native</code></div>
+            <div class="meta">OCR calls: <code>2</code> | Elapsed: <code>226 ms</code></div>
+          </div>
+          <div>
+            <div class="lbl">3. Resulting Pixels &amp; Raw OCR Evidence</div>
+            <img src="images/dev6_occluded_unresolvable_after_inspect_native_crop.png" alt="post-action crop" class="thumb" />
+            <div class="meta">Post-action OCR status: <code>UNREADABLE</code></div>
+            <div class="meta">Raw Tesseract tokens: <code>(no raw OCR tokens)</code></div>
+            <div class="meta">Normalized text: <code>none</code></div>
+          </div>
+        </div>
+        <div class="trace">
+          <div><strong>Pixel-detected covers_xy:</strong> <code>tray_blue&gt;box_green, box_green&gt;sleeve_red, sleeve_red&gt;card_occ, tray_purple&gt;box_orange, box_orange&gt;sleeve_teal, sleeve_teal&gt;card_clear</code></div>
+          <div><strong>ASECN answer:</strong> text=<code>null</code>, tray=<code>null</code> | <strong>Evaluator match:</strong> <code>MATCH</code></div>
+          <div><strong>Spatial proof steps:</strong> <code>none</code></div>
+          <div><strong>Explanation:</strong> OCR remained unreadable after inspect_native_crop (raw=&quot;&quot;, tokens passing confidence filter=0, no usable text symbol). Stored labels are never consulted.</div>
+        </div>
+      </div>
+
+      <div class="card" id="dev7_uncertain_correspondence">
+        <div class="card-head">
+          <h3>dev7_uncertain_correspondence <span class="cat">cross_frame_uncertain</span></h3>
+          <span class="badge warn">UNRESOLVED-CROSS-FRAME-UNCERTAIN</span>
+        </div>
+        <p class="desc"><strong>Query (answer-free):</strong> Read the text on card_unc and determine which outer tray (tray_blue or tray_purple) contains it.</p>
+        <div class="grid">
+          <div>
+            <div class="lbl">1. Starting Low-Res Overview</div>
+            <img src="images/dev7_uncertain_correspondence_overview.png" alt="overview" class="thumb" />
+            <div class="meta">Laplacian: <code>619.56</code> (threshold 1500) &rarr; <code>overview_edge_soft</code></div>
+            <div class="meta">Overview OCR: <code>UNREADABLE</code> raw=""</div>
+          </div>
+          <div>
+            <div class="lbl">2. Chosen 1-Step Observation</div>
+            <div class="meta">Action: <code>refocus_other_frame</code></div>
+            <div class="meta">Selected by: <code>ecn_learned(PIXEL-OBS-POLICY_R2)</code></div>
+            <div class="meta">Frames read: <code>dev7_uncertain_correspondence_f1_overview, dev7_uncertain_correspondence_f2_native</code></div>
+            <div class="meta">OCR calls: <code>2</code> | Elapsed: <code>233 ms</code></div>
+          </div>
+          <div>
+            <div class="lbl">3. Resulting Pixels &amp; Raw OCR Evidence</div>
+            <img src="images/dev7_uncertain_correspondence_after_refocus_other_frame.png" alt="post-action crop" class="thumb" />
+            <div class="meta">Post-action OCR status: <code>READABLE</code></div>
+            <div class="meta">Raw Tesseract tokens: <code>CARD (93.1%), B2 (93%)</code></div>
+            <div class="meta">Normalized text: <code>CARD B2</code></div>
+          </div>
+        </div>
+        <div class="trace">
+          <div><strong>Pixel-detected covers_xy:</strong> <code>tray_blue&gt;box_green, box_green&gt;sleeve_red, sleeve_red&gt;card_unc, tray_purple&gt;box_orange, box_orange&gt;sleeve_teal, sleeve_teal&gt;card_other</code></div>
+          <div><strong>ASECN answer:</strong> text=<code>null</code>, tray=<code>null</code> | <strong>Evaluator match:</strong> <code>MATCH</code></div>
+          <div><strong>Spatial proof steps:</strong> <code>none</code></div>
+          <div><strong>Explanation:</strong> OCR read &quot;CARD B2&quot; in dev7_uncertain_correspondence_f2, but cross-frame transfer to dev7_uncertain_correspondence_f1 is blocked (continuity=confirmed, correspondence=uncertain).</div>
+        </div>
+      </div>
+</body>
+</html>

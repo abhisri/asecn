@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite ASECN Universal Core."
+title: "ASECN Universal Core"
+type: software
+version: "0.1.0"
+repository-code: "https://github.com/abhisri/asecn"
+date-released: 2026-12-13
+license: "Apache-2.0"
+authors:
+  - family-names: "Srivastava"
+    given-names: "Abhishek"

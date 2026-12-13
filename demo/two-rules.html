@@ -1,0 +1,1292 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASECN · Two rules, one missing lesson</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f2ec;color:#172f2c;font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:30px 28px 40px}
+header,.row,.choice,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{padding-bottom:12px;border-bottom:1px solid #becbc1}
+header,.mono,h3{font:600 12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+header b{font:800 18px system-ui;letter-spacing:.15em}
+h1,h2{font:normal clamp(36px,5vw,51px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:24px 0 10px}
+h2{font-size:32px}h3{margin:0 0 5px;color:#44635a}
+p{margin:6px 0 14px}p.lead{font-size:17px;max-width:800px}p.note,footer{font-size:14px;color:#4c615c;margin-top:12px}
+button,select{color:inherit;border:1px solid #bfcec3;border-radius:6px;background:#fffef9;padding:10px 13px;cursor:pointer;font:600 14px system-ui,sans-serif}
+button[aria-pressed=true]{background:#185c4c;border-color:#185c4c;color:white}
+button:focus-visible,select:focus-visible{outline:3px solid #d88a4c;outline-offset:2px}
+button:hover{border-color:#185c4c}nav{justify-content:flex-start;flex-wrap:wrap;margin:21px 0 12px;gap:6px}
+select{max-width:100%;min-width:0;margin-left:auto}
+section{display:grid;grid-template-columns:38% 1fr;border:1px solid #cdd7ce;border-radius:12px;overflow:hidden;background:#fffefb}
+aside{background:#e3ebe2;text-align:center;padding:20px 14px}
+svg{display:block;width:100%}#ink{max-width:250px;margin:auto}
+article{padding:23px 26px;min-width:0}article+article{border-top:1px solid #d4dbd3}
+h4{font:normal 23px/1.2 Georgia,serif;margin:9px 0 12px}
+.res{background:#eaf3eb;border-left:3px solid #17634a;padding:9px 12px;font-size:15px;color:#154738;border-radius:4px}
+.miss{background:#fdf0e5;border-color:#c76530;color:#8a3612}
+small{font:13px/1.4 system-ui;color:#456456}
+hr{border:0;border-top:1px solid #c3cfc7;margin:25px 0 16px}
+#shiftBox{border:1px solid #cdd7ce;border-radius:12px;background:#fffefb;padding:18px 24px}
+#locator{margin:15px 0 13px;background:#eef0eb;border-radius:4px}
+#readouts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#readouts b{display:block;margin-bottom:6px}
+footer{padding-bottom:20px}
+@media(max-width:700px){main{padding:16px 14px}header,.mono,h3{font-size:10px}section,#readouts{grid-template-columns:1fr}#ink{max-width:180px}aside,article,#shiftBox{padding:16px}nav button{flex:auto}select{width:100%}h1{font-size:35px}h2{font-size:28px}h4{font-size:21px}h3{line-height:1.5}}
+</style><main>
+<nav aria-label="Return" style="display:block;margin:0 0 16px"><a style="color:#00665e;font:600 14px system-ui" href="index.html#questions">← All experiments</a></nav><header><b>ASECN</b><span>Development exercise</span></header>
+<h1>Which rule still works on a bigger L?</h1>
+<p class="lead">We removed all four letter recognizers. ASECN picked six pictures from its mistakes and asked a smaller question. <strong>Is this an L?</strong> Two of its answers illustrate why a perfect practice score can mislead.</p>
+<nav aria-label="Choose a glyph"><button id="small">Practice L</button><button id="large">Larger L</button><button id="mirror">Mirrored L</button><select id="sample" aria-label="All 18 pictures"></select></nav>
+<section aria-live="polite">
+<aside><div class="mono" id="which"></div><svg id="ink" viewBox="0 0 270 243" role="img" aria-label="Glyph and its horizontal ink centre"></svg>
+<small>Orange marks the average horizontal position of the dark pixels. Distances start at the centres of the outermost pixels.</small></aside>
+<div><article><div class="row"><h3>Chosen · 6 program nodes</h3><small>10/12 on new sizes</small></div>
+<h4>Is the ink centre less than one pixel from the left edge?</h4>
+<div class="res" id="a"></div></article>
+<article><div class="row"><h3>Third choice · 9 nodes</h3><small>12/12 on new sizes</small></div>
+<h4>Is the ink centre closer to the left edge than the right?</h4><div class="res" id="b"></div></article></div>
+</section>
+<p class="note">Both rules scored 6/6 in practice. The search prefers shorter programs. Its third choice had the same printed formula as the earlier teacher-guided L recognizer. We scored that saved recognizer separately. With the shorter rule, the best retry still scored 7/11. ASECN saved no classifier.</p>
+<hr>
+<h2>Does moving the boxes change the answer?</h2>
+<p>In another test, ASECN had to pick which column to inspect. We removed its learned “left of” relation. The new rule chose left whenever the dark strip began at zero. Try moving both boxes together.</p>
+<nav aria-label="Change coordinates"><button id="origin">Original coordinates</button><button id="move">Shift right 23 pixels</button><button id="side">Swap sides</button></nav>
+<div id="shiftBox" aria-live="polite">
+<div class="row"><h3 id="place"></h3><small>Green is the crop</small></div>
+<svg id="locator" viewBox="0 0 800 96" role="img" aria-label="Strip and crop along the horizontal axis"></svg>
+<div id="readouts"><div><b>Rule using “left of”</b><div id="old" class="res"></div></div><div><b>Rule using zero</b><div id="new" class="res"></div></div></div>
+</div>
+<p class="note">The decisions matched on all 96 pictures. After translating both input boxes, they matched on 48. This second check measures the column decision alone. The original pictures and their pixels stayed unchanged.</p>
+<footer>Offline replay of measured results. The original VL6a lesson controller and synthesis code were held fixed. The developer supplied the tasks, examples and scoring. Neither task used the VL6a crop expansion routine.</footer></main>
+<script>
+const d={
+  "teaching": [
+    {
+      "id": "vl5a_cls_06_L_a",
+      "source": "practice",
+      "glyph": "L",
+      "w": 12,
+      "h": 10,
+      "ink": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "selected": true,
+      "old": true,
+      "left": 0.5,
+      "right": 1.5
+    },
+    {
+      "id": "vl5a_cls_07_L_b",
+      "source": "practice",
+      "glyph": "L",
+      "w": 12,
+      "h": 10,
+      "ink": [
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "selected": true,
+      "old": true,
+      "left": 0.75,
+      "right": 2.25
+    },
+    {
+      "id": "vl5a_cls_08_ML_a",
+      "source": "practice",
+      "glyph": "MIRROR_L",
+      "w": 12,
+      "h": 10,
+      "ink": [
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 1.5,
+      "right": 0.5
+    },
+    {
+      "id": "vl5a_cls_09_ML_b",
+      "source": "practice",
+      "glyph": "MIRROR_L",
+      "w": 12,
+      "h": 10,
+      "ink": [
+        {
+          "x": 9,
+          "y": 3
+        },
+        {
+          "x": 9,
+          "y": 4
+        },
+        {
+          "x": 9,
+          "y": 5
+        },
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 2.25,
+      "right": 0.75
+    },
+    {
+      "id": "vl5a_cls_10_O_a",
+      "source": "practice",
+      "glyph": "O",
+      "w": 12,
+      "h": 10,
+      "ink": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 1,
+      "right": 1
+    },
+    {
+      "id": "vl5a_cls_11_O_b",
+      "source": "practice",
+      "glyph": "O",
+      "w": 12,
+      "h": 10,
+      "ink": [
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 9,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 9,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 9,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 6
+        },
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 1.5,
+      "right": 1.5
+    }
+  ],
+  "dev": [
+    {
+      "id": "vl4_pr_O_01",
+      "source": "changed",
+      "glyph": "O",
+      "w": 16,
+      "h": 16,
+      "ink": [
+        {
+          "x": 8,
+          "y": 2
+        },
+        {
+          "x": 9,
+          "y": 2
+        },
+        {
+          "x": 10,
+          "y": 2
+        },
+        {
+          "x": 11,
+          "y": 2
+        },
+        {
+          "x": 12,
+          "y": 2
+        },
+        {
+          "x": 13,
+          "y": 2
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 13,
+          "y": 3
+        },
+        {
+          "x": 8,
+          "y": 4
+        },
+        {
+          "x": 13,
+          "y": 4
+        },
+        {
+          "x": 8,
+          "y": 5
+        },
+        {
+          "x": 13,
+          "y": 5
+        },
+        {
+          "x": 8,
+          "y": 6
+        },
+        {
+          "x": 13,
+          "y": 6
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 13,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 8
+        },
+        {
+          "x": 13,
+          "y": 8
+        },
+        {
+          "x": 8,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 11,
+          "y": 9
+        },
+        {
+          "x": 12,
+          "y": 9
+        },
+        {
+          "x": 13,
+          "y": 9
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 2.5,
+      "right": 2.5
+    },
+    {
+      "id": "vl4_pr_O_02",
+      "source": "changed",
+      "glyph": "O",
+      "w": 20,
+      "h": 20,
+      "ink": [
+        {
+          "x": 2,
+          "y": 10
+        },
+        {
+          "x": 3,
+          "y": 10
+        },
+        {
+          "x": 4,
+          "y": 10
+        },
+        {
+          "x": 5,
+          "y": 10
+        },
+        {
+          "x": 6,
+          "y": 10
+        },
+        {
+          "x": 7,
+          "y": 10
+        },
+        {
+          "x": 8,
+          "y": 10
+        },
+        {
+          "x": 9,
+          "y": 10
+        },
+        {
+          "x": 2,
+          "y": 11
+        },
+        {
+          "x": 9,
+          "y": 11
+        },
+        {
+          "x": 2,
+          "y": 12
+        },
+        {
+          "x": 9,
+          "y": 12
+        },
+        {
+          "x": 2,
+          "y": 13
+        },
+        {
+          "x": 9,
+          "y": 13
+        },
+        {
+          "x": 2,
+          "y": 14
+        },
+        {
+          "x": 9,
+          "y": 14
+        },
+        {
+          "x": 2,
+          "y": 15
+        },
+        {
+          "x": 9,
+          "y": 15
+        },
+        {
+          "x": 2,
+          "y": 16
+        },
+        {
+          "x": 9,
+          "y": 16
+        },
+        {
+          "x": 2,
+          "y": 17
+        },
+        {
+          "x": 3,
+          "y": 17
+        },
+        {
+          "x": 4,
+          "y": 17
+        },
+        {
+          "x": 5,
+          "y": 17
+        },
+        {
+          "x": 6,
+          "y": 17
+        },
+        {
+          "x": 7,
+          "y": 17
+        },
+        {
+          "x": 8,
+          "y": 17
+        },
+        {
+          "x": 9,
+          "y": 17
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 3.5,
+      "right": 3.5
+    },
+    {
+      "id": "vl4_pr_O_03",
+      "source": "changed",
+      "glyph": "O",
+      "w": 16,
+      "h": 16,
+      "ink": [
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 8
+        },
+        {
+          "x": 6,
+          "y": 8
+        },
+        {
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 1,
+      "right": 1
+    },
+    {
+      "id": "vl4_pr_O_04",
+      "source": "changed",
+      "glyph": "O",
+      "w": 18,
+      "h": 18,
+      "ink": [
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 11,
+          "y": 9
+        },
+        {
+          "x": 12,
+          "y": 9
+        },
+        {
+          "x": 13,
+          "y": 9
+        },
+        {
+          "x": 14,
+          "y": 9
+        },
+        {
+          "x": 15,
+          "y": 9
+        },
+        {
+          "x": 16,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 16,
+          "y": 10
+        },
+        {
+          "x": 10,
+          "y": 11
+        },
+        {
+          "x": 16,
+          "y": 11
+        },
+        {
+          "x": 10,
+          "y": 12
+        },
+        {
+          "x": 16,
+          "y": 12
+        },
+        {
+          "x": 10,
+          "y": 13
+        },
+        {
+          "x": 16,
+          "y": 13
+        },
+        {
+          "x": 10,
+          "y": 14
+        },
+        {
+          "x": 11,
+          "y": 14
+        },
+        {
+          "x": 12,
+          "y": 14
+        },
+        {
+          "x": 13,
+          "y": 14
+        },
+        {
+          "x": 14,
+          "y": 14
+        },
+        {
+          "x": 15,
+          "y": 14
+        },
+        {
+          "x": 16,
+          "y": 14
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 3,
+      "right": 3
+    },
+    {
+      "id": "vl4_pr_L_01",
+      "source": "changed",
+      "glyph": "L",
+      "w": 16,
+      "h": 16,
+      "ink": [
+        {
+          "x": 9,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 8
+        },
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 10
+        },
+        {
+          "x": 9,
+          "y": 11
+        },
+        {
+          "x": 9,
+          "y": 12
+        },
+        {
+          "x": 10,
+          "y": 12
+        },
+        {
+          "x": 11,
+          "y": 12
+        },
+        {
+          "x": 12,
+          "y": 12
+        }
+      ],
+      "selected": true,
+      "old": true,
+      "left": 0.6666666666666661,
+      "right": 2.333333333333334
+    },
+    {
+      "id": "vl4_pr_L_02",
+      "source": "changed",
+      "glyph": "L",
+      "w": 20,
+      "h": 20,
+      "ink": [
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 7
+        },
+        {
+          "x": 3,
+          "y": 8
+        },
+        {
+          "x": 3,
+          "y": 9
+        },
+        {
+          "x": 4,
+          "y": 9
+        },
+        {
+          "x": 5,
+          "y": 9
+        },
+        {
+          "x": 6,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "selected": false,
+      "old": true,
+      "left": 1.1538461538461542,
+      "right": 3.846153846153846
+    },
+    {
+      "id": "vl4_pr_L_03",
+      "source": "changed",
+      "glyph": "L",
+      "w": 16,
+      "h": 16,
+      "ink": [
+        {
+          "x": 1,
+          "y": 8
+        },
+        {
+          "x": 1,
+          "y": 9
+        },
+        {
+          "x": 1,
+          "y": 10
+        },
+        {
+          "x": 1,
+          "y": 11
+        },
+        {
+          "x": 1,
+          "y": 12
+        },
+        {
+          "x": 2,
+          "y": 12
+        },
+        {
+          "x": 3,
+          "y": 12
+        },
+        {
+          "x": 4,
+          "y": 12
+        },
+        {
+          "x": 5,
+          "y": 12
+        }
+      ],
+      "selected": false,
+      "old": true,
+      "left": 1.1111111111111112,
+      "right": 2.888888888888889
+    },
+    {
+      "id": "vl4_pr_L_04",
+      "source": "changed",
+      "glyph": "L",
+      "w": 18,
+      "h": 16,
+      "ink": [
+        {
+          "x": 11,
+          "y": 2
+        },
+        {
+          "x": 11,
+          "y": 3
+        },
+        {
+          "x": 11,
+          "y": 4
+        },
+        {
+          "x": 11,
+          "y": 5
+        },
+        {
+          "x": 11,
+          "y": 6
+        },
+        {
+          "x": 12,
+          "y": 6
+        },
+        {
+          "x": 13,
+          "y": 6
+        }
+      ],
+      "selected": true,
+      "old": true,
+      "left": 0.4285714285714288,
+      "right": 1.5714285714285712
+    },
+    {
+      "id": "vl4_pr_ML_01",
+      "source": "changed",
+      "glyph": "MIRROR_L",
+      "w": 16,
+      "h": 16,
+      "ink": [
+        {
+          "x": 12,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 8
+        },
+        {
+          "x": 12,
+          "y": 9
+        },
+        {
+          "x": 12,
+          "y": 10
+        },
+        {
+          "x": 12,
+          "y": 11
+        },
+        {
+          "x": 9,
+          "y": 12
+        },
+        {
+          "x": 10,
+          "y": 12
+        },
+        {
+          "x": 11,
+          "y": 12
+        },
+        {
+          "x": 12,
+          "y": 12
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 2.333333333333334,
+      "right": 0.6666666666666661
+    },
+    {
+      "id": "vl4_pr_ML_02",
+      "source": "changed",
+      "glyph": "MIRROR_L",
+      "w": 20,
+      "h": 20,
+      "ink": [
+        {
+          "x": 8,
+          "y": 2
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 8,
+          "y": 4
+        },
+        {
+          "x": 8,
+          "y": 5
+        },
+        {
+          "x": 8,
+          "y": 6
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 8
+        },
+        {
+          "x": 3,
+          "y": 9
+        },
+        {
+          "x": 4,
+          "y": 9
+        },
+        {
+          "x": 5,
+          "y": 9
+        },
+        {
+          "x": 6,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 3.846153846153846,
+      "right": 1.1538461538461542
+    },
+    {
+      "id": "vl4_pr_ML_03",
+      "source": "changed",
+      "glyph": "MIRROR_L",
+      "w": 16,
+      "h": 16,
+      "ink": [
+        {
+          "x": 5,
+          "y": 8
+        },
+        {
+          "x": 5,
+          "y": 9
+        },
+        {
+          "x": 5,
+          "y": 10
+        },
+        {
+          "x": 5,
+          "y": 11
+        },
+        {
+          "x": 1,
+          "y": 12
+        },
+        {
+          "x": 2,
+          "y": 12
+        },
+        {
+          "x": 3,
+          "y": 12
+        },
+        {
+          "x": 4,
+          "y": 12
+        },
+        {
+          "x": 5,
+          "y": 12
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 2.888888888888889,
+      "right": 1.1111111111111112
+    },
+    {
+      "id": "vl4_pr_ML_04",
+      "source": "changed",
+      "glyph": "MIRROR_L",
+      "w": 18,
+      "h": 16,
+      "ink": [
+        {
+          "x": 13,
+          "y": 2
+        },
+        {
+          "x": 13,
+          "y": 3
+        },
+        {
+          "x": 13,
+          "y": 4
+        },
+        {
+          "x": 13,
+          "y": 5
+        },
+        {
+          "x": 11,
+          "y": 6
+        },
+        {
+          "x": 12,
+          "y": 6
+        },
+        {
+          "x": 13,
+          "y": 6
+        }
+      ],
+      "selected": false,
+      "old": false,
+      "left": 1.5714285714285712,
+      "right": 0.4285714285714288
+    }
+  ],
+  "positions": [
+    [
+      {
+        "id": "4-2-13-I-0-0",
+        "args": {
+          "observation": {
+            "minX": 0,
+            "maxX": 1,
+            "minY": 0,
+            "maxY": 3
+          },
+          "query": {
+            "minX": 2,
+            "maxX": 14,
+            "minY": 0,
+            "maxY": 3
+          }
+        },
+        "guided": "left",
+        "column": "left",
+        "called": [
+          "VL3_LEFT_OF_10"
+        ],
+        "translated": "left",
+        "used": "left",
+        "status": "exact"
+      },
+      {
+        "id": "4-2-13-I-0-0",
+        "args": {
+          "observation": {
+            "minX": 0,
+            "maxX": 1,
+            "minY": 0,
+            "maxY": 3
+          },
+          "query": {
+            "minX": 2,
+            "maxX": 14,
+            "minY": 0,
+            "maxY": 3
+          }
+        },
+        "guided": "left",
+        "column": "left",
+        "called": [
+          "CONTRAST_30"
+        ],
+        "translated": "right",
+        "used": "left",
+        "status": "exact"
+      }
+    ],
+    [
+      {
+        "id": "4-2-13-I-1-0",
+        "args": {
+          "observation": {
+            "minX": 13,
+            "maxX": 14,
+            "minY": 0,
+            "maxY": 3
+          },
+          "query": {
+            "minX": 0,
+            "maxX": 12,
+            "minY": 0,
+            "maxY": 3
+          }
+        },
+        "guided": "right",
+        "column": "right",
+        "called": [
+          "VL3_LEFT_OF_10"
+        ],
+        "translated": "right",
+        "used": "right",
+        "status": "exact"
+      },
+      {
+        "id": "4-2-13-I-1-0",
+        "args": {
+          "observation": {
+            "minX": 13,
+            "maxX": 14,
+            "minY": 0,
+            "maxY": 3
+          },
+          "query": {
+            "minX": 0,
+            "maxX": 12,
+            "minY": 0,
+            "maxY": 3
+          }
+        },
+        "guided": "right",
+        "column": "right",
+        "called": [
+          "CONTRAST_30"
+        ],
+        "translated": "right",
+        "used": "right",
+        "status": "exact"
+      }
+    ]
+  ]
+};
+const by=id=>document.getElementById(id),all=d.teaching.concat(d.dev);
+const names={I:'I',L:'L',MIRROR_L:'Mirrored L',O:'O'};
+function dims(r){return [r.left+r.right+1,Math.max(...r.ink.map(p=>p.y))-Math.min(...r.ink.map(p=>p.y))+1].map(Math.round).join(' × ')}
+all.forEach((r,i)=>by('sample').add(new Option((r.source==='practice'?'Practice':'Changed')+' · '+names[r.glyph]+' · '+dims(r)+'  (#'+(i+1)+')',i)));
+const btn={small:0,large:all.findIndex(r=>r.id==='vl4_pr_L_02'),mirror:all.findIndex(r=>r.id==='vl4_pr_ML_02')};
+function output(id,ok,text){const b=by(id);b.className=ok?'res':'res miss';b.textContent=text+(ok?'  ✓':'  ✕')}
+function rect(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'}
+function glyph(i){
+ by('sample').value=i;
+ for(const k of Object.keys(btn))by(k).setAttribute('aria-pressed',String(btn[k]===i));
+ const r=all[i],l=r.left.toFixed(2),rt=r.right.toFixed(2),pts=r.ink;
+ const minX=Math.min(...pts.map(p=>p.x)),minY=Math.min(...pts.map(p=>p.y)),w=Math.round(r.left+r.right+1),h=Math.max(...pts.map(p=>p.y))-minY+1;
+ const unit=20,ox=135-w*unit/2,oy=113-h*unit/2;
+ let svg='';
+ for(let j=0;j<w;j++)for(let k=0;k<h;k++)svg+=rect(ox+j*unit,oy+k*unit,19,19,'#fffdf5');
+ for(const p of pts)svg+=rect(ox+(p.x-minX)*unit,oy+(p.y-minY)*unit,19,19,'#193e39');
+ svg+=rect(ox+(r.left+.5)*unit-1.6,oy-9,3,unit*h+17,'#f48333');
+ by('ink').innerHTML=svg+'<text x="135" y="233" text-anchor="middle" font-size="14" fill="#254638">'+l+' px left · '+rt+' px right</text>';
+ by('which').textContent=names[r.glyph]+' · '+dims(r);
+ output('a',r.selected===(r.glyph==='L'),l+' < 1   →   '+(r.selected?'Yes':'No'));
+ output('b',r.old===(r.glyph==='L'),l+' < '+rt+'   →   '+(r.old?'Yes':'No'));
+}
+for(const k of Object.keys(btn))by(k).onclick=()=>glyph(btn[k]);
+by('sample').onchange=e=>glyph(Number(e.target.value));
+let shift=false,side=0;
+function locate(){
+ const [baseline,removed]=d.positions[side],{observation:a,query:b}=removed.args;
+ const off=shift?23:0,key=shift?'translated':'column';
+ const bar=(r,c)=>rect(20+(r.minX+off)*20,12,(r.maxX-r.minX+1)*20-1,48,c);
+ let s=bar(a,'#233936')+bar(b,'#70b096');
+ for(const x of [0,5,10,15,20,23,30,35])s+='<text x="'+(30+x*20)+'" y="86" text-anchor="middle" font-size="20" fill="#35524b">'+x+'</text>';
+ by('locator').innerHTML=s;
+ by('place').textContent='Dark strip starts at '+(a.minX+off);
+ by('origin').setAttribute('aria-pressed',String(!shift));by('move').setAttribute('aria-pressed',String(shift));
+ for(const [name,r] of [['old',baseline],['new',removed]])output(name,r[key]===removed.guided,'Look '+r[key]+'   ·   '+(shift&&name==='new'?'48':'96')+'/96');
+}
+by('origin').onclick=()=>{shift=false;locate()};by('move').onclick=()=>{shift=true;locate()};by('side').onclick=()=>{side=1-side;locate()};glyph(btn.large);locate();
+</script></html>

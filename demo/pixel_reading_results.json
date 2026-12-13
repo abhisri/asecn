@@ -1,0 +1,2381 @@
+{
+  "generatedAt": "2026-12-13T04:35:14.294Z",
+  "ocrBackend": {
+    "name": "tesseract",
+    "version": "tesseract 5.5.2",
+    "binaryPath": "tesseract",
+    "settings": [
+      "stdin",
+      "stdout",
+      "--psm",
+      "6",
+      "tsv"
+    ],
+    "minTokenConfidence": 80,
+    "overviewSharpThreshold": 1500
+  },
+  "originalPhotosVerifiedUntouched": {
+    "photo1Sha256": "0b77de181f2dbbd08fbf15cc6a6252f80f84afd2b09b339e4447a8be34541910",
+    "photo2Sha256": "4cb3e4c2ab722d00e3c0c4bb344f749ac6d02f75f121661995648653bdcb6ef9"
+  },
+  "practice": {
+    "obsPolicy": {
+      "verifierCalls": 10,
+      "ocrCalls": 20,
+      "elapsedMs": 1144,
+      "admittedRuleIds": [
+        "PIXEL-OBS-POLICY_R1",
+        "PIXEL-OBS-POLICY_R2"
+      ],
+      "admittedRules": [
+        {
+          "id": "PIXEL-OBS-POLICY_R1",
+          "origin": "schematic-proposer",
+          "premises": [
+            "ocr_unreadable(?0)",
+            "overview_edge_crisp(?0)"
+          ],
+          "conclusion": "choose_obs(inspect_native_crop, ?0)"
+        },
+        {
+          "id": "PIXEL-OBS-POLICY_R2",
+          "origin": "schematic-proposer",
+          "premises": [
+            "ocr_unreadable(?0)",
+            "overview_edge_soft(?0)"
+          ],
+          "conclusion": "choose_obs(refocus_other_frame, ?0)"
+        }
+      ],
+      "falseMismatchRejected": true
+    },
+    "spatialComposition": {
+      "coldWallBeforePracticeStatus": "UNSOLVED",
+      "verifierCalls": 7,
+      "elapsedMs": 1,
+      "admittedRuleIds": [
+        "PIXEL-SPATIAL_R5"
+      ],
+      "admittedRules": [
+        {
+          "id": "PIXEL-SPATIAL_R5",
+          "origin": "self-curriculum",
+          "premises": [
+            "card_text_at(?0, ?1, ?2)",
+            "covers_xy(?3, ?1)",
+            "covers_xy(?4, ?3)",
+            "covers_xy(?5, ?4)"
+          ],
+          "conclusion": "holds_text_at(?0, ?5, ?2)"
+        }
+      ]
+    }
+  },
+  "policyComparison": [
+    {
+      "policyMode": "ecn_learned",
+      "resolvableRenderedSolved": 4,
+      "resolvableRenderedTotal": 4,
+      "allDevMatches": 7,
+      "allDevTotal": 7,
+      "totalAdditionalObservations": 7,
+      "totalSceneOcrCalls": 14,
+      "totalPolicyVerifierOcrCalls": 14,
+      "totalOcrCalls": 28,
+      "totalElapsedMs": 1771,
+      "perScene": [
+        {
+          "sceneId": "dev1_crisp_nested_k4",
+          "chosenAction": "inspect_native_crop",
+          "status": "RESOLVED",
+          "answeredText": "CARD K4",
+          "answeredTrayId": "tray_blue",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 2,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev2_crisp_nested_d7",
+          "chosenAction": "inspect_native_crop",
+          "status": "RESOLVED",
+          "answeredText": "DOCK 7",
+          "answeredTrayId": "tray_gold",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 2,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev3_defocused_nested_r3",
+          "chosenAction": "refocus_other_frame",
+          "status": "RESOLVED",
+          "answeredText": "CARD R3",
+          "answeredTrayId": "tray_purple",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 2,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev4_defocused_nested_g4",
+          "chosenAction": "refocus_other_frame",
+          "status": "RESOLVED",
+          "answeredText": "GATE 4",
+          "answeredTrayId": "tray_slate",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 2,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev5_real_beach_can_pair",
+          "chosenAction": "refocus_other_frame",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 2,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev6_occluded_unresolvable",
+          "chosenAction": "inspect_native_crop",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 2,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev7_uncertain_correspondence",
+          "chosenAction": "refocus_other_frame",
+          "status": "UNRESOLVED-CROSS-FRAME-UNCERTAIN",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 2,
+          "answerCorrect": true
+        }
+      ]
+    },
+    {
+      "policyMode": "fixed_always_native_crop",
+      "resolvableRenderedSolved": 2,
+      "resolvableRenderedTotal": 4,
+      "allDevMatches": 4,
+      "allDevTotal": 7,
+      "totalAdditionalObservations": 7,
+      "totalSceneOcrCalls": 14,
+      "totalPolicyVerifierOcrCalls": 0,
+      "totalOcrCalls": 14,
+      "totalElapsedMs": 927,
+      "perScene": [
+        {
+          "sceneId": "dev1_crisp_nested_k4",
+          "chosenAction": "inspect_native_crop",
+          "status": "RESOLVED",
+          "answeredText": "CARD K4",
+          "answeredTrayId": "tray_blue",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev2_crisp_nested_d7",
+          "chosenAction": "inspect_native_crop",
+          "status": "RESOLVED",
+          "answeredText": "DOCK 7",
+          "answeredTrayId": "tray_gold",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev3_defocused_nested_r3",
+          "chosenAction": "inspect_native_crop",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": false
+        },
+        {
+          "sceneId": "dev4_defocused_nested_g4",
+          "chosenAction": "inspect_native_crop",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": false
+        },
+        {
+          "sceneId": "dev5_real_beach_can_pair",
+          "chosenAction": "inspect_native_crop",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev6_occluded_unresolvable",
+          "chosenAction": "inspect_native_crop",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev7_uncertain_correspondence",
+          "chosenAction": "inspect_native_crop",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": false
+        }
+      ]
+    },
+    {
+      "policyMode": "fixed_always_refocus",
+      "resolvableRenderedSolved": 2,
+      "resolvableRenderedTotal": 4,
+      "allDevMatches": 5,
+      "allDevTotal": 7,
+      "totalAdditionalObservations": 7,
+      "totalSceneOcrCalls": 14,
+      "totalPolicyVerifierOcrCalls": 0,
+      "totalOcrCalls": 14,
+      "totalElapsedMs": 980,
+      "perScene": [
+        {
+          "sceneId": "dev1_crisp_nested_k4",
+          "chosenAction": "refocus_other_frame",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": false
+        },
+        {
+          "sceneId": "dev2_crisp_nested_d7",
+          "chosenAction": "refocus_other_frame",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": false
+        },
+        {
+          "sceneId": "dev3_defocused_nested_r3",
+          "chosenAction": "refocus_other_frame",
+          "status": "RESOLVED",
+          "answeredText": "CARD R3",
+          "answeredTrayId": "tray_purple",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev4_defocused_nested_g4",
+          "chosenAction": "refocus_other_frame",
+          "status": "RESOLVED",
+          "answeredText": "GATE 4",
+          "answeredTrayId": "tray_slate",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev5_real_beach_can_pair",
+          "chosenAction": "refocus_other_frame",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev6_occluded_unresolvable",
+          "chosenAction": "refocus_other_frame",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev7_uncertain_correspondence",
+          "chosenAction": "refocus_other_frame",
+          "status": "UNRESOLVED-CROSS-FRAME-UNCERTAIN",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        }
+      ]
+    },
+    {
+      "policyMode": "fixed_sharpness_heuristic",
+      "resolvableRenderedSolved": 4,
+      "resolvableRenderedTotal": 4,
+      "allDevMatches": 7,
+      "allDevTotal": 7,
+      "totalAdditionalObservations": 7,
+      "totalSceneOcrCalls": 14,
+      "totalPolicyVerifierOcrCalls": 0,
+      "totalOcrCalls": 14,
+      "totalElapsedMs": 989,
+      "perScene": [
+        {
+          "sceneId": "dev1_crisp_nested_k4",
+          "chosenAction": "inspect_native_crop",
+          "status": "RESOLVED",
+          "answeredText": "CARD K4",
+          "answeredTrayId": "tray_blue",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev2_crisp_nested_d7",
+          "chosenAction": "inspect_native_crop",
+          "status": "RESOLVED",
+          "answeredText": "DOCK 7",
+          "answeredTrayId": "tray_gold",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev3_defocused_nested_r3",
+          "chosenAction": "refocus_other_frame",
+          "status": "RESOLVED",
+          "answeredText": "CARD R3",
+          "answeredTrayId": "tray_purple",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev4_defocused_nested_g4",
+          "chosenAction": "refocus_other_frame",
+          "status": "RESOLVED",
+          "answeredText": "GATE 4",
+          "answeredTrayId": "tray_slate",
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev5_real_beach_can_pair",
+          "chosenAction": "refocus_other_frame",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev6_occluded_unresolvable",
+          "chosenAction": "inspect_native_crop",
+          "status": "UNRESOLVED-OCR-UNREADABLE",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        },
+        {
+          "sceneId": "dev7_uncertain_correspondence",
+          "chosenAction": "refocus_other_frame",
+          "status": "UNRESOLVED-CROSS-FRAME-UNCERTAIN",
+          "answeredText": null,
+          "answeredTrayId": null,
+          "sceneOcrCalls": 2,
+          "policyVerifierOcrCalls": 0,
+          "answerCorrect": true
+        }
+      ]
+    }
+  ],
+  "reasoningComparison": [
+    {
+      "arm": "foundation_only_shallow (depth-2)",
+      "resolvableNestedSolved": 0,
+      "resolvableNestedTotal": 4,
+      "totalSpatialVerifierCalls": 12,
+      "totalSpatialNodesExpanded": 110,
+      "totalElapsedMs": 928
+    },
+    {
+      "arm": "practiced_ecn_shallow (depth-2 + learned composite)",
+      "resolvableNestedSolved": 4,
+      "resolvableNestedTotal": 4,
+      "totalSpatialVerifierCalls": 16,
+      "totalSpatialNodesExpanded": 1294,
+      "totalElapsedMs": 929
+    },
+    {
+      "arm": "foundation_only_bounded_climb (deeper non-mutating search)",
+      "resolvableNestedSolved": 4,
+      "resolvableNestedTotal": 4,
+      "totalSpatialVerifierCalls": 52,
+      "totalSpatialNodesExpanded": 1428,
+      "totalElapsedMs": 952
+    }
+  ],
+  "ablations": {
+    "obsCropRule": {
+      "ruleId": "PIXEL-OBS-POLICY_R1",
+      "practicedSolved": 2,
+      "ablatedSolved": 0,
+      "ablatedActions": [
+        "null",
+        "null"
+      ],
+      "restoredSolved": 2
+    },
+    "obsRefocusRule": {
+      "ruleId": "PIXEL-OBS-POLICY_R2",
+      "practicedSolved": 2,
+      "ablatedSolved": 0,
+      "ablatedActions": [
+        "null",
+        "null"
+      ],
+      "restoredSolved": 2
+    },
+    "spatialCompositeRule": {
+      "ruleId": "PIXEL-SPATIAL_R5",
+      "practicedSolved": 4,
+      "ablatedSolved": 0,
+      "restoredSolved": 4
+    }
+  },
+  "primaryEvaluations": [
+    {
+      "sceneId": "dev1_crisp_nested_k4",
+      "expectation": {
+        "sceneId": "dev1_crisp_nested_k4",
+        "category": "crisp_needs_native_crop",
+        "expectedStatus": "RESOLVED",
+        "expectedAction": "inspect_native_crop",
+        "expectedText": "CARD K4",
+        "expectedTrayId": "tray_blue",
+        "notes": "Small crisp card at 6x overview needs native 1x crop + 3-level containment composition."
+      },
+      "overviewPngFile": "dev1_crisp_nested_k4_overview.png",
+      "postActionCropFile": "dev1_crisp_nested_k4_after_inspect_native_crop.png",
+      "match": {
+        "exactMatch": true,
+        "answerCorrect": true
+      },
+      "result": {
+        "sceneId": "dev1_crisp_nested_k4",
+        "policyMode": "ecn_learned",
+        "reasoningMode": "ecn_shallow",
+        "query": {
+          "kind": "find_tray_for_card",
+          "cardRegionId": "card_left",
+          "candidateTrayIds": [
+            "tray_blue",
+            "tray_purple"
+          ],
+          "description": "Read the text on card_left and determine which outer tray (tray_blue or tray_purple) contains it."
+        },
+        "status": "RESOLVED",
+        "overviewLaplacianEnergy": 9250.62,
+        "overviewSharpThreshold": 1500,
+        "overviewFeature": "overview_edge_crisp",
+        "overviewOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev1_crisp_nested_k4_f1",
+          "sourceKind": "overview",
+          "imageSize": {
+            "width": 27,
+            "height": 17
+          },
+          "cropRectPx": {
+            "left": 21,
+            "top": 34,
+            "width": 27,
+            "height": 17
+          },
+          "status": "UNREADABLE",
+          "rawTokens": [],
+          "acceptedTokens": [],
+          "combinedRawText": "",
+          "normalizedText": "",
+          "symbolicToken": null,
+          "meanConfidence": 0,
+          "elapsedMs": 57
+        },
+        "chosenAction": "inspect_native_crop",
+        "selectedBy": "ecn_learned(PIXEL-OBS-POLICY_R1)",
+        "matchedPolicyRuleIds": [
+          "PIXEL-OBS-POLICY_R1"
+        ],
+        "additionalObservationsUsed": 1,
+        "framesRead": [
+          "dev1_crisp_nested_k4_f1_overview",
+          "dev1_crisp_nested_k4_f1_native"
+        ],
+        "postActionOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev1_crisp_nested_k4_f1",
+          "sourceKind": "native_crop",
+          "imageSize": {
+            "width": 161,
+            "height": 94
+          },
+          "cropRectPx": {
+            "left": 127,
+            "top": 210,
+            "width": 161,
+            "height": 94
+          },
+          "status": "READABLE",
+          "rawTokens": [
+            {
+              "text": "CARD",
+              "confidence": 93.1,
+              "boxPx": {
+                "left": 12,
+                "top": 34,
+                "width": 76,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 139,
+                "top": 244,
+                "width": 76,
+                "height": 25
+              }
+            },
+            {
+              "text": "K4",
+              "confidence": 92.3,
+              "boxPx": {
+                "left": 113,
+                "top": 34,
+                "width": 36,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 240,
+                "top": 244,
+                "width": 36,
+                "height": 25
+              }
+            }
+          ],
+          "acceptedTokens": [
+            {
+              "text": "CARD",
+              "confidence": 93.1,
+              "boxPx": {
+                "left": 12,
+                "top": 34,
+                "width": 76,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 139,
+                "top": 244,
+                "width": 76,
+                "height": 25
+              }
+            },
+            {
+              "text": "K4",
+              "confidence": 92.3,
+              "boxPx": {
+                "left": 113,
+                "top": 34,
+                "width": 36,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 240,
+                "top": 244,
+                "width": 36,
+                "height": 25
+              }
+            }
+          ],
+          "combinedRawText": "CARD K4",
+          "normalizedText": "CARD K4",
+          "symbolicToken": "text_card_k4",
+          "meanConfidence": 92.7,
+          "elapsedMs": 56
+        },
+        "detectedBoxes": [
+          {
+            "id": "tray_blue",
+            "xMin": 9,
+            "yMin": 13,
+            "xMax": 59,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_green",
+            "xMin": 13,
+            "yMin": 19,
+            "xMax": 55,
+            "yMax": 65,
+            "pixelCount": 690
+          },
+          {
+            "id": "sleeve_red",
+            "xMin": 17,
+            "yMin": 25,
+            "xMax": 51,
+            "yMax": 59,
+            "pixelCount": 607
+          },
+          {
+            "id": "card_left",
+            "xMin": 20,
+            "yMin": 34,
+            "xMax": 48,
+            "yMax": 51,
+            "pixelCount": 446
+          },
+          {
+            "id": "tray_purple",
+            "xMin": 68,
+            "yMin": 13,
+            "xMax": 118,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_orange",
+            "xMin": 73,
+            "yMin": 19,
+            "xMax": 114,
+            "yMax": 65,
+            "pixelCount": 642
+          },
+          {
+            "id": "sleeve_teal",
+            "xMin": 76,
+            "yMin": 25,
+            "xMax": 110,
+            "yMax": 59,
+            "pixelCount": 607
+          },
+          {
+            "id": "card_right",
+            "xMin": 79,
+            "yMin": 34,
+            "xMax": 107,
+            "yMax": 51,
+            "pixelCount": 458
+          }
+        ],
+        "pixelDerivedCovers": [
+          {
+            "outer": "tray_blue",
+            "inner": "box_green"
+          },
+          {
+            "outer": "box_green",
+            "inner": "sleeve_red"
+          },
+          {
+            "outer": "sleeve_red",
+            "inner": "card_left"
+          },
+          {
+            "outer": "tray_purple",
+            "inner": "box_orange"
+          },
+          {
+            "outer": "box_orange",
+            "inner": "sleeve_teal"
+          },
+          {
+            "outer": "sleeve_teal",
+            "inner": "card_right"
+          }
+        ],
+        "answeredText": "CARD K4",
+        "answeredSymbolicToken": "text_card_k4",
+        "answeredTrayId": "tray_blue",
+        "frameLocalRetainedText": null,
+        "spatialProofSteps": [
+          "[PIXEL-SPATIAL_R1] => card_text_at(dev1_crisp_nested_k4_f1, card_left, text_card_k4)"
+        ],
+        "spatialRulesUsed": [
+          "PIXEL-SPATIAL_R1",
+          "PIXEL-SPATIAL_R5"
+        ],
+        "ocrCallsUsed": 2,
+        "policyVerifierCallsUsed": 1,
+        "spatialVerifierCallsUsed": 4,
+        "spatialNodesExpanded": 257,
+        "elapsedMs": 246,
+        "explanation": "OCR read \"CARD K4\" (92.7%) via inspect_native_crop; ECN derived holds_text_at(dev1_crisp_nested_k4_f1, tray_blue, text_card_k4) in 1 step(s)."
+      }
+    },
+    {
+      "sceneId": "dev2_crisp_nested_d7",
+      "expectation": {
+        "sceneId": "dev2_crisp_nested_d7",
+        "category": "crisp_needs_native_crop",
+        "expectedStatus": "RESOLVED",
+        "expectedAction": "inspect_native_crop",
+        "expectedText": "DOCK 7",
+        "expectedTrayId": "tray_gold",
+        "notes": "Transfer to changed text, colors, and swapped right-side tray layout."
+      },
+      "overviewPngFile": "dev2_crisp_nested_d7_overview.png",
+      "postActionCropFile": "dev2_crisp_nested_d7_after_inspect_native_crop.png",
+      "match": {
+        "exactMatch": true,
+        "answerCorrect": true
+      },
+      "result": {
+        "sceneId": "dev2_crisp_nested_d7",
+        "policyMode": "ecn_learned",
+        "reasoningMode": "ecn_shallow",
+        "query": {
+          "kind": "find_tray_for_card",
+          "cardRegionId": "card_b",
+          "candidateTrayIds": [
+            "tray_crimson",
+            "tray_gold"
+          ],
+          "description": "Read the text on card_b and determine which outer tray (tray_crimson or tray_gold) contains it."
+        },
+        "status": "RESOLVED",
+        "overviewLaplacianEnergy": 6315.28,
+        "overviewSharpThreshold": 1500,
+        "overviewFeature": "overview_edge_crisp",
+        "overviewOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev2_crisp_nested_d7_f1",
+          "sourceKind": "overview",
+          "imageSize": {
+            "width": 27,
+            "height": 17
+          },
+          "cropRectPx": {
+            "left": 80,
+            "top": 34,
+            "width": 27,
+            "height": 17
+          },
+          "status": "UNREADABLE",
+          "rawTokens": [],
+          "acceptedTokens": [],
+          "combinedRawText": "",
+          "normalizedText": "",
+          "symbolicToken": null,
+          "meanConfidence": 0,
+          "elapsedMs": 52
+        },
+        "chosenAction": "inspect_native_crop",
+        "selectedBy": "ecn_learned(PIXEL-OBS-POLICY_R1)",
+        "matchedPolicyRuleIds": [
+          "PIXEL-OBS-POLICY_R1"
+        ],
+        "additionalObservationsUsed": 1,
+        "framesRead": [
+          "dev2_crisp_nested_d7_f1_overview",
+          "dev2_crisp_nested_d7_f1_native"
+        ],
+        "postActionOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev2_crisp_nested_d7_f1",
+          "sourceKind": "native_crop",
+          "imageSize": {
+            "width": 162,
+            "height": 94
+          },
+          "cropRectPx": {
+            "left": 480,
+            "top": 210,
+            "width": 162,
+            "height": 94
+          },
+          "status": "READABLE",
+          "rawTokens": [
+            {
+              "text": "DOCK",
+              "confidence": 96.5,
+              "boxPx": {
+                "left": 23,
+                "top": 34,
+                "width": 76,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 503,
+                "top": 244,
+                "width": 76,
+                "height": 25
+              }
+            },
+            {
+              "text": "7",
+              "confidence": 96.5,
+              "boxPx": {
+                "left": 124,
+                "top": 34,
+                "width": 16,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 604,
+                "top": 244,
+                "width": 16,
+                "height": 25
+              }
+            }
+          ],
+          "acceptedTokens": [
+            {
+              "text": "DOCK",
+              "confidence": 96.5,
+              "boxPx": {
+                "left": 23,
+                "top": 34,
+                "width": 76,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 503,
+                "top": 244,
+                "width": 76,
+                "height": 25
+              }
+            },
+            {
+              "text": "7",
+              "confidence": 96.5,
+              "boxPx": {
+                "left": 124,
+                "top": 34,
+                "width": 16,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 604,
+                "top": 244,
+                "width": 16,
+                "height": 25
+              }
+            }
+          ],
+          "combinedRawText": "DOCK 7",
+          "normalizedText": "DOCK 7",
+          "symbolicToken": "text_dock_7",
+          "meanConfidence": 96.5,
+          "elapsedMs": 57
+        },
+        "detectedBoxes": [
+          {
+            "id": "tray_crimson",
+            "xMin": 9,
+            "yMin": 13,
+            "xMax": 59,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_cyan",
+            "xMin": 14,
+            "yMin": 19,
+            "xMax": 55,
+            "yMax": 65,
+            "pixelCount": 643
+          },
+          {
+            "id": "sleeve_olive",
+            "xMin": 17,
+            "yMin": 25,
+            "xMax": 51,
+            "yMax": 59,
+            "pixelCount": 607
+          },
+          {
+            "id": "card_a",
+            "xMin": 20,
+            "yMin": 34,
+            "xMax": 48,
+            "yMax": 51,
+            "pixelCount": 444
+          },
+          {
+            "id": "tray_gold",
+            "xMin": 68,
+            "yMin": 13,
+            "xMax": 118,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_navy",
+            "xMin": 73,
+            "yMin": 19,
+            "xMax": 114,
+            "yMax": 65,
+            "pixelCount": 679
+          },
+          {
+            "id": "sleeve_plum",
+            "xMin": 76,
+            "yMin": 25,
+            "xMax": 110,
+            "yMax": 59,
+            "pixelCount": 607
+          },
+          {
+            "id": "card_b",
+            "xMin": 79,
+            "yMin": 34,
+            "xMax": 107,
+            "yMax": 51,
+            "pixelCount": 451
+          }
+        ],
+        "pixelDerivedCovers": [
+          {
+            "outer": "tray_crimson",
+            "inner": "box_cyan"
+          },
+          {
+            "outer": "box_cyan",
+            "inner": "sleeve_olive"
+          },
+          {
+            "outer": "sleeve_olive",
+            "inner": "card_a"
+          },
+          {
+            "outer": "tray_gold",
+            "inner": "box_navy"
+          },
+          {
+            "outer": "box_navy",
+            "inner": "sleeve_plum"
+          },
+          {
+            "outer": "sleeve_plum",
+            "inner": "card_b"
+          }
+        ],
+        "answeredText": "DOCK 7",
+        "answeredSymbolicToken": "text_dock_7",
+        "answeredTrayId": "tray_gold",
+        "frameLocalRetainedText": null,
+        "spatialProofSteps": [
+          "[PIXEL-SPATIAL_R1] => card_text_at(dev2_crisp_nested_d7_f1, card_b, text_dock_7)"
+        ],
+        "spatialRulesUsed": [
+          "PIXEL-SPATIAL_R1",
+          "PIXEL-SPATIAL_R5"
+        ],
+        "ocrCallsUsed": 2,
+        "policyVerifierCallsUsed": 1,
+        "spatialVerifierCallsUsed": 4,
+        "spatialNodesExpanded": 257,
+        "elapsedMs": 232,
+        "explanation": "OCR read \"DOCK 7\" (96.5%) via inspect_native_crop; ECN derived holds_text_at(dev2_crisp_nested_d7_f1, tray_gold, text_dock_7) in 1 step(s)."
+      }
+    },
+    {
+      "sceneId": "dev3_defocused_nested_r3",
+      "expectation": {
+        "sceneId": "dev3_defocused_nested_r3",
+        "category": "defocused_needs_refocus",
+        "expectedStatus": "RESOLVED",
+        "expectedAction": "refocus_other_frame",
+        "expectedText": "CARD R3",
+        "expectedTrayId": "tray_purple",
+        "notes": "Defocused Frame 1 requires refocusing to Frame 2, then cross-frame OCR transfer + 3-level containment."
+      },
+      "overviewPngFile": "dev3_defocused_nested_r3_overview.png",
+      "postActionCropFile": "dev3_defocused_nested_r3_after_refocus_other_frame.png",
+      "match": {
+        "exactMatch": true,
+        "answerCorrect": true
+      },
+      "result": {
+        "sceneId": "dev3_defocused_nested_r3",
+        "policyMode": "ecn_learned",
+        "reasoningMode": "ecn_shallow",
+        "query": {
+          "kind": "find_tray_for_card",
+          "cardRegionId": "card_r",
+          "candidateTrayIds": [
+            "tray_blue",
+            "tray_purple"
+          ],
+          "description": "Read the text on card_r and determine which outer tray (tray_blue or tray_purple) contains it."
+        },
+        "status": "RESOLVED",
+        "overviewLaplacianEnergy": 117.85,
+        "overviewSharpThreshold": 1500,
+        "overviewFeature": "overview_edge_soft",
+        "overviewOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev3_defocused_nested_r3_f1",
+          "sourceKind": "overview",
+          "imageSize": {
+            "width": 27,
+            "height": 17
+          },
+          "cropRectPx": {
+            "left": 80,
+            "top": 34,
+            "width": 27,
+            "height": 17
+          },
+          "status": "UNREADABLE",
+          "rawTokens": [],
+          "acceptedTokens": [],
+          "combinedRawText": "",
+          "normalizedText": "",
+          "symbolicToken": null,
+          "meanConfidence": 0,
+          "elapsedMs": 55
+        },
+        "chosenAction": "refocus_other_frame",
+        "selectedBy": "ecn_learned(PIXEL-OBS-POLICY_R2)",
+        "matchedPolicyRuleIds": [
+          "PIXEL-OBS-POLICY_R2"
+        ],
+        "additionalObservationsUsed": 1,
+        "framesRead": [
+          "dev3_defocused_nested_r3_f1_overview",
+          "dev3_defocused_nested_r3_f2_native"
+        ],
+        "postActionOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev3_defocused_nested_r3_f2",
+          "sourceKind": "refocus_crop",
+          "imageSize": {
+            "width": 162,
+            "height": 94
+          },
+          "cropRectPx": {
+            "left": 480,
+            "top": 210,
+            "width": 162,
+            "height": 94
+          },
+          "status": "READABLE",
+          "rawTokens": [
+            {
+              "text": "CARD",
+              "confidence": 92.9,
+              "boxPx": {
+                "left": 13,
+                "top": 34,
+                "width": 76,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 493,
+                "top": 244,
+                "width": 76,
+                "height": 25
+              }
+            },
+            {
+              "text": "R3",
+              "confidence": 92.4,
+              "boxPx": {
+                "left": 114,
+                "top": 34,
+                "width": 36,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 594,
+                "top": 244,
+                "width": 36,
+                "height": 25
+              }
+            }
+          ],
+          "acceptedTokens": [
+            {
+              "text": "CARD",
+              "confidence": 92.9,
+              "boxPx": {
+                "left": 13,
+                "top": 34,
+                "width": 76,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 493,
+                "top": 244,
+                "width": 76,
+                "height": 25
+              }
+            },
+            {
+              "text": "R3",
+              "confidence": 92.4,
+              "boxPx": {
+                "left": 114,
+                "top": 34,
+                "width": 36,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 594,
+                "top": 244,
+                "width": 36,
+                "height": 25
+              }
+            }
+          ],
+          "combinedRawText": "CARD R3",
+          "normalizedText": "CARD R3",
+          "symbolicToken": "text_card_r3",
+          "meanConfidence": 92.7,
+          "elapsedMs": 55
+        },
+        "detectedBoxes": [
+          {
+            "id": "tray_blue",
+            "xMin": 9,
+            "yMin": 13,
+            "xMax": 59,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_green",
+            "xMin": 13,
+            "yMin": 19,
+            "xMax": 55,
+            "yMax": 65,
+            "pixelCount": 690
+          },
+          {
+            "id": "sleeve_red",
+            "xMin": 17,
+            "yMin": 25,
+            "xMax": 51,
+            "yMax": 59,
+            "pixelCount": 607
+          },
+          {
+            "id": "card_l",
+            "xMin": 20,
+            "yMin": 34,
+            "xMax": 48,
+            "yMax": 51,
+            "pixelCount": 444
+          },
+          {
+            "id": "tray_purple",
+            "xMin": 68,
+            "yMin": 13,
+            "xMax": 118,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_orange",
+            "xMin": 73,
+            "yMin": 19,
+            "xMax": 114,
+            "yMax": 65,
+            "pixelCount": 642
+          },
+          {
+            "id": "sleeve_teal",
+            "xMin": 76,
+            "yMin": 25,
+            "xMax": 110,
+            "yMax": 59,
+            "pixelCount": 607
+          },
+          {
+            "id": "card_r",
+            "xMin": 79,
+            "yMin": 34,
+            "xMax": 107,
+            "yMax": 51,
+            "pixelCount": 266
+          }
+        ],
+        "pixelDerivedCovers": [
+          {
+            "outer": "tray_blue",
+            "inner": "box_green"
+          },
+          {
+            "outer": "box_green",
+            "inner": "sleeve_red"
+          },
+          {
+            "outer": "sleeve_red",
+            "inner": "card_l"
+          },
+          {
+            "outer": "tray_purple",
+            "inner": "box_orange"
+          },
+          {
+            "outer": "box_orange",
+            "inner": "sleeve_teal"
+          },
+          {
+            "outer": "sleeve_teal",
+            "inner": "card_r"
+          }
+        ],
+        "answeredText": "CARD R3",
+        "answeredSymbolicToken": "text_card_r3",
+        "answeredTrayId": "tray_purple",
+        "frameLocalRetainedText": null,
+        "spatialProofSteps": [
+          "[PIXEL-SPATIAL_R1] => card_text_at(dev3_defocused_nested_r3_f2, card_r, text_card_r3)",
+          "[PIXEL-SPATIAL_R2] => card_text_at(dev3_defocused_nested_r3_f1, card_r, text_card_r3)"
+        ],
+        "spatialRulesUsed": [
+          "PIXEL-SPATIAL_R2",
+          "PIXEL-SPATIAL_R5"
+        ],
+        "ocrCallsUsed": 2,
+        "policyVerifierCallsUsed": 1,
+        "spatialVerifierCallsUsed": 4,
+        "spatialNodesExpanded": 390,
+        "elapsedMs": 235,
+        "explanation": "OCR read \"CARD R3\" (92.7%) via refocus_other_frame; ECN derived holds_text_at(dev3_defocused_nested_r3_f1, tray_purple, text_card_r3) in 2 step(s)."
+      }
+    },
+    {
+      "sceneId": "dev4_defocused_nested_g4",
+      "expectation": {
+        "sceneId": "dev4_defocused_nested_g4",
+        "category": "defocused_needs_refocus",
+        "expectedStatus": "RESOLVED",
+        "expectedAction": "refocus_other_frame",
+        "expectedText": "GATE 4",
+        "expectedTrayId": "tray_slate",
+        "notes": "Defocused Frame 1 on swapped left layout with changed text and colors."
+      },
+      "overviewPngFile": "dev4_defocused_nested_g4_overview.png",
+      "postActionCropFile": "dev4_defocused_nested_g4_after_refocus_other_frame.png",
+      "match": {
+        "exactMatch": true,
+        "answerCorrect": true
+      },
+      "result": {
+        "sceneId": "dev4_defocused_nested_g4",
+        "policyMode": "ecn_learned",
+        "reasoningMode": "ecn_shallow",
+        "query": {
+          "kind": "find_tray_for_card",
+          "cardRegionId": "card_x",
+          "candidateTrayIds": [
+            "tray_slate",
+            "tray_berry"
+          ],
+          "description": "Read the text on card_x and determine which outer tray (tray_slate or tray_berry) contains it."
+        },
+        "status": "RESOLVED",
+        "overviewLaplacianEnergy": 669.05,
+        "overviewSharpThreshold": 1500,
+        "overviewFeature": "overview_edge_soft",
+        "overviewOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev4_defocused_nested_g4_f1",
+          "sourceKind": "overview",
+          "imageSize": {
+            "width": 27,
+            "height": 17
+          },
+          "cropRectPx": {
+            "left": 21,
+            "top": 34,
+            "width": 27,
+            "height": 17
+          },
+          "status": "UNREADABLE",
+          "rawTokens": [],
+          "acceptedTokens": [],
+          "combinedRawText": "",
+          "normalizedText": "",
+          "symbolicToken": null,
+          "meanConfidence": 0,
+          "elapsedMs": 51
+        },
+        "chosenAction": "refocus_other_frame",
+        "selectedBy": "ecn_learned(PIXEL-OBS-POLICY_R2)",
+        "matchedPolicyRuleIds": [
+          "PIXEL-OBS-POLICY_R2"
+        ],
+        "additionalObservationsUsed": 1,
+        "framesRead": [
+          "dev4_defocused_nested_g4_f1_overview",
+          "dev4_defocused_nested_g4_f2_native"
+        ],
+        "postActionOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev4_defocused_nested_g4_f2",
+          "sourceKind": "refocus_crop",
+          "imageSize": {
+            "width": 161,
+            "height": 94
+          },
+          "cropRectPx": {
+            "left": 127,
+            "top": 210,
+            "width": 161,
+            "height": 94
+          },
+          "status": "READABLE",
+          "rawTokens": [
+            {
+              "text": "GATE",
+              "confidence": 96.1,
+              "boxPx": {
+                "left": 22,
+                "top": 34,
+                "width": 76,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 149,
+                "top": 244,
+                "width": 76,
+                "height": 25
+              }
+            },
+            {
+              "text": "4",
+              "confidence": 96.4,
+              "boxPx": {
+                "left": 123,
+                "top": 34,
+                "width": 16,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 250,
+                "top": 244,
+                "width": 16,
+                "height": 25
+              }
+            }
+          ],
+          "acceptedTokens": [
+            {
+              "text": "GATE",
+              "confidence": 96.1,
+              "boxPx": {
+                "left": 22,
+                "top": 34,
+                "width": 76,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 149,
+                "top": 244,
+                "width": 76,
+                "height": 25
+              }
+            },
+            {
+              "text": "4",
+              "confidence": 96.4,
+              "boxPx": {
+                "left": 123,
+                "top": 34,
+                "width": 16,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 250,
+                "top": 244,
+                "width": 16,
+                "height": 25
+              }
+            }
+          ],
+          "combinedRawText": "GATE 4",
+          "normalizedText": "GATE 4",
+          "symbolicToken": "text_gate_4",
+          "meanConfidence": 96.3,
+          "elapsedMs": 55
+        },
+        "detectedBoxes": [
+          {
+            "id": "tray_slate",
+            "xMin": 9,
+            "yMin": 13,
+            "xMax": 59,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_amber",
+            "xMin": 14,
+            "yMin": 19,
+            "xMax": 55,
+            "yMax": 65,
+            "pixelCount": 643
+          },
+          {
+            "id": "sleeve_forest",
+            "xMin": 17,
+            "yMin": 25,
+            "xMax": 51,
+            "yMax": 59,
+            "pixelCount": 606
+          },
+          {
+            "id": "card_x",
+            "xMin": 20,
+            "yMin": 34,
+            "xMax": 48,
+            "yMax": 51,
+            "pixelCount": 308
+          },
+          {
+            "id": "tray_berry",
+            "xMin": 68,
+            "yMin": 13,
+            "xMax": 118,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_sky",
+            "xMin": 73,
+            "yMin": 19,
+            "xMax": 114,
+            "yMax": 65,
+            "pixelCount": 643
+          },
+          {
+            "id": "sleeve_bronze",
+            "xMin": 76,
+            "yMin": 25,
+            "xMax": 110,
+            "yMax": 59,
+            "pixelCount": 607
+          },
+          {
+            "id": "card_y",
+            "xMin": 79,
+            "yMin": 34,
+            "xMax": 107,
+            "yMax": 51,
+            "pixelCount": 451
+          }
+        ],
+        "pixelDerivedCovers": [
+          {
+            "outer": "tray_slate",
+            "inner": "box_amber"
+          },
+          {
+            "outer": "box_amber",
+            "inner": "sleeve_forest"
+          },
+          {
+            "outer": "sleeve_forest",
+            "inner": "card_x"
+          },
+          {
+            "outer": "tray_berry",
+            "inner": "box_sky"
+          },
+          {
+            "outer": "box_sky",
+            "inner": "sleeve_bronze"
+          },
+          {
+            "outer": "sleeve_bronze",
+            "inner": "card_y"
+          }
+        ],
+        "answeredText": "GATE 4",
+        "answeredSymbolicToken": "text_gate_4",
+        "answeredTrayId": "tray_slate",
+        "frameLocalRetainedText": null,
+        "spatialProofSteps": [
+          "[PIXEL-SPATIAL_R1] => card_text_at(dev4_defocused_nested_g4_f2, card_x, text_gate_4)",
+          "[PIXEL-SPATIAL_R2] => card_text_at(dev4_defocused_nested_g4_f1, card_x, text_gate_4)"
+        ],
+        "spatialRulesUsed": [
+          "PIXEL-SPATIAL_R2",
+          "PIXEL-SPATIAL_R5"
+        ],
+        "ocrCallsUsed": 2,
+        "policyVerifierCallsUsed": 1,
+        "spatialVerifierCallsUsed": 4,
+        "spatialNodesExpanded": 390,
+        "elapsedMs": 234,
+        "explanation": "OCR read \"GATE 4\" (96.3%) via refocus_other_frame; ECN derived holds_text_at(dev4_defocused_nested_g4_f1, tray_slate, text_gate_4) in 2 step(s)."
+      }
+    },
+    {
+      "sceneId": "dev5_real_beach_can_pair",
+      "expectation": {
+        "sceneId": "dev5_real_beach_can_pair",
+        "category": "real_photo_exposed_ocr_limit",
+        "expectedStatus": "UNRESOLVED-OCR-UNREADABLE",
+        "expectedAction": "refocus_other_frame",
+        "expectedText": null,
+        "expectedTrayId": null,
+        "notes": "Learned policy correctly detects defocused foreground can and fetches Photo 2; fixed local Tesseract cannot reliably read the curved stylized dark-gold lettering at >=80% confidence, so the adapter honestly leaves it UNRESOLVED-OCR-UNREADABLE rather than substituting a stored label."
+      },
+      "overviewPngFile": "dev5_real_beach_can_overview.png",
+      "postActionCropFile": "dev5_real_beach_can_pair_after_refocus_other_frame.png",
+      "match": {
+        "exactMatch": true,
+        "answerCorrect": true
+      },
+      "result": {
+        "sceneId": "dev5_real_beach_can_pair",
+        "policyMode": "ecn_learned",
+        "reasoningMode": "ecn_shallow",
+        "query": {
+          "kind": "read_region_text",
+          "regionId": "region_fg_can",
+          "description": "What readable text appears on the selected foreground can region (exposed real beach/can photograph pair)?"
+        },
+        "status": "UNRESOLVED-OCR-UNREADABLE",
+        "overviewLaplacianEnergy": 70.33,
+        "overviewSharpThreshold": 1500,
+        "overviewFeature": "overview_edge_soft",
+        "overviewOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "photo1_bg_sharp",
+          "sourceKind": "overview",
+          "imageSize": {
+            "width": 110,
+            "height": 216
+          },
+          "cropRectPx": {
+            "left": 119,
+            "top": 96,
+            "width": 110,
+            "height": 216
+          },
+          "status": "UNREADABLE",
+          "rawTokens": [
+            {
+              "text": "|",
+              "confidence": 50.1,
+              "boxPx": {
+                "left": 0,
+                "top": 0,
+                "width": 36,
+                "height": 216
+              },
+              "imageBoxPx": {
+                "left": 119,
+                "top": 96,
+                "width": 36,
+                "height": 216
+              }
+            },
+            {
+              "text": "|",
+              "confidence": 44.6,
+              "boxPx": {
+                "left": 102,
+                "top": 0,
+                "width": 7,
+                "height": 91
+              },
+              "imageBoxPx": {
+                "left": 221,
+                "top": 96,
+                "width": 7,
+                "height": 91
+              }
+            }
+          ],
+          "acceptedTokens": [],
+          "combinedRawText": "| |",
+          "normalizedText": "",
+          "symbolicToken": null,
+          "meanConfidence": 0,
+          "elapsedMs": 63
+        },
+        "chosenAction": "refocus_other_frame",
+        "selectedBy": "ecn_learned(PIXEL-OBS-POLICY_R2)",
+        "matchedPolicyRuleIds": [
+          "PIXEL-OBS-POLICY_R2"
+        ],
+        "additionalObservationsUsed": 1,
+        "framesRead": [
+          "photo1_bg_sharp_overview",
+          "photo2_can_sharp_native"
+        ],
+        "postActionOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "photo2_can_sharp",
+          "sourceKind": "refocus_crop",
+          "imageSize": {
+            "width": 438,
+            "height": 864
+          },
+          "cropRectPx": {
+            "left": 479,
+            "top": 384,
+            "width": 438,
+            "height": 864
+          },
+          "status": "UNREADABLE",
+          "rawTokens": [
+            {
+              "text": "wf",
+              "confidence": 38.4,
+              "boxPx": {
+                "left": 9,
+                "top": 337,
+                "width": 33,
+                "height": 19
+              },
+              "imageBoxPx": {
+                "left": 488,
+                "top": 721,
+                "width": 33,
+                "height": 19
+              }
+            },
+            {
+              "text": "4",
+              "confidence": 54.8,
+              "boxPx": {
+                "left": 39,
+                "top": 790,
+                "width": 3,
+                "height": 2
+              },
+              "imageBoxPx": {
+                "left": 518,
+                "top": 1174,
+                "width": 3,
+                "height": 2
+              }
+            },
+            {
+              "text": "4",
+              "confidence": 88.3,
+              "boxPx": {
+                "left": 385,
+                "top": 775,
+                "width": 14,
+                "height": 14
+              },
+              "imageBoxPx": {
+                "left": 864,
+                "top": 1159,
+                "width": 14,
+                "height": 14
+              }
+            },
+            {
+              "text": "oS",
+              "confidence": 18.5,
+              "boxPx": {
+                "left": 367,
+                "top": 801,
+                "width": 34,
+                "height": 28
+              },
+              "imageBoxPx": {
+                "left": 846,
+                "top": 1185,
+                "width": 34,
+                "height": 28
+              }
+            }
+          ],
+          "acceptedTokens": [
+            {
+              "text": "4",
+              "confidence": 88.3,
+              "boxPx": {
+                "left": 385,
+                "top": 775,
+                "width": 14,
+                "height": 14
+              },
+              "imageBoxPx": {
+                "left": 864,
+                "top": 1159,
+                "width": 14,
+                "height": 14
+              }
+            }
+          ],
+          "combinedRawText": "wf 4 4 oS",
+          "normalizedText": "4",
+          "symbolicToken": null,
+          "meanConfidence": 88.3,
+          "elapsedMs": 127
+        },
+        "detectedBoxes": [],
+        "pixelDerivedCovers": [],
+        "answeredText": null,
+        "answeredSymbolicToken": null,
+        "answeredTrayId": null,
+        "frameLocalRetainedText": null,
+        "spatialProofSteps": [],
+        "spatialRulesUsed": [],
+        "ocrCallsUsed": 2,
+        "policyVerifierCallsUsed": 1,
+        "spatialVerifierCallsUsed": 0,
+        "spatialNodesExpanded": 0,
+        "elapsedMs": 402,
+        "explanation": "OCR remained unreadable after refocus_other_frame (raw=\"wf 4 4 oS\", tokens passing confidence filter=1, no usable text symbol). Stored labels are never consulted."
+      }
+    },
+    {
+      "sceneId": "dev6_occluded_unresolvable",
+      "expectation": {
+        "sceneId": "dev6_occluded_unresolvable",
+        "category": "unresolvable_occluded",
+        "expectedStatus": "UNRESOLVED-OCR-UNREADABLE",
+        "expectedAction": "inspect_native_crop",
+        "expectedText": null,
+        "expectedTrayId": null,
+        "notes": "Opaque occluder covers printed text; neither crop nor refocus makes text readable -> honestly stays UNRESOLVED-OCR-UNREADABLE."
+      },
+      "overviewPngFile": "dev6_occluded_unresolvable_overview.png",
+      "postActionCropFile": "dev6_occluded_unresolvable_after_inspect_native_crop.png",
+      "match": {
+        "exactMatch": true,
+        "answerCorrect": true
+      },
+      "result": {
+        "sceneId": "dev6_occluded_unresolvable",
+        "policyMode": "ecn_learned",
+        "reasoningMode": "ecn_shallow",
+        "query": {
+          "kind": "find_tray_for_card",
+          "cardRegionId": "card_occ",
+          "candidateTrayIds": [
+            "tray_blue",
+            "tray_purple"
+          ],
+          "description": "Read the text on card_occ and determine which outer tray (tray_blue or tray_purple) contains it."
+        },
+        "status": "UNRESOLVED-OCR-UNREADABLE",
+        "overviewLaplacianEnergy": 6308.4,
+        "overviewSharpThreshold": 1500,
+        "overviewFeature": "overview_edge_crisp",
+        "overviewOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev6_occluded_unresolvable_f1",
+          "sourceKind": "overview",
+          "imageSize": {
+            "width": 27,
+            "height": 17
+          },
+          "cropRectPx": {
+            "left": 21,
+            "top": 34,
+            "width": 27,
+            "height": 17
+          },
+          "status": "UNREADABLE",
+          "rawTokens": [],
+          "acceptedTokens": [],
+          "combinedRawText": "",
+          "normalizedText": "",
+          "symbolicToken": null,
+          "meanConfidence": 0,
+          "elapsedMs": 54
+        },
+        "chosenAction": "inspect_native_crop",
+        "selectedBy": "ecn_learned(PIXEL-OBS-POLICY_R1)",
+        "matchedPolicyRuleIds": [
+          "PIXEL-OBS-POLICY_R1"
+        ],
+        "additionalObservationsUsed": 1,
+        "framesRead": [
+          "dev6_occluded_unresolvable_f1_overview",
+          "dev6_occluded_unresolvable_f1_native"
+        ],
+        "postActionOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev6_occluded_unresolvable_f1",
+          "sourceKind": "native_crop",
+          "imageSize": {
+            "width": 161,
+            "height": 94
+          },
+          "cropRectPx": {
+            "left": 127,
+            "top": 210,
+            "width": 161,
+            "height": 94
+          },
+          "status": "UNREADABLE",
+          "rawTokens": [],
+          "acceptedTokens": [],
+          "combinedRawText": "",
+          "normalizedText": "",
+          "symbolicToken": null,
+          "meanConfidence": 0,
+          "elapsedMs": 52
+        },
+        "detectedBoxes": [
+          {
+            "id": "tray_blue",
+            "xMin": 9,
+            "yMin": 13,
+            "xMax": 59,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_green",
+            "xMin": 13,
+            "yMin": 19,
+            "xMax": 55,
+            "yMax": 65,
+            "pixelCount": 690
+          },
+          {
+            "id": "sleeve_red",
+            "xMin": 17,
+            "yMin": 25,
+            "xMax": 51,
+            "yMax": 59,
+            "pixelCount": 607
+          },
+          {
+            "id": "card_occ",
+            "xMin": 20,
+            "yMin": 34,
+            "xMax": 48,
+            "yMax": 51,
+            "pixelCount": 306
+          },
+          {
+            "id": "tray_purple",
+            "xMin": 68,
+            "yMin": 13,
+            "xMax": 118,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_orange",
+            "xMin": 73,
+            "yMin": 19,
+            "xMax": 114,
+            "yMax": 65,
+            "pixelCount": 642
+          },
+          {
+            "id": "sleeve_teal",
+            "xMin": 76,
+            "yMin": 25,
+            "xMax": 110,
+            "yMax": 59,
+            "pixelCount": 607
+          },
+          {
+            "id": "card_clear",
+            "xMin": 79,
+            "yMin": 34,
+            "xMax": 107,
+            "yMax": 51,
+            "pixelCount": 458
+          }
+        ],
+        "pixelDerivedCovers": [
+          {
+            "outer": "tray_blue",
+            "inner": "box_green"
+          },
+          {
+            "outer": "box_green",
+            "inner": "sleeve_red"
+          },
+          {
+            "outer": "sleeve_red",
+            "inner": "card_occ"
+          },
+          {
+            "outer": "tray_purple",
+            "inner": "box_orange"
+          },
+          {
+            "outer": "box_orange",
+            "inner": "sleeve_teal"
+          },
+          {
+            "outer": "sleeve_teal",
+            "inner": "card_clear"
+          }
+        ],
+        "answeredText": null,
+        "answeredSymbolicToken": null,
+        "answeredTrayId": null,
+        "frameLocalRetainedText": null,
+        "spatialProofSteps": [],
+        "spatialRulesUsed": [],
+        "ocrCallsUsed": 2,
+        "policyVerifierCallsUsed": 1,
+        "spatialVerifierCallsUsed": 0,
+        "spatialNodesExpanded": 0,
+        "elapsedMs": 226,
+        "explanation": "OCR remained unreadable after inspect_native_crop (raw=\"\", tokens passing confidence filter=0, no usable text symbol). Stored labels are never consulted."
+      }
+    },
+    {
+      "sceneId": "dev7_uncertain_correspondence",
+      "expectation": {
+        "sceneId": "dev7_uncertain_correspondence",
+        "category": "cross_frame_uncertain",
+        "expectedStatus": "UNRESOLVED-CROSS-FRAME-UNCERTAIN",
+        "expectedAction": "refocus_other_frame",
+        "expectedText": null,
+        "expectedTrayId": null,
+        "notes": "Refocus reads \"CARD B2\" on Frame 2 (preserved frame-locally), but unconfirmed cross-frame correspondence blocks transfer to Frame 1 tray assignment."
+      },
+      "overviewPngFile": "dev7_uncertain_correspondence_overview.png",
+      "postActionCropFile": "dev7_uncertain_correspondence_after_refocus_other_frame.png",
+      "match": {
+        "exactMatch": true,
+        "answerCorrect": true
+      },
+      "result": {
+        "sceneId": "dev7_uncertain_correspondence",
+        "policyMode": "ecn_learned",
+        "reasoningMode": "ecn_shallow",
+        "query": {
+          "kind": "find_tray_for_card",
+          "cardRegionId": "card_unc",
+          "candidateTrayIds": [
+            "tray_blue",
+            "tray_purple"
+          ],
+          "description": "Read the text on card_unc and determine which outer tray (tray_blue or tray_purple) contains it."
+        },
+        "status": "UNRESOLVED-CROSS-FRAME-UNCERTAIN",
+        "overviewLaplacianEnergy": 619.56,
+        "overviewSharpThreshold": 1500,
+        "overviewFeature": "overview_edge_soft",
+        "overviewOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev7_uncertain_correspondence_f1",
+          "sourceKind": "overview",
+          "imageSize": {
+            "width": 27,
+            "height": 17
+          },
+          "cropRectPx": {
+            "left": 21,
+            "top": 34,
+            "width": 27,
+            "height": 17
+          },
+          "status": "UNREADABLE",
+          "rawTokens": [],
+          "acceptedTokens": [],
+          "combinedRawText": "",
+          "normalizedText": "",
+          "symbolicToken": null,
+          "meanConfidence": 0,
+          "elapsedMs": 52
+        },
+        "chosenAction": "refocus_other_frame",
+        "selectedBy": "ecn_learned(PIXEL-OBS-POLICY_R2)",
+        "matchedPolicyRuleIds": [
+          "PIXEL-OBS-POLICY_R2"
+        ],
+        "additionalObservationsUsed": 1,
+        "framesRead": [
+          "dev7_uncertain_correspondence_f1_overview",
+          "dev7_uncertain_correspondence_f2_native"
+        ],
+        "postActionOcr": {
+          "backend": {
+            "name": "tesseract",
+            "version": "tesseract 5.5.2",
+            "binaryPath": "tesseract",
+            "settings": [
+              "stdin",
+              "stdout",
+              "--psm",
+              "6",
+              "tsv"
+            ],
+            "minTokenConfidence": 80
+          },
+          "frameId": "dev7_uncertain_correspondence_f2",
+          "sourceKind": "refocus_crop",
+          "imageSize": {
+            "width": 161,
+            "height": 94
+          },
+          "cropRectPx": {
+            "left": 127,
+            "top": 210,
+            "width": 161,
+            "height": 94
+          },
+          "status": "READABLE",
+          "rawTokens": [
+            {
+              "text": "CARD",
+              "confidence": 93.1,
+              "boxPx": {
+                "left": 12,
+                "top": 34,
+                "width": 76,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 139,
+                "top": 244,
+                "width": 76,
+                "height": 25
+              }
+            },
+            {
+              "text": "B2",
+              "confidence": 93,
+              "boxPx": {
+                "left": 113,
+                "top": 34,
+                "width": 36,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 240,
+                "top": 244,
+                "width": 36,
+                "height": 25
+              }
+            }
+          ],
+          "acceptedTokens": [
+            {
+              "text": "CARD",
+              "confidence": 93.1,
+              "boxPx": {
+                "left": 12,
+                "top": 34,
+                "width": 76,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 139,
+                "top": 244,
+                "width": 76,
+                "height": 25
+              }
+            },
+            {
+              "text": "B2",
+              "confidence": 93,
+              "boxPx": {
+                "left": 113,
+                "top": 34,
+                "width": 36,
+                "height": 25
+              },
+              "imageBoxPx": {
+                "left": 240,
+                "top": 244,
+                "width": 36,
+                "height": 25
+              }
+            }
+          ],
+          "combinedRawText": "CARD B2",
+          "normalizedText": "CARD B2",
+          "symbolicToken": "text_card_b2",
+          "meanConfidence": 93,
+          "elapsedMs": 56
+        },
+        "detectedBoxes": [
+          {
+            "id": "tray_blue",
+            "xMin": 9,
+            "yMin": 13,
+            "xMax": 59,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_green",
+            "xMin": 13,
+            "yMin": 19,
+            "xMax": 55,
+            "yMax": 65,
+            "pixelCount": 690
+          },
+          {
+            "id": "sleeve_red",
+            "xMin": 17,
+            "yMin": 25,
+            "xMax": 51,
+            "yMax": 59,
+            "pixelCount": 607
+          },
+          {
+            "id": "card_unc",
+            "xMin": 20,
+            "yMin": 34,
+            "xMax": 48,
+            "yMax": 51,
+            "pixelCount": 249
+          },
+          {
+            "id": "tray_purple",
+            "xMin": 68,
+            "yMin": 13,
+            "xMax": 118,
+            "yMax": 71,
+            "pixelCount": 945
+          },
+          {
+            "id": "box_orange",
+            "xMin": 73,
+            "yMin": 19,
+            "xMax": 114,
+            "yMax": 65,
+            "pixelCount": 642
+          },
+          {
+            "id": "sleeve_teal",
+            "xMin": 76,
+            "yMin": 25,
+            "xMax": 110,
+            "yMax": 59,
+            "pixelCount": 607
+          },
+          {
+            "id": "card_other",
+            "xMin": 79,
+            "yMin": 34,
+            "xMax": 107,
+            "yMax": 51,
+            "pixelCount": 458
+          }
+        ],
+        "pixelDerivedCovers": [
+          {
+            "outer": "tray_blue",
+            "inner": "box_green"
+          },
+          {
+            "outer": "box_green",
+            "inner": "sleeve_red"
+          },
+          {
+            "outer": "sleeve_red",
+            "inner": "card_unc"
+          },
+          {
+            "outer": "tray_purple",
+            "inner": "box_orange"
+          },
+          {
+            "outer": "box_orange",
+            "inner": "sleeve_teal"
+          },
+          {
+            "outer": "sleeve_teal",
+            "inner": "card_other"
+          }
+        ],
+        "answeredText": null,
+        "answeredSymbolicToken": null,
+        "answeredTrayId": null,
+        "frameLocalRetainedText": "CARD B2",
+        "spatialProofSteps": [],
+        "spatialRulesUsed": [],
+        "ocrCallsUsed": 2,
+        "policyVerifierCallsUsed": 1,
+        "spatialVerifierCallsUsed": 1,
+        "spatialNodesExpanded": 128,
+        "elapsedMs": 233,
+        "explanation": "OCR read \"CARD B2\" in dev7_uncertain_correspondence_f2, but cross-frame transfer to dev7_uncertain_correspondence_f1 is blocked (continuity=confirmed, correspondence=uncertain)."
+      }
+    }
+  ]
+}

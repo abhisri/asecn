@@ -1,0 +1,16 @@
+[
+  {
+    "seventhAnswer": true,
+    "body": "let v5 = call[VL2_FILLED_GROUPS_9](img) in let v6 = call[VL3_PARTIAL_GROUPS_12](img) in if list_is_empty_group(v5) then false else if list_is_empty_group(v6) then false else call[VL3_LEFT_OF_10](call[VL1_BOUNDS_2](coords_to_mask_image(img, list_head_group(v5))), call[VL1_BOUNDS_2](coords_to_mask_image(img, list_head_group(v6))))",
+    "exact": 64,
+    "total": 64,
+    "examplePrediction": false
+  },
+  {
+    "seventhAnswer": false,
+    "body": "let v4 = call[VL2_GROUP_8](img) in let v5 = call[VL2_FILLED_GROUPS_9](img) in if list_is_empty_group(v5) then false else call[VL3_ABOVE_11](call[VL1_BOUNDS_2](coords_to_mask_image(img, list_head_group(v5))), call[VL1_BOUNDS_2](coords_to_mask_image(img, list_head_group(v4))))",
+    "exact": 64,
+    "total": 64,
+    "examplePrediction": true
+  }
+]
